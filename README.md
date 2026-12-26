@@ -115,4 +115,5 @@ check downloads only what has changed. You can delete that folder at any time.
 
 ## Licence
 
-[MIT](LICENSE)
+[MIT](LICENSE). The download also contains .NET and lists of hardware names, which keep
+[their own licences](docs/licences/README.txt).

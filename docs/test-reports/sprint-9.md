@@ -9,6 +9,7 @@ Date: 2026-12-26. Result: **ready for approval**. Version 1.0 has not been publi
 | One download | One file of about 66 MB. It started, checked the PC and closed on Windows Server 2022 and 2025 with .NET hidden, and on a Windows 11 desktop that does not have the version of .NET the app uses. There the window appeared in under a second |
 | Code signing | Open. The file is not signed, so Windows can warn people who download it |
 | User guide and privacy note | Written. The note lists each site that is contacted during a check and what it can learn |
+| Licences | Everything in the download may be passed on with an MIT-licensed app. A few files from Microsoft stay under Microsoft's own terms. The notices are part of the release, and the build stops if a part with an unchecked licence is added |
 | Trials on real PCs | One of three: the custom-built desktop. A laptop and an older PC are still to do |
 | Publish version 1.0 | Waits for approval |
 

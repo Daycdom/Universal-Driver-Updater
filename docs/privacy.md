@@ -31,6 +31,11 @@ Serial numbers, your name and the names of your files are never sent.
 - **Download now** and **Download and install** fetch the file from the manufacturer. To check its signature, Windows
   may ask the company that issued the manufacturer's certificate whether it is still valid.
 
+## If the app crashes
+
+The app sends nothing itself. Windows may send a crash report to Microsoft, as it does for any program. You control that
+in Windows' own privacy settings.
+
 ## What is stored
 
 - Dell's and Lenovo's driver lists, in `%LOCALAPPDATA%\UniversalDriverUpdater\Catalogs`
