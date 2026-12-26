@@ -88,6 +88,7 @@ public sealed class DownloadViewTests
         model.ShowAll = true;
         Assert.Contains(model.Groups.SelectMany(group => group.Parts), part => part.Download == download);
 
+        await installers.Started.Task.WaitAsync(TimeSpan.FromSeconds(30));
         download.StopCommand.Execute(null);
         await running;
         Assert.Equal("Stopped. The unfinished file was deleted.", download.Status);
@@ -116,6 +117,9 @@ public sealed class DownloadViewTests
     {
         public List<string> Done { get; } = [];
 
+        /// <summary>Set once a download runs, which is a moment after its button was pressed.</summary>
+        public TaskCompletionSource Started { get; } = new(TaskCreationOptions.RunContinuationsAsynchronously);
+
         public Exception? Problem { get; init; }
 
         public Exception? OpenProblem { get; init; }
@@ -127,6 +131,7 @@ public sealed class DownloadViewTests
         public async Task<CheckedInstaller> DownloadAsync(InstallerFile file, IProgress<double> progress, CancellationToken cancellation)
         {
             Done.Add("download");
+            Started.TrySetResult();
             if (Wait)
             {
                 await Task.Delay(Timeout.Infinite, cancellation);
