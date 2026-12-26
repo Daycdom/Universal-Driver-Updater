@@ -1,6 +1,6 @@
 # Sprint 9 test report: Release
 
-Date: 2026-12-26. Result: **ready for approval**. Version 1.0 has not been published.
+Date: 2026-12-26. Result: **version 0.9.0 is published as a beta**. Version 1.0 waits for trials on more PCs.
 
 ## Stories
 
@@ -11,7 +11,7 @@ Date: 2026-12-26. Result: **ready for approval**. Version 1.0 has not been publi
 | User guide and privacy note | Written. The note lists each site that is contacted during a check and what it can learn |
 | Licences | The app is free for noncommercial use (PolyForm Noncommercial 1.0.0), and everything else in the download may be passed on with it. A few files from Microsoft stay under Microsoft's own terms. The notices are part of the release, and the build stops if a part with an unchecked licence is added |
 | Trials on real PCs | One of three: the custom-built desktop. A laptop and an older PC are still to do |
-| Publish version 1.0 | Waits for approval |
+| Publish version 1.0 | Waits for those trials. The beta was approved first |
 
 ## Not tested
 

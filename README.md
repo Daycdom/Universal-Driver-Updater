@@ -7,7 +7,8 @@ it tells you so.
 - [User guide](docs/user-guide.md)
 - [Privacy note](docs/privacy.md): what is sent to manufacturers, and what is not
 
-**Status:** version 1.0 is being prepared, and there is no download yet.
+**[Download the beta](https://github.com/Daycdom/Universal-Driver-Updater/releases)** for Windows 10 and 11. It has run on only one real PC so far, so please
+[report wrong results](https://github.com/Daycdom/Universal-Driver-Updater/issues/new).
 
 ## Build it
 

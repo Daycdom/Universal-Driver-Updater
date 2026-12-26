@@ -3,7 +3,7 @@
 ## Start it
 
 1. Download `UniversalDriverUpdater.exe` from the
-   [latest release](https://github.com/Daycdom/Universal-Driver-Updater/releases/latest). It is one file. There is
+   [newest release](https://github.com/Daycdom/Universal-Driver-Updater/releases). It is one file. There is
    nothing to install, and it needs no other software.
 2. Open it. It runs on 64-bit Windows 10 and 11 and needs no administrator rights.
 3. Press **Check my PC**.
