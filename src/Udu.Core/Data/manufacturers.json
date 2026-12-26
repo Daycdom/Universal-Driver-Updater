@@ -390,7 +390,7 @@
     "id": "brother",
     "name": "Brother",
     "domains": ["brother.com"],
-    "page": "https://support.brother.com/",
+    "page": "https://support.brother.com/g/b/productsearch.aspx?c=us&lang=en&content=dl",
     "names": ["Brother"],
     "codes": {
       "usb": ["04F9"]
