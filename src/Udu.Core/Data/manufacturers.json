@@ -268,6 +268,39 @@
     }
   },
   {
+    "id": "asmedia",
+    "makesChips": true,
+    "name": "ASMedia",
+    "domains": ["asmedia.com.tw"],
+    "page": "https://www.asmedia.com.tw/",
+    "names": ["ASMedia"],
+    "codes": {
+      "pci": ["1B21"]
+    }
+  },
+  {
+    "id": "mediatek",
+    "makesChips": true,
+    "name": "MediaTek",
+    "domains": ["mediatek.com"],
+    "page": "https://www.mediatek.com/",
+    "names": ["MediaTek"],
+    "codes": {
+      "pci": ["14C3"]
+    }
+  },
+  {
+    "id": "qualcomm",
+    "makesChips": true,
+    "name": "Qualcomm",
+    "domains": ["qualcomm.com"],
+    "page": "https://www.qualcomm.com/drivers",
+    "names": ["Qualcomm", "Atheros"],
+    "codes": {
+      "pci": ["168C", "17CB", "1969"]
+    }
+  },
+  {
     "id": "ftdi",
     "makesChips": true,
     "name": "FTDI",

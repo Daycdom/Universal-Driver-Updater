@@ -5,7 +5,7 @@ download or support page. When the manufacturer offers no driver, which is commo
 it tells you so.
 
 **Status:** early development. It finds the right manufacturer's official page for each part,
-and exact drivers for Dell and Lenovo PCs and AMD graphics. Motherboards and plug-in devices come next.
+and exact drivers for Dell and Lenovo PCs and AMD graphics. The desktop app comes next.
 
 ## Build it
 
@@ -48,6 +48,16 @@ And for complete PCs:
 | Dell, Lenovo | The exact driver for your model, part and version of Windows, with a download link, and whether it is newer than yours |
 | HP | The driver page and the model to look for. HP's terms do not allow programs to look up more |
 | Others | The driver page and the model to look for |
+
+For custom-built PCs:
+
+| Motherboard | Result |
+| --- | --- |
+| ASUS, MSI, ASRock | Your motherboard's own driver page. Their terms do not allow programs to look up more |
+| Gigabyte | The driver page and the board to look for. Its addresses need a revision number that boards do not report |
+
+Each part of the board also gets the chip maker's page. ASMedia, MediaTek and Qualcomm leave drivers to the board's
+maker, so they have none.
 
 Dell's and Lenovo's lists of drivers are kept in `%LOCALAPPDATA%\UniversalDriverUpdater\Catalogs`, so that a second
 check downloads only what has changed. You can delete that folder at any time.

@@ -10,10 +10,16 @@ public sealed class OfficialSources(OfficialSiteClient client, CatalogStore cata
     private readonly Dictionary<string, IDriverSource> _modules = new()
     {
         ["amd"] = new AmdSource(client),
+        ["asmedia"] = new ChipsOnlySource(),
+        ["asrock"] = new BoardSource(),
+        ["asus"] = new BoardSource(),
         ["dell"] = new DellSource(catalogs),
         ["intel"] = new IntelSource(),
         ["lenovo"] = new LenovoSource(catalogs),
+        ["mediatek"] = new ChipsOnlySource(),
+        ["msi"] = new BoardSource(),
         ["nvidia"] = new NvidiaSource(),
+        ["qualcomm"] = new ChipsOnlySource(),
     };
 
     public Task<SourceAnswer> AskAsync(DriverQuestion question, CancellationToken cancellation)

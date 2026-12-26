@@ -44,7 +44,7 @@ public sealed class OpenedPages : IAsyncLifetime
     private readonly ConcurrentDictionary<string, (HttpStatusCode? Status, string Detail)> _answers = new();
 
     public static IEnumerable<(Manufacturer Maker, string Page)> All => ManufacturerList.Default.All
-        .Where(maker => maker.Id is not ("nvidia" or "hp" or "hyperx")) // Their terms do not allow programs. Check these by hand.
+        .Where(maker => maker.Id is not ("nvidia" or "hp" or "hyperx" or "asus" or "msi" or "asrock")) // Their terms do not allow programs. Check these by hand.
         .SelectMany(maker => maker.Pages.Values.Prepend(maker.Page).Distinct().Select(page => (maker, page)))
         .Concat(IntelSource.Pages.Select(page => (ManufacturerList.Default.ByName("Intel")!, page)));
 
