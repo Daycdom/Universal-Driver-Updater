@@ -53,7 +53,7 @@ internal static class CheckReport
     private static void WritePart(TextWriter output, CheckedPart part)
     {
         output.WriteLine();
-        output.WriteLine($"  {DisplayText.Clean(part.Part.Name)} ({ScanReport.Label(part.Part.Type)})");
+        output.WriteLine($"  {DisplayText.Clean(part.Part.Name)} ({part.Part.Type.Label()})");
         output.WriteLine($"    {ResultText.For(part.Result)}");
         if (part.Result.Download is { } download)
         {

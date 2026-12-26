@@ -25,7 +25,7 @@ internal static class ScanReport
 
         foreach (var type in Order)
         {
-            WriteDevices(output, Label(type), parts[type]);
+            WriteDevices(output, type.Label(), parts[type]);
         }
 
         WriteProducts(output, products, all);
@@ -55,19 +55,6 @@ internal static class ScanReport
         }
     }
 
-    internal static string Label(PartType type) => type switch
-    {
-        PartType.ProcessorAndChipset => "Processor and chipset",
-        PartType.WiredInternet => "Wired internet",
-        PartType.WiFi => "Wi-Fi",
-        PartType.Usb => "USB",
-        PartType.Camera => "Camera or scanner",
-        PartType.CardReader => "Card reader",
-        PartType.Fingerprint => "Fingerprint reader",
-        PartType.OtherInput => "Other input",
-        PartType.WindowsComponent => "Windows",
-        _ => type.ToString(),
-    };
 
     private static void WriteComputer(TextWriter output, ComputerInfo computer)
     {
@@ -112,7 +99,7 @@ internal static class ScanReport
         output.WriteLine("Plug-in devices");
         foreach (var product in products)
         {
-            var kinds = string.Join(", ", product.Kinds.Select(Label));
+            var kinds = string.Join(", ", product.Kinds.Select(type => type.Label()));
             var code = product.VendorCode is null ? "" : $" [{product.VendorCode}:{product.ProductCode}]";
             output.WriteLine($"  {DisplayText.Clean(product.Name)} ({kinds}){code}");
             foreach (var device in product.Devices.Where(d => all || d.ProblemCode != 0 || d.HasMakerDriver))

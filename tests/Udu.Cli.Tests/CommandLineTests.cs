@@ -101,7 +101,7 @@ public sealed class CommandLineTests : IDisposable
     {
         foreach (var type in Enum.GetValues<PartType>())
         {
-            Assert.False(string.IsNullOrWhiteSpace(ScanReport.Label(type)));
+            Assert.False(string.IsNullOrWhiteSpace(type.Label()));
         }
 
         string[] classes =

@@ -4,12 +4,17 @@
     <OutputType>WinExe</OutputType>
     <TargetFramework>net10.0-windows</TargetFramework>
     <UseWPF>true</UseWPF>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
   </PropertyGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\Udu.Core\Udu.Core.csproj" />
     <ProjectReference Include="..\Udu.Providers\Udu.Providers.csproj" />
     <ProjectReference Include="..\Udu.Windows\Udu.Windows.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Udu.App.Tests" />
   </ItemGroup>
 
 </Project>

@@ -41,7 +41,11 @@ public sealed class DriverChecker(ManufacturerList manufacturers, IDriverSource 
 {
     private readonly MakerFinder _makers = new(manufacturers);
 
-    public async Task<IReadOnlyList<CheckedPart>> CheckAsync(HardwareScan scan, CancellationToken cancellation = default)
+    /// <param name="scan">What to check.</param>
+    /// <param name="progress">Told how many parts are done, out of how many.</param>
+    /// <param name="cancellation">Stops the check.</param>
+    public async Task<IReadOnlyList<CheckedPart>> CheckAsync(
+        HardwareScan scan, IProgress<(int Done, int Total)>? progress = null, CancellationToken cancellation = default)
     {
         ArgumentNullException.ThrowIfNull(scan);
 
@@ -49,6 +53,8 @@ public sealed class DriverChecker(ManufacturerList manufacturers, IDriverSource 
         var parts = PartToCheck.From(scan);
         foreach (var part in parts)
         {
+            cancellation.ThrowIfCancellationRequested();
+            progress?.Report((results.Count, parts.Count));
             results.Add(await CheckAsync(part, CardOf(part, parts), scan.Computer, cancellation).ConfigureAwait(false));
         }
 

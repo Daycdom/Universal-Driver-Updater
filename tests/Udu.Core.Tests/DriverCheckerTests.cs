@@ -254,7 +254,7 @@ public class DriverCheckerTests
         var checker = new DriverChecker(ManufacturerList.Default, source);
         var scan = new HardwareScan(CustomPc, [Device(@"PCI\VEN_10DE&DEV_2684", "Display", "NVIDIA")]);
 
-        await Assert.ThrowsAnyAsync<OperationCanceledException>(() => checker.CheckAsync(scan, stop.Token));
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(() => checker.CheckAsync(scan, cancellation: stop.Token));
     }
 
     [Fact]
