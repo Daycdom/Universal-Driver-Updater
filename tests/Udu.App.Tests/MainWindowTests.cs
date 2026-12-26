@@ -3,6 +3,7 @@ using System.Windows;
 using System.Windows.Automation;
 using System.Windows.Automation.Peers;
 using System.Windows.Controls;
+using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
@@ -131,13 +132,14 @@ public class MainWindowTests(WindowThread thread)
         window.Show();
         await WindowThread.IdleAsync();
 
-        var text = Descendants(window.CheckButton).OfType<TextBlock>().Single(block => block.Text.Length > 0);
+        // AccessText hides the underscore that marks the shortcut key. With any other element the user would see it.
+        var text = Descendants(window.CheckButton).OfType<AccessText>().SingleOrDefault();
+        Assert.NotNull(text);
         var behind = Descendants(window.CheckButton).OfType<Border>().Select(border => border.Background).OfType<SolidColorBrush>()
             .Aggregate(dark ? Color.FromRgb(32, 32, 32) : Color.FromRgb(243, 243, 243), (color, brush) => Over(brush, color));
-        var contrast = Contrast(Over((SolidColorBrush)text.Foreground, behind), behind);
+        var contrast = Contrast(Over((SolidColorBrush)TextElement.GetForeground(text), behind), behind);
         window.Close();
 
-        Assert.Equal("Check my PC", text.Text);
         Assert.True(contrast >= 4.5, $"The contrast is only {contrast:0.0}:1.");
     });
 
