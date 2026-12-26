@@ -54,10 +54,11 @@
     "domains": ["dell.com"],
     "page": "https://www.dell.com/support/home/en-us?app=drivers",
     "makesComputers": true,
+    "listsDrivers": true,
     "names": ["Dell", "Alienware"],
     "codes": {
       "pci": ["1028"],
-      "usb": ["413C"],
+      "usb": ["413C", "187C"],
       "monitor": ["DEL"]
     }
   },
@@ -127,6 +128,7 @@
     "domains": ["lenovo.com"],
     "page": "https://pcsupport.lenovo.com/us/en/",
     "makesComputers": true,
+    "listsDrivers": true,
     "names": ["Lenovo"],
     "codes": {
       "pci": ["17AA"],

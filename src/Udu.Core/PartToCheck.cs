@@ -11,6 +11,16 @@ namespace Udu.Core;
 public sealed partial record PartToCheck(
     string Name, PartType Type, Device Device, IReadOnlyList<Device> Devices, PlugInProduct? Product)
 {
+    // Common parts that Windows calls only "Unknown device" until their driver is installed.
+    private static readonly Dictionary<string, string> AcpiNames = new()
+    {
+        ["INTC1056"] = "Serial IO GPIO controller",
+        ["INTC1078"] = "HID Event Filter",
+    };
+
+    /// <summary>True when Windows says that some of it does not work, although it has a driver.</summary>
+    public bool HasProblem => Devices.Any(device => device.HasProblem);
+
     public bool IsMissingDriver => Devices.Any(device => device.IsMissingDriver);
 
     /// <summary>Lists what to check. Software and standard Windows entries are left out.</summary>
@@ -48,12 +58,24 @@ public sealed partial record PartToCheck(
         parts.AddRange(products.Select(product => new PartToCheck(
             product.Name,
             product.Kinds.Count > 0 ? product.Kinds[0] : PartType.Other,
-            product.Devices.FirstOrDefault(d => d.IsMissingDriver)
-                ?? product.Devices.FirstOrDefault(d => d.HasMakerDriver)
-                ?? product.Devices[0],
+            MainDevice(product),
             product.Devices,
             product)));
         return parts;
+    }
+
+    // A product can have several drivers, such as a printer's and its fax's. The one for its main function counts.
+    private static Device MainDevice(PlugInProduct product)
+    {
+        var kind = product.Kinds.Count > 0 ? product.Kinds[0] : PartType.Other;
+        return product.Devices
+            .OrderByDescending(d => d.IsMissingDriver)
+            .ThenByDescending(d => d.HasProblem)
+            .ThenByDescending(d => d.HasMakerDriver && PartClassifier.Classify(d) != PartType.WindowsComponent)
+            .ThenByDescending(d => PartClassifier.Classify(d) == kind)
+            .ThenBy(d => d.Name.Contains("fax", StringComparison.OrdinalIgnoreCase))
+            .ThenByDescending(d => d.HasMakerDriver)
+            .First();
     }
 
     // Without a driver, Windows knows only "Unknown device" or a vague name, while the public ID list may know more.
@@ -73,8 +95,23 @@ public sealed partial record PartToCheck(
             }
         }
 
+        // The part's own code, such as INTC1056, is what other people name when they write about it.
+        foreach (var match in device.HardwareIds.Select(id => AcpiDevice().Match(id)).Where(match => match.Success))
+        {
+            var (vendor, code) = (match.Groups[1].Value.ToUpperInvariant(), match.Groups[2].Value.ToUpperInvariant());
+            if (ManufacturerList.Default.ByAcpi(vendor) is { } maker)
+            {
+                return AcpiNames.GetValueOrDefault(vendor + code) is { } known
+                    ? $"{maker.Name} {known} ({vendor}{code})"
+                    : $"{maker.Name} device ({vendor}{code})";
+            }
+        }
+
         return device.HardwareIds.Count > 0 ? $"{device.Name} ({device.HardwareIds[0]})" : device.Name;
     }
+
+    [GeneratedRegex(@"^ACPI\\(?:VEN_)?([A-Z]{4})(?:&DEV_)?([0-9A-F]{4})$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
+    private static partial Regex AcpiDevice();
 
     [GeneratedRegex(@"^PCI\\VEN_([0-9A-F]{4})&DEV_([0-9A-F]{4})", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
     private static partial Regex PciDevice();

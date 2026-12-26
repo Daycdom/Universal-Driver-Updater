@@ -1,0 +1,989 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Manifest baseLocation="downloads.dell.com" dateTime="2026-12-23T02:33:41-06:00" identifier="d4f73456-0b01-41ae-a838-cda9d6107cd5" releaseID="D0T8G" version="2026.12.23" xmlns="openmanage/cm/dm">
+  <SoftwareComponent schemaVersion="3.0" releaseID="45VTM" releaseDate="November 06, 2020" vendorVersion="8.7.10401.16510" dellVersion="A08" packageType="LW64" path="FOLDER06688861M/5/Intel-Dynamic-Tuning-Driver_45VTM_WIN64_8.7.10401.16510_A08_02.EXE" packageID="45VTM" dateTime="2020-08-06T05:01:09-05:00" size="20152368" identifier="bb4001cd-b35c-491b-8d1a-1acfdc254883" baseBuildNumber="17134">
+    <Name>
+      <Display lang="en"><![CDATA[Intel Dynamic Tuning Driver]]></Display>
+    </Name>
+    <ComponentType value="DRVR">
+      <Display lang="en"><![CDATA[Driver]]></Display>
+    </ComponentType>
+    <Category value="CS">
+      <Display lang="en"><![CDATA[Chipset]]></Display>
+    </Category>
+    <SupportedDCHDevices>
+      <Device componentID="102309" guid="24c55303-c5ac-48e7-852b-4657d2bb1cfe" infType="base" componentType="DRVR" version="8.7.10401.16510">
+        <PCIInfo deviceID="0103" vendorID="8086" subDeviceID="" subVendorID="" />
+        <PCIInfo deviceID="0153" vendorID="8086" subDeviceID="" subVendorID="" />
+        <PCIInfo deviceID="0A03" vendorID="8086" subDeviceID="" subVendorID="" />
+        <PCIInfo deviceID="0A8C" vendorID="8086" subDeviceID="" subVendorID="" />
+      </Device>
+      <Device componentID="102309" guid="90293c0b-94dc-413c-bb03-ad749f3749e7" infType="base" componentType="DRVR" version="8.7.10401.16510">
+        <Generic>ACPI\INT3400</Generic>
+        <Generic>ACPI\INT3401</Generic>
+        <Generic>ACPI\INT3402</Generic>
+      </Device>
+    </SupportedDCHDevices>
+    <SupportedSystems>
+      <Brand key="28" prefix="LAT">
+        <Display lang="en"><![CDATA[Latitude]]></Display>
+        <Model systemID="0A3F">
+          <Display lang="en"><![CDATA[9520]]></Display>
+        </Model>
+      </Brand>
+    </SupportedSystems>
+    <SupportedOperatingSystems>
+      <OperatingSystem osCode="IOT01" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0">
+        <Display lang="en"><![CDATA[Windows 10 64-Bit]]></Display>
+      </OperatingSystem>
+      <OperatingSystem osCode="IOTL3" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0">
+        <Display lang="en"><![CDATA[Windows 10 64-Bit]]></Display>
+      </OperatingSystem>
+      <OperatingSystem osCode="W10H4" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0">
+        <Display lang="en"><![CDATA[Windows 10 64-Bit]]></Display>
+      </OperatingSystem>
+      <OperatingSystem osCode="W10P4" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0">
+        <Display lang="en"><![CDATA[Windows 10 64-Bit]]></Display>
+      </OperatingSystem>
+      <OperatingSystem osCode="W21H4" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0">
+        <Display lang="en"><![CDATA[Windows 11]]></Display>
+      </OperatingSystem>
+      <OperatingSystem osCode="W21P4" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0">
+        <Display lang="en"><![CDATA[Windows 11]]></Display>
+      </OperatingSystem>
+    </SupportedOperatingSystems>
+    <ImportantInfo URL="https://www.dell.com/support/home/us/en/19/Drivers/DriversDetails?driverId=45VTM">
+      <Display lang="en"><![CDATA[NA]]></Display>
+    </ImportantInfo>
+    <Criticality value="1">
+      <Display lang="en"><![CDATA[Recommended]]></Display>
+    </Criticality>
+    <Cryptography>
+      <Hash algorithm="MD5">b646d14616ed73c14936418b39c7f4ca</Hash>
+      <Hash algorithm="SHA256">a9bc4512b8f691d1fabc8861046b9f02c2f85dcf50414c6cac0434fa76c4736f</Hash>
+      <Hash algorithm="SHA1">589e9c4fa1888414544fe3a3b4d7b194b2c758b6</Hash>
+    </Cryptography>
+    <AppliesTo>
+      <DeviceInformation>TBD</DeviceInformation>
+    </AppliesTo>
+    <DeviceGroup>
+      <OperatingSystem osCode="Windows10.0" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0" buildNumber="17134">
+        <Display lang="en"><![CDATA[Windows 10 x64-Bit]]></Display>
+      </OperatingSystem>
+      <Device>24c55303-c5ac-48e7-852b-4657d2bb1cfe</Device>
+      <Device>90293c0b-94dc-413c-bb03-ad749f3749e7</Device>
+    </DeviceGroup>
+  </SoftwareComponent>
+  <SoftwareComponent schemaVersion="3.0" releaseID="YW3XC" releaseDate="March 04, 2021" vendorVersion="1.0.1" dellVersion="1.0.1" packageType="LWXP" path="FOLDER06834987M/1/Latitude_9520_1.0.1.exe" packageID="YW3XC" dateTime="2020-06-05T01:44:48-05:00" size="24935496" identifier="7df3b73d-7abb-4404-ad51-38e1c6329baa">
+    <Name>
+      <Display lang="en"><![CDATA[Dell Latitude 9520 System BIOS]]></Display>
+    </Name>
+    <ComponentType value="BIOS">
+      <Display lang="en"><![CDATA[BIOS]]></Display>
+    </ComponentType>
+    <Category value="BI">
+      <Display lang="en"><![CDATA[BIOS]]></Display>
+    </Category>
+    <SupportedDevices>
+      <Device componentID="159" embedded="false">
+        <Display><![CDATA[Dell Latitude 9520]]></Display>
+      </Device>
+    </SupportedDevices>
+    <SupportedSystems>
+      <Brand key="28" prefix="LAT">
+        <Display lang="en"><![CDATA[Latitude]]></Display>
+        <Model systemID="0A3F">
+          <Display lang="en"><![CDATA[9520]]></Display>
+        </Model>
+      </Brand>
+    </SupportedSystems>
+    <ImportantInfo URL="https://www.dell.com/support/home/us/en/19/Drivers/DriversDetails?driverId=YW3XC">
+      <Display lang="en"><![CDATA[NA]]></Display>
+    </ImportantInfo>
+    <Criticality value="1">
+      <Display lang="en"><![CDATA[Recommended]]></Display>
+    </Criticality>
+    <Cryptography>
+      <Hash algorithm="MD5">cff0e5e5a9495093456269a9b6bf40cd</Hash>
+      <Hash algorithm="SHA256">cecbd67bde76814b91ec8ea1f5e4f2c8b85cbc0b1f4b2271d0113f2897f85e7d</Hash>
+      <Hash algorithm="SHA1">d0e605ed9e4e342b622bd3f79824cc75fb58bd42</Hash>
+    </Cryptography>
+  </SoftwareComponent>
+  <SoftwareComponent schemaVersion="3.0" releaseID="VVP5W" releaseDate="June 01, 2023" vendorVersion="10.0.220.1" dellVersion="A80" packageType="LWXP" path="FOLDER10054242M/3/Realtek-High-Definition-Audio-Driver_VVP5W_WIN_10.0.220.1_A80_01.EXE" packageID="VVP5W" dateTime="2023-04-29T13:33:14-05:00" size="413035784" identifier="ea0c3af7-8e75-4d3e-b4d6-903237868312" baseBuildNumber="19041">
+    <Name>
+      <Display lang="en"><![CDATA[Realtek Audio Driver]]></Display>
+    </Name>
+    <ComponentType value="DRVR">
+      <Display lang="en"><![CDATA[Driver]]></Display>
+    </ComponentType>
+    <Category value="AU">
+      <Display lang="en"><![CDATA[Audio]]></Display>
+    </Category>
+    <SupportedDCHDevices>
+      <Device componentID="109299" guid="715832e8-1b4c-4b79-9e22-dbbae896a73b" infType="base" componentType="DRVR" version="10.0.220.1">
+        <PCIInfo deviceID="0711" vendorID="025D" subDeviceID="0A3F" subVendorID="1028" />
+        <PCIInfo deviceID="0715" vendorID="025D" subDeviceID="0A3F" subVendorID="1028" />
+        <PCIInfo deviceID="1308" vendorID="025D" subDeviceID="0A3F" subVendorID="1028" />
+        <PCIInfo deviceID="0711" vendorID="025D" subDeviceID="0983" subVendorID="1028" />
+      </Device>
+    </SupportedDCHDevices>
+    <SupportedSystems>
+      <Brand key="28" prefix="LAT">
+        <Display lang="en"><![CDATA[Latitude]]></Display>
+        <Model systemID="0A3F">
+          <Display lang="en"><![CDATA[9520]]></Display>
+        </Model>
+      </Brand>
+    </SupportedSystems>
+    <SupportedOperatingSystems>
+      <OperatingSystem osCode="IOTL3" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0">
+        <Display lang="en"><![CDATA[Windows 10 64-Bit]]></Display>
+      </OperatingSystem>
+      <OperatingSystem osCode="IOTL4" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0">
+        <Display lang="en"><![CDATA[Windows 10 64-bit LTSC2021]]></Display>
+      </OperatingSystem>
+      <OperatingSystem osCode="W10H4" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0">
+        <Display lang="en"><![CDATA[Windows 10 64-Bit]]></Display>
+      </OperatingSystem>
+      <OperatingSystem osCode="W10P4" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0">
+        <Display lang="en"><![CDATA[Windows 10 64-Bit]]></Display>
+      </OperatingSystem>
+      <OperatingSystem osCode="W21H4" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0">
+        <Display lang="en"><![CDATA[Windows 11]]></Display>
+      </OperatingSystem>
+      <OperatingSystem osCode="W21P4" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0">
+        <Display lang="en"><![CDATA[Windows 11]]></Display>
+      </OperatingSystem>
+    </SupportedOperatingSystems>
+    <ImportantInfo URL="https://www.dell.com/support/home/us/en/19/Drivers/DriversDetails?driverId=VVP5W">
+      <Display lang="en"><![CDATA[NA]]></Display>
+    </ImportantInfo>
+    <Criticality value="1">
+      <Display lang="en"><![CDATA[Recommended]]></Display>
+    </Criticality>
+    <Cryptography>
+      <Hash algorithm="MD5">f51ff2637b3eb313bc4f8da1360f73be</Hash>
+      <Hash algorithm="SHA256">be54abeee50146c07a09fd467ece1d7431a088f059831eb5a8c8d41faffd16e9</Hash>
+      <Hash algorithm="SHA1">d282882035853bf3439e5b5b3b7a96449fad0e29</Hash>
+    </Cryptography>
+    <AppliesTo>
+      <DeviceInformation>Realtek SoundWire Audio</DeviceInformation>
+    </AppliesTo>
+    <DeviceGroup>
+      <OperatingSystem osCode="Windows10" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0" buildNumber="0">
+        <Display lang="en"><![CDATA[Windows 10 x64-Bit]]></Display>
+      </OperatingSystem>
+      <Device>715832e8-1b4c-4b79-9e22-dbbae896a73b</Device>
+    </DeviceGroup>
+  </SoftwareComponent>
+  <SoftwareComponent schemaVersion="3.0" releaseID="4JDC5" releaseDate="March 15, 2024" vendorVersion="23.20.1.1" dellVersion="A40" packageType="LWXP" path="FOLDER11096850M/10/Intel-BE200-AX411-AX211-AX210-AX201-AX200-9560-9462-9260-7265-3165_4JDC5_WIN_23.20.1.1_A40_04.EXE" packageID="4JDC5" dateTime="2024-01-08T06:33:29-06:00" size="83040576" identifier="a0261261-d95d-42ef-8904-5674464ddfa2" baseBuildNumber="0">
+    <Name>
+      <Display lang="en"><![CDATA[Intel BE200/AX411/AX211/AX210/AX201/AX200/9560/9462/9260/7265/3165 Wi-Fi UWD Driver]]></Display>
+    </Name>
+    <ComponentType value="DRVR">
+      <Display lang="en"><![CDATA[Driver]]></Display>
+    </ComponentType>
+    <Category value="NI">
+      <Display lang="en"><![CDATA[Network]]></Display>
+    </Category>
+    <SupportedDCHDevices>
+      <Device componentID="103305" guid="8c8f0873-f320-4391-bcaf-f8f9ca5ad6fe" infType="base" componentType="DRVR" version="23.20.1.1">
+        <PCIInfo deviceID="2725" vendorID="8086" subDeviceID="0020" subVendorID="8086" />
+        <PCIInfo deviceID="2725" vendorID="8086" subDeviceID="0024" subVendorID="8086" />
+        <PCIInfo deviceID="2725" vendorID="8086" subDeviceID="2020" subVendorID="8086" />
+        <PCIInfo deviceID="2725" vendorID="8086" subDeviceID="4020" subVendorID="8086" />
+      </Device>
+      <Device componentID="103305" guid="f4d8a6c0-26e8-4706-845f-a0c4a735376a" infType="base" componentType="DRVR" version="23.20.1.1">
+        <PCIInfo deviceID="02F0" vendorID="8086" subDeviceID="0030" subVendorID="8086" />
+        <PCIInfo deviceID="02F0" vendorID="8086" subDeviceID="0034" subVendorID="8086" />
+        <PCIInfo deviceID="02F0" vendorID="8086" subDeviceID="0038" subVendorID="8086" />
+        <PCIInfo deviceID="02F0" vendorID="8086" subDeviceID="003C" subVendorID="8086" />
+      </Device>
+    </SupportedDCHDevices>
+    <SupportedSystems>
+      <Brand key="28" prefix="LAT">
+        <Display lang="en"><![CDATA[Latitude]]></Display>
+        <Model systemID="0A3F">
+          <Display lang="en"><![CDATA[9520]]></Display>
+        </Model>
+      </Brand>
+    </SupportedSystems>
+    <SupportedOperatingSystems>
+      <OperatingSystem osCode="IOT01" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0">
+        <Display lang="en"><![CDATA[Windows 10 64-Bit]]></Display>
+      </OperatingSystem>
+      <OperatingSystem osCode="IOTL3" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0">
+        <Display lang="en"><![CDATA[Windows 10 64-Bit]]></Display>
+      </OperatingSystem>
+      <OperatingSystem osCode="IOTL4" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0">
+        <Display lang="en"><![CDATA[Windows 10 64-bit LTSC2021]]></Display>
+      </OperatingSystem>
+      <OperatingSystem osCode="W10H4" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0">
+        <Display lang="en"><![CDATA[Windows 10 64-Bit]]></Display>
+      </OperatingSystem>
+      <OperatingSystem osCode="W10P4" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0">
+        <Display lang="en"><![CDATA[Windows 10 64-Bit]]></Display>
+      </OperatingSystem>
+      <OperatingSystem osCode="W21H4" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0">
+        <Display lang="en"><![CDATA[Windows 11]]></Display>
+      </OperatingSystem>
+      <OperatingSystem osCode="W21P4" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0">
+        <Display lang="en"><![CDATA[Windows 11]]></Display>
+      </OperatingSystem>
+      <OperatingSystem osCode="WEL16" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0">
+        <Display lang="en"><![CDATA[Windows 10 64-Bit]]></Display>
+      </OperatingSystem>
+    </SupportedOperatingSystems>
+    <ImportantInfo URL="https://www.dell.com/support/home/us/en/19/Drivers/DriversDetails?driverId=4JDC5">
+      <Display lang="en"><![CDATA[NA]]></Display>
+    </ImportantInfo>
+    <Criticality value="2">
+      <Display lang="en"><![CDATA[Urgent]]></Display>
+    </Criticality>
+    <Cryptography>
+      <Hash algorithm="MD5">7f424faaa1ba140315ed2008b984ca9e</Hash>
+      <Hash algorithm="SHA256">8d6583723b671de808adea375c790f2f7423e82193bc85e8de92f568c58d45a3</Hash>
+      <Hash algorithm="SHA1">171442681814edc5e8720895d6cf78d737ecd656</Hash>
+    </Cryptography>
+    <AppliesTo>
+      <DeviceInformation>Driver</DeviceInformation>
+    </AppliesTo>
+    <DeviceGroup>
+      <OperatingSystem osCode="Windows10" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0" buildNumber="16299">
+        <Display lang="en"><![CDATA[Windows 10 x64-Bit]]></Display>
+      </OperatingSystem>
+      <Device>8c8f0873-f320-4391-bcaf-f8f9ca5ad6fe</Device>
+      <Device>f4d8a6c0-26e8-4706-845f-a0c4a735376a</Device>
+    </DeviceGroup>
+  </SoftwareComponent>
+  <SoftwareComponent schemaVersion="3.0" releaseID="WTP49" releaseDate="December 11, 2024" vendorVersion="23.90.0.8" dellVersion="A42" packageType="LW64" path="FOLDER12335495M/2/Intel-BE202-BE201-BE200-AX411-AX211-AX210-AX201-AX200-9560-9462-9260_WTP49_WIN64_23.90.0.8_A42.EXE" packageID="WTP49" dateTime="2024-09-06T02:40:17-05:00" size="90326960" identifier="5b7b4828-3e5a-47f3-a044-4cd18c549982" baseBuildNumber="16299">
+    <Name>
+      <Display lang="en"><![CDATA[Intel BE202/BE201/BE200/AX411/AX211/AX210/AX201/AX200/9560/9462/9260 Bluetooth UWD Driver]]></Display>
+    </Name>
+    <ComponentType value="DRVR">
+      <Display lang="en"><![CDATA[Driver]]></Display>
+    </ComponentType>
+    <Category value="NI">
+      <Display lang="en"><![CDATA[Network]]></Display>
+    </Category>
+    <SupportedDCHDevices>
+      <Device componentID="103306" guid="34b59dfd-ac21-4421-bc65-f594df85db05" infType="base" componentType="DRVR" version="23.90.0.8">
+        <Generic>USB\VID_8087&amp;PID_0032&amp;REV_0000</Generic>
+        <Generic>USB\VID_8087&amp;PID_0032&amp;REV_0001</Generic>
+      </Device>
+      <Device componentID="103306" guid="5b5245b5-837a-4215-a33f-4f4c0a145786" infType="base" componentType="DRVR" version="23.90.0.8">
+        <Generic>USB\VID_8087&amp;PID_0025&amp;REV_0001</Generic>
+        <Generic>USB\VID_8087&amp;PID_0025&amp;REV_0002</Generic>
+      </Device>
+      <Device componentID="103306" guid="65cc345f-388b-4e54-8131-7384d31667c1" infType="base" componentType="DRVR" version="23.90.0.8">
+        <Generic>USB\VID_8087&amp;PID_0037&amp;REV_0000</Generic>
+        <Generic>USB\VID_8087&amp;PID_0037&amp;REV_0001</Generic>
+      </Device>
+      <Device componentID="103306" guid="68a4cda8-d6e7-4b0e-9daf-687b96b95f77" infType="base" componentType="DRVR" version="23.90.0.8">
+        <Generic>USB\VID_8087&amp;PID_0038&amp;REV_0000</Generic>
+        <Generic>USB\VID_8087&amp;PID_0038&amp;REV_0001</Generic>
+      </Device>
+    </SupportedDCHDevices>
+    <SupportedSystems>
+      <Brand key="28" prefix="LAT">
+        <Display lang="en"><![CDATA[Latitude]]></Display>
+        <Model systemID="0A3F">
+          <Display lang="en"><![CDATA[9520]]></Display>
+        </Model>
+      </Brand>
+    </SupportedSystems>
+    <SupportedOperatingSystems>
+      <OperatingSystem osCode="IOT01" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0">
+        <Display lang="en"><![CDATA[Windows 10 64-Bit]]></Display>
+      </OperatingSystem>
+      <OperatingSystem osCode="IOTL3" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0">
+        <Display lang="en"><![CDATA[Windows 10 64-Bit]]></Display>
+      </OperatingSystem>
+      <OperatingSystem osCode="IOTL4" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0">
+        <Display lang="en"><![CDATA[Windows 10 64-bit LTSC2021]]></Display>
+      </OperatingSystem>
+      <OperatingSystem osCode="IOTL5" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0">
+        <Display lang="en"><![CDATA[Windows 11 64-bit LTSC2024]]></Display>
+      </OperatingSystem>
+      <OperatingSystem osCode="W10H4" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0">
+        <Display lang="en"><![CDATA[Windows 10 64-Bit]]></Display>
+      </OperatingSystem>
+      <OperatingSystem osCode="W10P4" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0">
+        <Display lang="en"><![CDATA[Windows 10 64-Bit]]></Display>
+      </OperatingSystem>
+      <OperatingSystem osCode="W21H4" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0">
+        <Display lang="en"><![CDATA[Windows 11]]></Display>
+      </OperatingSystem>
+      <OperatingSystem osCode="W21P4" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0">
+        <Display lang="en"><![CDATA[Windows 11]]></Display>
+      </OperatingSystem>
+      <OperatingSystem osCode="WEL16" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0">
+        <Display lang="en"><![CDATA[Windows 10 64-Bit]]></Display>
+      </OperatingSystem>
+    </SupportedOperatingSystems>
+    <ImportantInfo URL="https://www.dell.com/support/home/us/en/19/Drivers/DriversDetails?driverId=WTP49">
+      <Display lang="en"><![CDATA[NA]]></Display>
+    </ImportantInfo>
+    <Criticality value="1">
+      <Display lang="en"><![CDATA[Recommended]]></Display>
+    </Criticality>
+    <Cryptography>
+      <Hash algorithm="MD5">afe1e03091f1fa9e2cbf67632c48c748</Hash>
+      <Hash algorithm="SHA256">ff87c955daceb1990857358c059a96a10de6d2029dac890b7d4bf5e38d077144</Hash>
+      <Hash algorithm="SHA1">14d7f239441b02802f5edf3ea8f8087230d02588</Hash>
+    </Cryptography>
+    <AppliesTo>
+      <DeviceInformation>Intel Bluetooth Driver</DeviceInformation>
+    </AppliesTo>
+    <DeviceGroup>
+      <OperatingSystem osCode="Windows10.0" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0" buildNumber="16299">
+        <Display lang="en"><![CDATA[Windows 10 x64-Bit]]></Display>
+      </OperatingSystem>
+      <Device>34b59dfd-ac21-4421-bc65-f594df85db05</Device>
+      <Device>5b5245b5-837a-4215-a33f-4f4c0a145786</Device>
+      <Device>65cc345f-388b-4e54-8131-7384d31667c1</Device>
+      <Device>68a4cda8-d6e7-4b0e-9daf-687b96b95f77</Device>
+      <Device>75f9567e-8c8c-4191-a6e4-b1ec4b85b389</Device>
+      <Device>7fbc93fd-34bb-4cdc-b952-3b5b9063ec20</Device>
+      <Device>88077b69-4d01-4b90-a297-fd1c44a3be03</Device>
+      <Device>c306af84-9fa8-4412-861c-78c465f36f19</Device>
+      <Device>c60b5584-7765-4bc8-9d66-8aacb98719da</Device>
+      <Device>e8939a3d-bac3-4df6-81a8-16bcc2e5f7e4</Device>
+      <Device>fece99d4-eabf-4da6-9f8d-19356ad3063c</Device>
+    </DeviceGroup>
+  </SoftwareComponent>
+  <SoftwareComponent schemaVersion="3.0" releaseID="YX5GV" releaseDate="January 07, 2025" vendorVersion="23.100.1.1" dellVersion="A43" packageType="LW64" path="FOLDER12401160M/3/Intel-BE202-BE201-BE200-AX411-AX211-AX210-AX201-AX200-9560-9462-9260_YX5GV_WIN64_23.100.1.1_A43_01.EXE" packageID="YX5GV" dateTime="2024-11-20T03:08:18-06:00" size="24520408" identifier="d594ae4a-9719-4fe5-bfc5-c2511128027a" baseBuildNumber="16299">
+    <Name>
+      <Display lang="en"><![CDATA[Intel BE202/BE201/BE200/AX411/AX211/AX210/AX201/AX200/9560/9462/9260 Bluetooth UWD Driver]]></Display>
+    </Name>
+    <ComponentType value="DRVR">
+      <Display lang="en"><![CDATA[Driver]]></Display>
+    </ComponentType>
+    <Category value="NI">
+      <Display lang="en"><![CDATA[Network]]></Display>
+    </Category>
+    <SupportedDCHDevices>
+      <Device componentID="103306" guid="0fd505a4-f35c-4238-a8d2-4dedb7e70fb3" infType="base" componentType="DRVR" version="23.100.1.1">
+        <Generic>USB\VID_8087&amp;PID_0033&amp;REV_0000</Generic>
+        <Generic>USB\VID_8087&amp;PID_0033&amp;REV_0001</Generic>
+      </Device>
+      <Device componentID="103306" guid="1f197672-53a4-4c11-b3e6-19a9ef446e58" infType="base" componentType="DRVR" version="23.100.0.4">
+        <Generic>USB\VID_8087&amp;PID_0026&amp;REV_0000</Generic>
+        <Generic>USB\VID_8087&amp;PID_0026&amp;REV_0001</Generic>
+        <Generic>USB\VID_8087&amp;PID_0026&amp;REV_0002</Generic>
+      </Device>
+      <Device componentID="103306" guid="3073804e-73b4-4d30-8b06-03e3da206b3c" infType="base" componentType="DRVR" version="23.100.0.4">
+        <Generic>USB\VID_8087&amp;PID_0032&amp;REV_0000</Generic>
+        <Generic>USB\VID_8087&amp;PID_0032&amp;REV_0001</Generic>
+      </Device>
+      <Device componentID="103306" guid="76447afc-2fb8-426c-9f54-c44c6b0203fc" infType="base" componentType="DRVR" version="23.100.0.4">
+        <Generic>USB\VID_8087&amp;PID_0029&amp;REV_0000</Generic>
+        <Generic>USB\VID_8087&amp;PID_0029&amp;REV_0001</Generic>
+      </Device>
+    </SupportedDCHDevices>
+    <SupportedSystems>
+      <Brand key="28" prefix="LAT">
+        <Display lang="en"><![CDATA[Latitude]]></Display>
+        <Model systemID="0A3F">
+          <Display lang="en"><![CDATA[9520]]></Display>
+        </Model>
+      </Brand>
+    </SupportedSystems>
+    <SupportedOperatingSystems>
+      <OperatingSystem osCode="IOT01" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0">
+        <Display lang="en"><![CDATA[Windows 10 64-Bit]]></Display>
+      </OperatingSystem>
+      <OperatingSystem osCode="IOTL3" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0">
+        <Display lang="en"><![CDATA[Windows 10 64-Bit]]></Display>
+      </OperatingSystem>
+      <OperatingSystem osCode="IOTL4" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0">
+        <Display lang="en"><![CDATA[Windows 10 64-bit LTSC2021]]></Display>
+      </OperatingSystem>
+      <OperatingSystem osCode="IOTL5" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0">
+        <Display lang="en"><![CDATA[Windows 11 64-bit LTSC2024]]></Display>
+      </OperatingSystem>
+      <OperatingSystem osCode="W10H4" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0">
+        <Display lang="en"><![CDATA[Windows 10 64-Bit]]></Display>
+      </OperatingSystem>
+      <OperatingSystem osCode="W10P4" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0">
+        <Display lang="en"><![CDATA[Windows 10 64-Bit]]></Display>
+      </OperatingSystem>
+      <OperatingSystem osCode="W21H4" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0">
+        <Display lang="en"><![CDATA[Windows 11]]></Display>
+      </OperatingSystem>
+      <OperatingSystem osCode="W21P4" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0">
+        <Display lang="en"><![CDATA[Windows 11]]></Display>
+      </OperatingSystem>
+      <OperatingSystem osCode="WEL16" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0">
+        <Display lang="en"><![CDATA[Windows 10 64-Bit]]></Display>
+      </OperatingSystem>
+    </SupportedOperatingSystems>
+    <ImportantInfo URL="https://www.dell.com/support/home/us/en/19/Drivers/DriversDetails?driverId=YX5GV">
+      <Display lang="en"><![CDATA[NA]]></Display>
+    </ImportantInfo>
+    <Criticality value="1">
+      <Display lang="en"><![CDATA[Recommended]]></Display>
+    </Criticality>
+    <Cryptography>
+      <Hash algorithm="MD5">4e2a227e157cf227b27bb49001797d34</Hash>
+      <Hash algorithm="SHA256">a817e591e906f1379bdc7f2d402bf06688f240f058636970f23147af79a3d78e</Hash>
+      <Hash algorithm="SHA1">3781e521f8255fefb0ee86a9faed7ea8ac14c703</Hash>
+    </Cryptography>
+    <AppliesTo>
+      <DeviceInformation>Intel Bluetooth Driver</DeviceInformation>
+    </AppliesTo>
+    <DeviceGroup>
+      <OperatingSystem osCode="Windows10.0" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0" buildNumber="16299">
+        <Display lang="en"><![CDATA[Windows 10 x64-Bit]]></Display>
+      </OperatingSystem>
+      <Device>0fd505a4-f35c-4238-a8d2-4dedb7e70fb3</Device>
+      <Device>1f197672-53a4-4c11-b3e6-19a9ef446e58</Device>
+      <Device>3073804e-73b4-4d30-8b06-03e3da206b3c</Device>
+      <Device>76447afc-2fb8-426c-9f54-c44c6b0203fc</Device>
+      <Device>7ac134cf-6470-47d2-be4d-41ed2f8088eb</Device>
+      <Device>93aa90f5-cd91-4a47-ae5e-5b2fb68b469f</Device>
+      <Device>b18c5cbd-c44b-47f4-9a3f-412abfc43c09</Device>
+      <Device>b8352da6-8930-4b37-865a-ee796f25201a</Device>
+      <Device>bc376bba-34e9-4892-95fb-30dbcdfd0be9</Device>
+      <Device>bdfa9f4e-97b9-423d-a367-23546a0151d9</Device>
+      <Device>c06fc153-77b1-4bb9-ad5f-40f1a91fb7a7</Device>
+    </DeviceGroup>
+  </SoftwareComponent>
+  <SoftwareComponent schemaVersion="3.0" releaseID="31DGF" releaseDate="January 09, 2026" vendorVersion="32.0.101.7080" dellVersion="A18" packageType="LW64" path="FOLDER13921488M/1/Intel-Graphics-UHD-Iris-Xe-Arc-Arc-Pro-Graphics-Driver_31DGF_WIN64_32.0.101.7080_A18.EXE" packageID="31DGF" dateTime="2025-11-18T09:06:51-06:00" size="957589976" identifier="af6b230c-2090-492e-b0a6-184eebaaa801" baseBuildNumber="16299">
+    <Name>
+      <Display lang="en"><![CDATA[Intel Graphics/UHD/Iris Xe/Arc/Arc Pro Graphics Driver and Intel Graphics Software Application]]></Display>
+    </Name>
+    <ComponentType value="DRVR">
+      <Display lang="en"><![CDATA[Driver]]></Display>
+    </ComponentType>
+    <Category value="VI">
+      <Display lang="en"><![CDATA[Video]]></Display>
+    </Category>
+    <SupportedDCHDevices>
+      <Device componentID="103292" guid="22abb8bc-eb0b-42ca-b2dd-cae811a90629" infType="extension" componentType="DRVR" id="{69CB4EDD-BAFE-4F9A-9135-C1F284D6860D}" version="32.0.101.7080" />
+      <Device componentID="103292" guid="7cc06f7f-e5f3-41e0-b9b3-69e0fc4cebf0" infType="base" componentType="DRVR" version="32.0.101.7080">
+        <PCIInfo deviceID="9A40" vendorID="8086" subDeviceID="0A3F" subVendorID="1028" />
+        <PCIInfo deviceID="9A49" vendorID="8086" subDeviceID="0A3F" subVendorID="1028" />
+        <PCIInfo deviceID="9A60" vendorID="8086" subDeviceID="0A3F" subVendorID="1028" />
+        <PCIInfo deviceID="9A68" vendorID="8086" subDeviceID="0A3F" subVendorID="1028" />
+      </Device>
+      <Device componentID="103292" guid="825efe3e-dc30-4ac9-9747-402b6e357504" infType="base" componentType="DRVR" version="32.0.101.7080">
+        <PCIInfo deviceID="9A40" vendorID="8086" subDeviceID="0A3F" subVendorID="1028" />
+        <PCIInfo deviceID="9A49" vendorID="8086" subDeviceID="0A3F" subVendorID="1028" />
+        <PCIInfo deviceID="9A60" vendorID="8086" subDeviceID="0A3F" subVendorID="1028" />
+        <PCIInfo deviceID="9A68" vendorID="8086" subDeviceID="0A3F" subVendorID="1028" />
+      </Device>
+      <Device componentID="103292" guid="6fa100be-51a5-49ca-b54a-6232269db7c3" infType="base" componentType="DRVR" version="32.0.101.7080">
+        <PCIInfo deviceID="9A40" vendorID="8086" subDeviceID="0A3F" subVendorID="1028" />
+        <PCIInfo deviceID="9A49" vendorID="8086" subDeviceID="0A3F" subVendorID="1028" />
+        <PCIInfo deviceID="9A60" vendorID="8086" subDeviceID="0A3F" subVendorID="1028" />
+        <PCIInfo deviceID="9A68" vendorID="8086" subDeviceID="0A3F" subVendorID="1028" />
+      </Device>
+      <Device componentID="103292" guid="88a5e237-a04a-4198-a375-a668f9eaae17" infType="base" componentType="DRVR" version="32.0.101.7080">
+        <PCIInfo deviceID="9A40" vendorID="8086" subDeviceID="0A3F" subVendorID="1028" />
+        <PCIInfo deviceID="9A49" vendorID="8086" subDeviceID="0A3F" subVendorID="1028" />
+        <PCIInfo deviceID="9A60" vendorID="8086" subDeviceID="0A3F" subVendorID="1028" />
+        <PCIInfo deviceID="9A68" vendorID="8086" subDeviceID="0A3F" subVendorID="1028" />
+      </Device>
+    </SupportedDCHDevices>
+    <SupportedSystems>
+      <Brand key="28" prefix="LAT">
+        <Display lang="en"><![CDATA[Latitude]]></Display>
+        <Model systemID="0A3F">
+          <Display lang="en"><![CDATA[9520]]></Display>
+        </Model>
+      </Brand>
+    </SupportedSystems>
+    <SupportedOperatingSystems>
+      <OperatingSystem osCode="W10H4" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0">
+        <Display lang="en"><![CDATA[Windows 10 64-Bit]]></Display>
+      </OperatingSystem>
+      <OperatingSystem osCode="W10P4" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0">
+        <Display lang="en"><![CDATA[Windows 10 64-Bit]]></Display>
+      </OperatingSystem>
+      <OperatingSystem osCode="W21H4" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0">
+        <Display lang="en"><![CDATA[Windows 11]]></Display>
+      </OperatingSystem>
+      <OperatingSystem osCode="W21P4" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0">
+        <Display lang="en"><![CDATA[Windows 11]]></Display>
+      </OperatingSystem>
+    </SupportedOperatingSystems>
+    <ImportantInfo URL="https://www.dell.com/support/home/us/en/19/Drivers/DriversDetails?driverId=31DGF">
+      <Display lang="en"><![CDATA[NA]]></Display>
+    </ImportantInfo>
+    <Criticality value="1">
+      <Display lang="en"><![CDATA[Recommended]]></Display>
+    </Criticality>
+    <Cryptography>
+      <Hash algorithm="MD5">8aeab9c92dd59c1e2a31523d55115f31</Hash>
+      <Hash algorithm="SHA256">829ea63661c567d49de7696736670bc8a0703ef0592867415bd4caaed29ec0a2</Hash>
+      <Hash algorithm="SHA1">abf9c84821511cd3bdaf87b78b7d60f52653aa88</Hash>
+    </Cryptography>
+    <AppliesTo>
+      <DeviceInformation>Intel UHD Graphics</DeviceInformation>
+    </AppliesTo>
+    <DeviceGroup>
+      <OperatingSystem osCode="Windows10.0" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0" buildNumber="16299">
+        <Display lang="en"><![CDATA[Windows 10 x64-Bit]]></Display>
+      </OperatingSystem>
+      <Device>22abb8bc-eb0b-42ca-b2dd-cae811a90629</Device>
+      <Device>277b67f2-8165-4ab7-913a-894afed6b1fa</Device>
+      <Device>682e51e8-8c3d-4a42-9beb-37346f3589ad</Device>
+      <Device>6ab1bfa2-fdf2-423a-9c6a-5d992b41d02b</Device>
+      <Device>7cc06f7f-e5f3-41e0-b9b3-69e0fc4cebf0</Device>
+      <Device>8176b5de-25a4-48ca-b0c2-02466055e06c</Device>
+      <Device>825efe3e-dc30-4ac9-9747-402b6e357504</Device>
+      <Device>8574ef0f-05b9-46f4-84e7-4102bc66d0b1</Device>
+      <Device>c78f9e88-edcd-499b-b858-78ab3a3b64de</Device>
+      <Device>cce03c2b-007c-45d2-bfb4-078e12b998b4</Device>
+      <Device>e5b446a9-e248-496e-8a10-399e1ff381d2</Device>
+      <Device>2bfe17c5-ac65-47d5-a035-ea1e4d500811</Device>
+      <Device>2ec91981-634e-4c24-bbf3-c93bd601b8a6</Device>
+      <Device>3ede76ce-bb60-476a-974e-2a567fe39402</Device>
+      <Device>41d47bb0-d49a-4eeb-a7ef-5bad80e743d1</Device>
+      <Device>5e8ec1c0-9d5f-459c-9518-8a017885d080</Device>
+      <Device>6fa100be-51a5-49ca-b54a-6232269db7c3</Device>
+      <Device>88a5e237-a04a-4198-a375-a668f9eaae17</Device>
+      <Device>922a80df-7a49-4a19-ac4c-9a1b2f31558d</Device>
+      <Device>b352166d-7d1b-4a26-91ed-b39c5eb856ea</Device>
+      <Device>e1621474-1f4b-4c3f-8c21-ae9d1af4a5cd</Device>
+      <Device>fbea3799-2900-4f9c-9094-1ba29b8a539a</Device>
+      <Device>22abb8bc-eb0b-42ca-b2dd-cae811a90629</Device>
+      <Device>277b67f2-8165-4ab7-913a-894afed6b1fa</Device>
+      <Device>682e51e8-8c3d-4a42-9beb-37346f3589ad</Device>
+      <Device>6ab1bfa2-fdf2-423a-9c6a-5d992b41d02b</Device>
+      <Device>7cc06f7f-e5f3-41e0-b9b3-69e0fc4cebf0</Device>
+      <Device>8176b5de-25a4-48ca-b0c2-02466055e06c</Device>
+      <Device>825efe3e-dc30-4ac9-9747-402b6e357504</Device>
+      <Device>8574ef0f-05b9-46f4-84e7-4102bc66d0b1</Device>
+      <Device>c78f9e88-edcd-499b-b858-78ab3a3b64de</Device>
+      <Device>cce03c2b-007c-45d2-bfb4-078e12b998b4</Device>
+      <Device>e5b446a9-e248-496e-8a10-399e1ff381d2</Device>
+      <Device>2bfe17c5-ac65-47d5-a035-ea1e4d500811</Device>
+      <Device>2ec91981-634e-4c24-bbf3-c93bd601b8a6</Device>
+      <Device>3ede76ce-bb60-476a-974e-2a567fe39402</Device>
+      <Device>41d47bb0-d49a-4eeb-a7ef-5bad80e743d1</Device>
+      <Device>5e8ec1c0-9d5f-459c-9518-8a017885d080</Device>
+      <Device>6fa100be-51a5-49ca-b54a-6232269db7c3</Device>
+      <Device>88a5e237-a04a-4198-a375-a668f9eaae17</Device>
+      <Device>922a80df-7a49-4a19-ac4c-9a1b2f31558d</Device>
+      <Device>b352166d-7d1b-4a26-91ed-b39c5eb856ea</Device>
+      <Device>e1621474-1f4b-4c3f-8c21-ae9d1af4a5cd</Device>
+      <Device>fbea3799-2900-4f9c-9094-1ba29b8a539a</Device>
+    </DeviceGroup>
+    <DeviceGroup>
+      <OperatingSystem osCode="Windows10.0" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0" buildNumber="17763">
+        <Display lang="en"><![CDATA[Windows 10 x64-Bit]]></Display>
+      </OperatingSystem>
+      <Device>22abb8bc-eb0b-42ca-b2dd-cae811a90629</Device>
+      <Device>277b67f2-8165-4ab7-913a-894afed6b1fa</Device>
+      <Device>682e51e8-8c3d-4a42-9beb-37346f3589ad</Device>
+      <Device>6ab1bfa2-fdf2-423a-9c6a-5d992b41d02b</Device>
+      <Device>7cc06f7f-e5f3-41e0-b9b3-69e0fc4cebf0</Device>
+      <Device>8176b5de-25a4-48ca-b0c2-02466055e06c</Device>
+      <Device>825efe3e-dc30-4ac9-9747-402b6e357504</Device>
+      <Device>8574ef0f-05b9-46f4-84e7-4102bc66d0b1</Device>
+      <Device>c78f9e88-edcd-499b-b858-78ab3a3b64de</Device>
+      <Device>cce03c2b-007c-45d2-bfb4-078e12b998b4</Device>
+      <Device>e5b446a9-e248-496e-8a10-399e1ff381d2</Device>
+      <Device>2bfe17c5-ac65-47d5-a035-ea1e4d500811</Device>
+      <Device>2ec91981-634e-4c24-bbf3-c93bd601b8a6</Device>
+      <Device>3ede76ce-bb60-476a-974e-2a567fe39402</Device>
+      <Device>41d47bb0-d49a-4eeb-a7ef-5bad80e743d1</Device>
+      <Device>5e8ec1c0-9d5f-459c-9518-8a017885d080</Device>
+      <Device>6fa100be-51a5-49ca-b54a-6232269db7c3</Device>
+      <Device>88a5e237-a04a-4198-a375-a668f9eaae17</Device>
+      <Device>922a80df-7a49-4a19-ac4c-9a1b2f31558d</Device>
+      <Device>b352166d-7d1b-4a26-91ed-b39c5eb856ea</Device>
+      <Device>e1621474-1f4b-4c3f-8c21-ae9d1af4a5cd</Device>
+      <Device>fbea3799-2900-4f9c-9094-1ba29b8a539a</Device>
+      <Device>22abb8bc-eb0b-42ca-b2dd-cae811a90629</Device>
+      <Device>277b67f2-8165-4ab7-913a-894afed6b1fa</Device>
+      <Device>682e51e8-8c3d-4a42-9beb-37346f3589ad</Device>
+      <Device>6ab1bfa2-fdf2-423a-9c6a-5d992b41d02b</Device>
+      <Device>7cc06f7f-e5f3-41e0-b9b3-69e0fc4cebf0</Device>
+      <Device>8176b5de-25a4-48ca-b0c2-02466055e06c</Device>
+      <Device>825efe3e-dc30-4ac9-9747-402b6e357504</Device>
+      <Device>8574ef0f-05b9-46f4-84e7-4102bc66d0b1</Device>
+      <Device>c78f9e88-edcd-499b-b858-78ab3a3b64de</Device>
+      <Device>cce03c2b-007c-45d2-bfb4-078e12b998b4</Device>
+      <Device>e5b446a9-e248-496e-8a10-399e1ff381d2</Device>
+      <Device>2bfe17c5-ac65-47d5-a035-ea1e4d500811</Device>
+      <Device>2ec91981-634e-4c24-bbf3-c93bd601b8a6</Device>
+      <Device>3ede76ce-bb60-476a-974e-2a567fe39402</Device>
+      <Device>41d47bb0-d49a-4eeb-a7ef-5bad80e743d1</Device>
+      <Device>5e8ec1c0-9d5f-459c-9518-8a017885d080</Device>
+      <Device>6fa100be-51a5-49ca-b54a-6232269db7c3</Device>
+      <Device>88a5e237-a04a-4198-a375-a668f9eaae17</Device>
+      <Device>922a80df-7a49-4a19-ac4c-9a1b2f31558d</Device>
+      <Device>b352166d-7d1b-4a26-91ed-b39c5eb856ea</Device>
+      <Device>e1621474-1f4b-4c3f-8c21-ae9d1af4a5cd</Device>
+      <Device>fbea3799-2900-4f9c-9094-1ba29b8a539a</Device>
+    </DeviceGroup>
+    <DeviceGroup>
+      <OperatingSystem osCode="Windows10.0" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0" buildNumber="18362">
+        <Display lang="en"><![CDATA[Windows 10 x64-Bit]]></Display>
+      </OperatingSystem>
+      <Device>22abb8bc-eb0b-42ca-b2dd-cae811a90629</Device>
+      <Device>277b67f2-8165-4ab7-913a-894afed6b1fa</Device>
+      <Device>682e51e8-8c3d-4a42-9beb-37346f3589ad</Device>
+      <Device>6ab1bfa2-fdf2-423a-9c6a-5d992b41d02b</Device>
+      <Device>7cc06f7f-e5f3-41e0-b9b3-69e0fc4cebf0</Device>
+      <Device>8176b5de-25a4-48ca-b0c2-02466055e06c</Device>
+      <Device>825efe3e-dc30-4ac9-9747-402b6e357504</Device>
+      <Device>8574ef0f-05b9-46f4-84e7-4102bc66d0b1</Device>
+      <Device>c78f9e88-edcd-499b-b858-78ab3a3b64de</Device>
+      <Device>cce03c2b-007c-45d2-bfb4-078e12b998b4</Device>
+      <Device>e5b446a9-e248-496e-8a10-399e1ff381d2</Device>
+      <Device>2bfe17c5-ac65-47d5-a035-ea1e4d500811</Device>
+      <Device>2ec91981-634e-4c24-bbf3-c93bd601b8a6</Device>
+      <Device>3ede76ce-bb60-476a-974e-2a567fe39402</Device>
+      <Device>41d47bb0-d49a-4eeb-a7ef-5bad80e743d1</Device>
+      <Device>5e8ec1c0-9d5f-459c-9518-8a017885d080</Device>
+      <Device>6fa100be-51a5-49ca-b54a-6232269db7c3</Device>
+      <Device>88a5e237-a04a-4198-a375-a668f9eaae17</Device>
+      <Device>922a80df-7a49-4a19-ac4c-9a1b2f31558d</Device>
+      <Device>b352166d-7d1b-4a26-91ed-b39c5eb856ea</Device>
+      <Device>e1621474-1f4b-4c3f-8c21-ae9d1af4a5cd</Device>
+      <Device>fbea3799-2900-4f9c-9094-1ba29b8a539a</Device>
+      <Device>22abb8bc-eb0b-42ca-b2dd-cae811a90629</Device>
+      <Device>277b67f2-8165-4ab7-913a-894afed6b1fa</Device>
+      <Device>682e51e8-8c3d-4a42-9beb-37346f3589ad</Device>
+      <Device>6ab1bfa2-fdf2-423a-9c6a-5d992b41d02b</Device>
+      <Device>7cc06f7f-e5f3-41e0-b9b3-69e0fc4cebf0</Device>
+      <Device>8176b5de-25a4-48ca-b0c2-02466055e06c</Device>
+      <Device>825efe3e-dc30-4ac9-9747-402b6e357504</Device>
+      <Device>8574ef0f-05b9-46f4-84e7-4102bc66d0b1</Device>
+      <Device>c78f9e88-edcd-499b-b858-78ab3a3b64de</Device>
+      <Device>cce03c2b-007c-45d2-bfb4-078e12b998b4</Device>
+      <Device>e5b446a9-e248-496e-8a10-399e1ff381d2</Device>
+      <Device>2bfe17c5-ac65-47d5-a035-ea1e4d500811</Device>
+      <Device>2ec91981-634e-4c24-bbf3-c93bd601b8a6</Device>
+      <Device>3ede76ce-bb60-476a-974e-2a567fe39402</Device>
+      <Device>41d47bb0-d49a-4eeb-a7ef-5bad80e743d1</Device>
+      <Device>5e8ec1c0-9d5f-459c-9518-8a017885d080</Device>
+      <Device>6fa100be-51a5-49ca-b54a-6232269db7c3</Device>
+      <Device>88a5e237-a04a-4198-a375-a668f9eaae17</Device>
+      <Device>922a80df-7a49-4a19-ac4c-9a1b2f31558d</Device>
+      <Device>b352166d-7d1b-4a26-91ed-b39c5eb856ea</Device>
+      <Device>e1621474-1f4b-4c3f-8c21-ae9d1af4a5cd</Device>
+      <Device>fbea3799-2900-4f9c-9094-1ba29b8a539a</Device>
+    </DeviceGroup>
+    <DeviceGroup>
+      <OperatingSystem osCode="Windows10.0" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0" buildNumber="19041">
+        <Display lang="en"><![CDATA[Windows 10 x64-Bit]]></Display>
+      </OperatingSystem>
+      <Device>22abb8bc-eb0b-42ca-b2dd-cae811a90629</Device>
+      <Device>277b67f2-8165-4ab7-913a-894afed6b1fa</Device>
+      <Device>682e51e8-8c3d-4a42-9beb-37346f3589ad</Device>
+      <Device>6ab1bfa2-fdf2-423a-9c6a-5d992b41d02b</Device>
+      <Device>7cc06f7f-e5f3-41e0-b9b3-69e0fc4cebf0</Device>
+      <Device>8176b5de-25a4-48ca-b0c2-02466055e06c</Device>
+      <Device>825efe3e-dc30-4ac9-9747-402b6e357504</Device>
+      <Device>8574ef0f-05b9-46f4-84e7-4102bc66d0b1</Device>
+      <Device>c78f9e88-edcd-499b-b858-78ab3a3b64de</Device>
+      <Device>cce03c2b-007c-45d2-bfb4-078e12b998b4</Device>
+      <Device>e5b446a9-e248-496e-8a10-399e1ff381d2</Device>
+      <Device>2bfe17c5-ac65-47d5-a035-ea1e4d500811</Device>
+      <Device>2ec91981-634e-4c24-bbf3-c93bd601b8a6</Device>
+      <Device>3ede76ce-bb60-476a-974e-2a567fe39402</Device>
+      <Device>41d47bb0-d49a-4eeb-a7ef-5bad80e743d1</Device>
+      <Device>5e8ec1c0-9d5f-459c-9518-8a017885d080</Device>
+      <Device>6fa100be-51a5-49ca-b54a-6232269db7c3</Device>
+      <Device>88a5e237-a04a-4198-a375-a668f9eaae17</Device>
+      <Device>922a80df-7a49-4a19-ac4c-9a1b2f31558d</Device>
+      <Device>b352166d-7d1b-4a26-91ed-b39c5eb856ea</Device>
+      <Device>e1621474-1f4b-4c3f-8c21-ae9d1af4a5cd</Device>
+      <Device>fbea3799-2900-4f9c-9094-1ba29b8a539a</Device>
+      <Device>22abb8bc-eb0b-42ca-b2dd-cae811a90629</Device>
+      <Device>277b67f2-8165-4ab7-913a-894afed6b1fa</Device>
+      <Device>682e51e8-8c3d-4a42-9beb-37346f3589ad</Device>
+      <Device>6ab1bfa2-fdf2-423a-9c6a-5d992b41d02b</Device>
+      <Device>7cc06f7f-e5f3-41e0-b9b3-69e0fc4cebf0</Device>
+      <Device>8176b5de-25a4-48ca-b0c2-02466055e06c</Device>
+      <Device>825efe3e-dc30-4ac9-9747-402b6e357504</Device>
+      <Device>8574ef0f-05b9-46f4-84e7-4102bc66d0b1</Device>
+      <Device>c78f9e88-edcd-499b-b858-78ab3a3b64de</Device>
+      <Device>cce03c2b-007c-45d2-bfb4-078e12b998b4</Device>
+      <Device>e5b446a9-e248-496e-8a10-399e1ff381d2</Device>
+      <Device>2bfe17c5-ac65-47d5-a035-ea1e4d500811</Device>
+      <Device>2ec91981-634e-4c24-bbf3-c93bd601b8a6</Device>
+      <Device>3ede76ce-bb60-476a-974e-2a567fe39402</Device>
+      <Device>41d47bb0-d49a-4eeb-a7ef-5bad80e743d1</Device>
+      <Device>5e8ec1c0-9d5f-459c-9518-8a017885d080</Device>
+      <Device>6fa100be-51a5-49ca-b54a-6232269db7c3</Device>
+      <Device>88a5e237-a04a-4198-a375-a668f9eaae17</Device>
+      <Device>922a80df-7a49-4a19-ac4c-9a1b2f31558d</Device>
+      <Device>b352166d-7d1b-4a26-91ed-b39c5eb856ea</Device>
+      <Device>e1621474-1f4b-4c3f-8c21-ae9d1af4a5cd</Device>
+      <Device>fbea3799-2900-4f9c-9094-1ba29b8a539a</Device>
+    </DeviceGroup>
+    <DeviceGroup>
+      <OperatingSystem osCode="Windows10.0" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0" buildNumber="19586">
+        <Display lang="en"><![CDATA[Windows 10 x64-Bit]]></Display>
+      </OperatingSystem>
+      <Device>22abb8bc-eb0b-42ca-b2dd-cae811a90629</Device>
+      <Device>277b67f2-8165-4ab7-913a-894afed6b1fa</Device>
+      <Device>682e51e8-8c3d-4a42-9beb-37346f3589ad</Device>
+      <Device>6ab1bfa2-fdf2-423a-9c6a-5d992b41d02b</Device>
+      <Device>7cc06f7f-e5f3-41e0-b9b3-69e0fc4cebf0</Device>
+      <Device>8176b5de-25a4-48ca-b0c2-02466055e06c</Device>
+      <Device>825efe3e-dc30-4ac9-9747-402b6e357504</Device>
+      <Device>8574ef0f-05b9-46f4-84e7-4102bc66d0b1</Device>
+      <Device>c78f9e88-edcd-499b-b858-78ab3a3b64de</Device>
+      <Device>cce03c2b-007c-45d2-bfb4-078e12b998b4</Device>
+      <Device>e5b446a9-e248-496e-8a10-399e1ff381d2</Device>
+      <Device>2bfe17c5-ac65-47d5-a035-ea1e4d500811</Device>
+      <Device>2ec91981-634e-4c24-bbf3-c93bd601b8a6</Device>
+      <Device>3ede76ce-bb60-476a-974e-2a567fe39402</Device>
+      <Device>41d47bb0-d49a-4eeb-a7ef-5bad80e743d1</Device>
+      <Device>5e8ec1c0-9d5f-459c-9518-8a017885d080</Device>
+      <Device>6fa100be-51a5-49ca-b54a-6232269db7c3</Device>
+      <Device>88a5e237-a04a-4198-a375-a668f9eaae17</Device>
+      <Device>922a80df-7a49-4a19-ac4c-9a1b2f31558d</Device>
+      <Device>b352166d-7d1b-4a26-91ed-b39c5eb856ea</Device>
+      <Device>e1621474-1f4b-4c3f-8c21-ae9d1af4a5cd</Device>
+      <Device>fbea3799-2900-4f9c-9094-1ba29b8a539a</Device>
+      <Device>22abb8bc-eb0b-42ca-b2dd-cae811a90629</Device>
+      <Device>277b67f2-8165-4ab7-913a-894afed6b1fa</Device>
+      <Device>682e51e8-8c3d-4a42-9beb-37346f3589ad</Device>
+      <Device>6ab1bfa2-fdf2-423a-9c6a-5d992b41d02b</Device>
+      <Device>7cc06f7f-e5f3-41e0-b9b3-69e0fc4cebf0</Device>
+      <Device>8176b5de-25a4-48ca-b0c2-02466055e06c</Device>
+      <Device>825efe3e-dc30-4ac9-9747-402b6e357504</Device>
+      <Device>8574ef0f-05b9-46f4-84e7-4102bc66d0b1</Device>
+      <Device>c78f9e88-edcd-499b-b858-78ab3a3b64de</Device>
+      <Device>cce03c2b-007c-45d2-bfb4-078e12b998b4</Device>
+      <Device>e5b446a9-e248-496e-8a10-399e1ff381d2</Device>
+      <Device>2bfe17c5-ac65-47d5-a035-ea1e4d500811</Device>
+      <Device>2ec91981-634e-4c24-bbf3-c93bd601b8a6</Device>
+      <Device>3ede76ce-bb60-476a-974e-2a567fe39402</Device>
+      <Device>41d47bb0-d49a-4eeb-a7ef-5bad80e743d1</Device>
+      <Device>5e8ec1c0-9d5f-459c-9518-8a017885d080</Device>
+      <Device>6fa100be-51a5-49ca-b54a-6232269db7c3</Device>
+      <Device>88a5e237-a04a-4198-a375-a668f9eaae17</Device>
+      <Device>922a80df-7a49-4a19-ac4c-9a1b2f31558d</Device>
+      <Device>b352166d-7d1b-4a26-91ed-b39c5eb856ea</Device>
+      <Device>e1621474-1f4b-4c3f-8c21-ae9d1af4a5cd</Device>
+      <Device>fbea3799-2900-4f9c-9094-1ba29b8a539a</Device>
+    </DeviceGroup>
+    <DeviceGroup>
+      <OperatingSystem osCode="Windows10.0" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0" buildNumber="22000">
+        <Display lang="en"><![CDATA[Windows 10 x64-Bit]]></Display>
+      </OperatingSystem>
+      <Device>22abb8bc-eb0b-42ca-b2dd-cae811a90629</Device>
+      <Device>277b67f2-8165-4ab7-913a-894afed6b1fa</Device>
+      <Device>682e51e8-8c3d-4a42-9beb-37346f3589ad</Device>
+      <Device>6ab1bfa2-fdf2-423a-9c6a-5d992b41d02b</Device>
+      <Device>7cc06f7f-e5f3-41e0-b9b3-69e0fc4cebf0</Device>
+      <Device>8176b5de-25a4-48ca-b0c2-02466055e06c</Device>
+      <Device>825efe3e-dc30-4ac9-9747-402b6e357504</Device>
+      <Device>8574ef0f-05b9-46f4-84e7-4102bc66d0b1</Device>
+      <Device>c78f9e88-edcd-499b-b858-78ab3a3b64de</Device>
+      <Device>cce03c2b-007c-45d2-bfb4-078e12b998b4</Device>
+      <Device>e5b446a9-e248-496e-8a10-399e1ff381d2</Device>
+      <Device>2bfe17c5-ac65-47d5-a035-ea1e4d500811</Device>
+      <Device>2ec91981-634e-4c24-bbf3-c93bd601b8a6</Device>
+      <Device>3ede76ce-bb60-476a-974e-2a567fe39402</Device>
+      <Device>41d47bb0-d49a-4eeb-a7ef-5bad80e743d1</Device>
+      <Device>5e8ec1c0-9d5f-459c-9518-8a017885d080</Device>
+      <Device>6fa100be-51a5-49ca-b54a-6232269db7c3</Device>
+      <Device>88a5e237-a04a-4198-a375-a668f9eaae17</Device>
+      <Device>922a80df-7a49-4a19-ac4c-9a1b2f31558d</Device>
+      <Device>b352166d-7d1b-4a26-91ed-b39c5eb856ea</Device>
+      <Device>e1621474-1f4b-4c3f-8c21-ae9d1af4a5cd</Device>
+      <Device>fbea3799-2900-4f9c-9094-1ba29b8a539a</Device>
+      <Device>22abb8bc-eb0b-42ca-b2dd-cae811a90629</Device>
+      <Device>277b67f2-8165-4ab7-913a-894afed6b1fa</Device>
+      <Device>682e51e8-8c3d-4a42-9beb-37346f3589ad</Device>
+      <Device>6ab1bfa2-fdf2-423a-9c6a-5d992b41d02b</Device>
+      <Device>7cc06f7f-e5f3-41e0-b9b3-69e0fc4cebf0</Device>
+      <Device>8176b5de-25a4-48ca-b0c2-02466055e06c</Device>
+      <Device>825efe3e-dc30-4ac9-9747-402b6e357504</Device>
+      <Device>8574ef0f-05b9-46f4-84e7-4102bc66d0b1</Device>
+      <Device>c78f9e88-edcd-499b-b858-78ab3a3b64de</Device>
+      <Device>cce03c2b-007c-45d2-bfb4-078e12b998b4</Device>
+      <Device>e5b446a9-e248-496e-8a10-399e1ff381d2</Device>
+      <Device>2bfe17c5-ac65-47d5-a035-ea1e4d500811</Device>
+      <Device>2ec91981-634e-4c24-bbf3-c93bd601b8a6</Device>
+      <Device>3ede76ce-bb60-476a-974e-2a567fe39402</Device>
+      <Device>41d47bb0-d49a-4eeb-a7ef-5bad80e743d1</Device>
+      <Device>5e8ec1c0-9d5f-459c-9518-8a017885d080</Device>
+      <Device>6fa100be-51a5-49ca-b54a-6232269db7c3</Device>
+      <Device>88a5e237-a04a-4198-a375-a668f9eaae17</Device>
+      <Device>922a80df-7a49-4a19-ac4c-9a1b2f31558d</Device>
+      <Device>b352166d-7d1b-4a26-91ed-b39c5eb856ea</Device>
+      <Device>e1621474-1f4b-4c3f-8c21-ae9d1af4a5cd</Device>
+      <Device>fbea3799-2900-4f9c-9094-1ba29b8a539a</Device>
+    </DeviceGroup>
+  </SoftwareComponent>
+  <SoftwareComponent schemaVersion="3.0" releaseID="T4V0G" releaseDate="November 04, 2026" vendorVersion="32.0.101.7092" dellVersion="A01" packageType="LW64" path="FOLDER15054110M/2/Intel-Graphics-UHD-Iris-Xe-Arc-Arc-Pro-Graphics-Driver_T4V0G_WIN64_32.0.101.7092_A01.EXE" packageID="T4V0G" dateTime="2026-09-17T07:01:39-05:00" size="428858176" identifier="8acc02c1-8453-46c4-b5de-9a391fa9547d" baseBuildNumber="16299">
+    <Name>
+      <Display lang="en"><![CDATA[Intel Graphics/UHD/Iris Xe/Arc/Arc Pro Graphics Driver]]></Display>
+    </Name>
+    <ComponentType value="DRVR">
+      <Display lang="en"><![CDATA[Driver]]></Display>
+    </ComponentType>
+    <Category value="VI">
+      <Display lang="en"><![CDATA[Video]]></Display>
+    </Category>
+    <SupportedDCHDevices>
+      <Device componentID="103292" guid="085032ec-df9c-4fa5-ba7b-ccb1f6d5568d" infType="extension" componentType="DRVR" id="{69CB4EDD-BAFE-4F9A-9135-C1F284D6860D}" version="32.0.101.7092" />
+      <Device componentID="103292" guid="0fa7a2b5-1d4a-4a59-9a8c-5cd92b41cd72" infType="base" componentType="DRVR" version="32.0.101.7092">
+        <PCIInfo deviceID="9A40" vendorID="8086" subDeviceID="0A3F" subVendorID="1028" />
+        <PCIInfo deviceID="9A49" vendorID="8086" subDeviceID="0A3F" subVendorID="1028" />
+        <PCIInfo deviceID="9A60" vendorID="8086" subDeviceID="0A3F" subVendorID="1028" />
+        <PCIInfo deviceID="9A68" vendorID="8086" subDeviceID="0A3F" subVendorID="1028" />
+      </Device>
+      <Device componentID="103292" guid="1a21a1b6-78a2-42a0-972a-25c10303b2eb" infType="base" componentType="DRVR" version="32.0.101.7092">
+        <PCIInfo deviceID="9A40" vendorID="8086" subDeviceID="0A3F" subVendorID="1028" />
+        <PCIInfo deviceID="9A49" vendorID="8086" subDeviceID="0A3F" subVendorID="1028" />
+        <PCIInfo deviceID="9A60" vendorID="8086" subDeviceID="0A3F" subVendorID="1028" />
+        <PCIInfo deviceID="9A68" vendorID="8086" subDeviceID="0A3F" subVendorID="1028" />
+      </Device>
+      <Device componentID="103292" guid="248a41e9-28c0-4623-a21a-afeb34b0b355" infType="base" componentType="DRVR" version="32.0.101.7092">
+        <PCIInfo deviceID="490E" vendorID="8086" subDeviceID="" subVendorID="" />
+      </Device>
+      <Device componentID="103292" guid="367d406d-d9e5-4c05-b7f0-b7b986bab31d" infType="base" componentType="DRVR" version="32.0.101.7092">
+        <PCIInfo deviceID="2812" vendorID="8086" subDeviceID="" subVendorID="" />
+        <PCIInfo deviceID="2812" vendorID="8086" subDeviceID="0101" subVendorID="8086" />
+        <PCIInfo deviceID="2814" vendorID="8086" subDeviceID="" subVendorID="" />
+        <PCIInfo deviceID="2814" vendorID="8086" subDeviceID="0101" subVendorID="8086" />
+      </Device>
+    </SupportedDCHDevices>
+    <SupportedSystems>
+      <Brand key="28" prefix="LAT">
+        <Display lang="en"><![CDATA[Latitude]]></Display>
+        <Model systemID="0A3F">
+          <Display lang="en"><![CDATA[9520]]></Display>
+        </Model>
+      </Brand>
+    </SupportedSystems>
+    <SupportedOperatingSystems>
+      <OperatingSystem osCode="IOTL4" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0">
+        <Display lang="en"><![CDATA[Windows 10 64-bit LTSC2021]]></Display>
+      </OperatingSystem>
+      <OperatingSystem osCode="W21H4" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0">
+        <Display lang="en"><![CDATA[Windows 11]]></Display>
+      </OperatingSystem>
+      <OperatingSystem osCode="W21P4" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0">
+        <Display lang="en"><![CDATA[Windows 11]]></Display>
+      </OperatingSystem>
+    </SupportedOperatingSystems>
+    <ImportantInfo URL="https://www.dell.com/support/home/us/en/19/Drivers/DriversDetails?driverId=T4V0G">
+      <Display lang="en"><![CDATA[NA]]></Display>
+    </ImportantInfo>
+    <Criticality value="2">
+      <Display lang="en"><![CDATA[Urgent]]></Display>
+    </Criticality>
+    <Cryptography>
+      <Hash algorithm="MD5">b99c8e6f05378be4035c16eb157da030</Hash>
+      <Hash algorithm="SHA256">e39aef5f4fd0c8726dd188663c994be042a9cc01e2f74d4de262e7c267a958e0</Hash>
+      <Hash algorithm="SHA1">74fe99623ee184ff693480b518993d8b55a56bae</Hash>
+    </Cryptography>
+    <AppliesTo>
+      <DeviceInformation>Intel UHD Grapchis</DeviceInformation>
+    </AppliesTo>
+    <DeviceGroup>
+      <OperatingSystem osCode="Windows10.0" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0" buildNumber="16299">
+        <Display lang="en"><![CDATA[Windows 10 x64-Bit]]></Display>
+      </OperatingSystem>
+      <Device>085032ec-df9c-4fa5-ba7b-ccb1f6d5568d</Device>
+      <Device>0fa7a2b5-1d4a-4a59-9a8c-5cd92b41cd72</Device>
+      <Device>1a21a1b6-78a2-42a0-972a-25c10303b2eb</Device>
+      <Device>1c02231b-0c5b-4f71-9d5f-a379911864ee</Device>
+      <Device>248a41e9-28c0-4623-a21a-afeb34b0b355</Device>
+      <Device>367d406d-d9e5-4c05-b7f0-b7b986bab31d</Device>
+      <Device>495873b7-ab19-4193-8c1e-eb44f0a5e698</Device>
+      <Device>6cb62a38-f3e0-404f-9cf8-04a2fed988d4</Device>
+      <Device>84a49705-a311-4672-af02-f3be9957706c</Device>
+      <Device>85cc1989-2e49-4496-8198-80ccde524902</Device>
+      <Device>f40c4373-08ec-4c27-b24e-8e98111f3a0c</Device>
+      <Device>f40eef93-4166-4b08-9cac-bc67340cb908</Device>
+    </DeviceGroup>
+    <DeviceGroup>
+      <OperatingSystem osCode="Windows10.0" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0" buildNumber="17763">
+        <Display lang="en"><![CDATA[Windows 10 x64-Bit]]></Display>
+      </OperatingSystem>
+      <Device>085032ec-df9c-4fa5-ba7b-ccb1f6d5568d</Device>
+      <Device>0fa7a2b5-1d4a-4a59-9a8c-5cd92b41cd72</Device>
+      <Device>1a21a1b6-78a2-42a0-972a-25c10303b2eb</Device>
+      <Device>1c02231b-0c5b-4f71-9d5f-a379911864ee</Device>
+      <Device>248a41e9-28c0-4623-a21a-afeb34b0b355</Device>
+      <Device>367d406d-d9e5-4c05-b7f0-b7b986bab31d</Device>
+      <Device>495873b7-ab19-4193-8c1e-eb44f0a5e698</Device>
+      <Device>6cb62a38-f3e0-404f-9cf8-04a2fed988d4</Device>
+      <Device>84a49705-a311-4672-af02-f3be9957706c</Device>
+      <Device>85cc1989-2e49-4496-8198-80ccde524902</Device>
+      <Device>f40c4373-08ec-4c27-b24e-8e98111f3a0c</Device>
+      <Device>f40eef93-4166-4b08-9cac-bc67340cb908</Device>
+    </DeviceGroup>
+    <DeviceGroup>
+      <OperatingSystem osCode="Windows10.0" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0" buildNumber="18362">
+        <Display lang="en"><![CDATA[Windows 10 x64-Bit]]></Display>
+      </OperatingSystem>
+      <Device>085032ec-df9c-4fa5-ba7b-ccb1f6d5568d</Device>
+      <Device>0fa7a2b5-1d4a-4a59-9a8c-5cd92b41cd72</Device>
+      <Device>1a21a1b6-78a2-42a0-972a-25c10303b2eb</Device>
+      <Device>1c02231b-0c5b-4f71-9d5f-a379911864ee</Device>
+      <Device>248a41e9-28c0-4623-a21a-afeb34b0b355</Device>
+      <Device>367d406d-d9e5-4c05-b7f0-b7b986bab31d</Device>
+      <Device>495873b7-ab19-4193-8c1e-eb44f0a5e698</Device>
+      <Device>6cb62a38-f3e0-404f-9cf8-04a2fed988d4</Device>
+      <Device>84a49705-a311-4672-af02-f3be9957706c</Device>
+      <Device>85cc1989-2e49-4496-8198-80ccde524902</Device>
+      <Device>f40c4373-08ec-4c27-b24e-8e98111f3a0c</Device>
+      <Device>f40eef93-4166-4b08-9cac-bc67340cb908</Device>
+    </DeviceGroup>
+    <DeviceGroup>
+      <OperatingSystem osCode="Windows10.0" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0" buildNumber="19041">
+        <Display lang="en"><![CDATA[Windows 10 x64-Bit]]></Display>
+      </OperatingSystem>
+      <Device>085032ec-df9c-4fa5-ba7b-ccb1f6d5568d</Device>
+      <Device>0fa7a2b5-1d4a-4a59-9a8c-5cd92b41cd72</Device>
+      <Device>1a21a1b6-78a2-42a0-972a-25c10303b2eb</Device>
+      <Device>1c02231b-0c5b-4f71-9d5f-a379911864ee</Device>
+      <Device>248a41e9-28c0-4623-a21a-afeb34b0b355</Device>
+      <Device>367d406d-d9e5-4c05-b7f0-b7b986bab31d</Device>
+      <Device>495873b7-ab19-4193-8c1e-eb44f0a5e698</Device>
+      <Device>6cb62a38-f3e0-404f-9cf8-04a2fed988d4</Device>
+      <Device>84a49705-a311-4672-af02-f3be9957706c</Device>
+      <Device>85cc1989-2e49-4496-8198-80ccde524902</Device>
+      <Device>f40c4373-08ec-4c27-b24e-8e98111f3a0c</Device>
+      <Device>f40eef93-4166-4b08-9cac-bc67340cb908</Device>
+    </DeviceGroup>
+    <DeviceGroup>
+      <OperatingSystem osCode="Windows10.0" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0" buildNumber="19586">
+        <Display lang="en"><![CDATA[Windows 10 x64-Bit]]></Display>
+      </OperatingSystem>
+      <Device>085032ec-df9c-4fa5-ba7b-ccb1f6d5568d</Device>
+      <Device>0fa7a2b5-1d4a-4a59-9a8c-5cd92b41cd72</Device>
+      <Device>1a21a1b6-78a2-42a0-972a-25c10303b2eb</Device>
+      <Device>1c02231b-0c5b-4f71-9d5f-a379911864ee</Device>
+      <Device>248a41e9-28c0-4623-a21a-afeb34b0b355</Device>
+      <Device>367d406d-d9e5-4c05-b7f0-b7b986bab31d</Device>
+      <Device>495873b7-ab19-4193-8c1e-eb44f0a5e698</Device>
+      <Device>6cb62a38-f3e0-404f-9cf8-04a2fed988d4</Device>
+      <Device>84a49705-a311-4672-af02-f3be9957706c</Device>
+      <Device>85cc1989-2e49-4496-8198-80ccde524902</Device>
+      <Device>f40c4373-08ec-4c27-b24e-8e98111f3a0c</Device>
+      <Device>f40eef93-4166-4b08-9cac-bc67340cb908</Device>
+    </DeviceGroup>
+    <DeviceGroup>
+      <OperatingSystem osCode="Windows10.0" osVendor="Microsoft" osArch="x64" majorVersion="10" minorVersion="0" spMajorVersion="0" spMinorVersion="0" buildNumber="22000">
+        <Display lang="en"><![CDATA[Windows 10 x64-Bit]]></Display>
+      </OperatingSystem>
+      <Device>085032ec-df9c-4fa5-ba7b-ccb1f6d5568d</Device>
+      <Device>0fa7a2b5-1d4a-4a59-9a8c-5cd92b41cd72</Device>
+      <Device>1a21a1b6-78a2-42a0-972a-25c10303b2eb</Device>
+      <Device>1c02231b-0c5b-4f71-9d5f-a379911864ee</Device>
+      <Device>248a41e9-28c0-4623-a21a-afeb34b0b355</Device>
+      <Device>367d406d-d9e5-4c05-b7f0-b7b986bab31d</Device>
+      <Device>495873b7-ab19-4193-8c1e-eb44f0a5e698</Device>
+      <Device>6cb62a38-f3e0-404f-9cf8-04a2fed988d4</Device>
+      <Device>84a49705-a311-4672-af02-f3be9957706c</Device>
+      <Device>85cc1989-2e49-4496-8198-80ccde524902</Device>
+      <Device>f40c4373-08ec-4c27-b24e-8e98111f3a0c</Device>
+      <Device>f40eef93-4166-4b08-9cac-bc67340cb908</Device>
+    </DeviceGroup>
+  </SoftwareComponent>
+</Manifest>

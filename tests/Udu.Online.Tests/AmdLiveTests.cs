@@ -26,7 +26,7 @@ public sealed class AmdLiveTests(ITestOutputHelper output) : IDisposable
         };
         var scan = new HardwareScan(new ComputerInfo { WindowsVersion = "10.0.26100.0", Architecture = "X64" }, [card]);
 
-        var results = await new DriverChecker(ManufacturerList.Default, new OfficialSources(_client)).CheckAsync(scan);
+        var results = await new DriverChecker(ManufacturerList.Default, new OfficialSources(_client, new CatalogStore(_client, null))).CheckAsync(scan);
 
         var result = Assert.Single(results).Result;
         output.WriteLine($"{result.Kind} {result.OfferedVersion} {result.Page} {result.Failure}");

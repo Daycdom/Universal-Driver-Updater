@@ -25,6 +25,9 @@ public sealed record Manufacturer
     /// <summary>True for makers of complete PCs or motherboards.</summary>
     public bool MakesComputers { get; init; }
 
+    /// <summary>True when this maker lists the exact drivers for each model of PC, in a form that this program reads.</summary>
+    public bool ListsDrivers { get; init; }
+
     /// <summary>True when other companies build this maker's chips into their products.</summary>
     public bool MakesChips { get; init; }
 

@@ -22,7 +22,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <None Include="Amd\*.html" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="Amd\*.html;Dell\*;Lenovo\*" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>

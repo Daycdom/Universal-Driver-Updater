@@ -72,7 +72,7 @@ public class ScanFileTests
         Assert.Equal(Sample.Devices.Select(d => d.ProblemCode), scan.Devices.Select(d => d.ProblemCode));
         Assert.Equal([@"USB\VID_046D&PID_C08B"], scan.Devices[0].HardwareIds);
         Assert.Contains(scan.Devices[1].HardwareIds, id => id.EndsWith("00805f9b34fb}_VID&0002054C_PID&0CD3", StringComparison.Ordinal));
-        Assert.Equal(2, PlugInProduct.Find(scan.Devices).Count);
+        Assert.Equal(3, PlugInProduct.Find(scan.Devices).Count);
         Assert.Equal("054C", PlugInProduct.Find(scan.Devices).Single(p => p.ProductCode == "0CD3").VendorCode);
     }
 

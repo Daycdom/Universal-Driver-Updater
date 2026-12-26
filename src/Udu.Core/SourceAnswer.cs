@@ -6,6 +6,9 @@ namespace Udu.Core;
 /// </summary>
 public abstract record SourceAnswer
 {
+    /// <summary>For <see cref="ProductPage"/>, when Windows does not know the model's real name.</summary>
+    public const string ModelOnLabel = "the model on its label";
+
     private SourceAnswer()
     {
     }
@@ -19,9 +22,10 @@ public abstract record SourceAnswer
     /// <param name="Installed">
     /// The installed version in the manufacturer's own numbering, when that differs from Windows' numbering.
     /// </param>
+    /// <param name="Name">The manufacturer's name for the driver, such as "Intel Serial IO Driver".</param>
     public sealed record ExactDriver(
         string Manufacturer, DriverVersion? Version, HttpsLink Page, HttpsLink? Download, bool IsFinal = false,
-        DriverVersion? Installed = null)
+        DriverVersion? Installed = null, string? Name = null)
         : SourceAnswer;
 
     /// <summary>The manufacturer has a driver page for the user to look at.</summary>

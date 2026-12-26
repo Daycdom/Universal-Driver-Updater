@@ -84,6 +84,19 @@ public sealed class CommandLineTests : IDisposable
     }
 
     [Fact]
+    public void Check_shows_a_device_that_does_not_work_even_with_windows_own_driver()
+    {
+        var scan = new HardwareScan(new ComputerInfo(),
+            [Entry(@"USB\D\1", "Unknown USB Device", "USB", "Microsoft") with { ProblemCode = 43, ProductId = Guid.NewGuid() }]);
+
+        Assert.Equal(0, new CommandLine(_output, _error, () => scan, new SupportPageSource()).Run(["check"]));
+
+        var text = _output.ToString().ReplaceLineEndings("\n");
+        Assert.Contains("Not working\n\n  Unknown USB Device (USB)\n", text, StringComparison.Ordinal);
+        Assert.Contains("(code 43)", text, StringComparison.Ordinal);
+    }
+
+    [Fact]
     public void Every_part_type_has_a_place_in_the_report()
     {
         foreach (var type in Enum.GetValues<PartType>())

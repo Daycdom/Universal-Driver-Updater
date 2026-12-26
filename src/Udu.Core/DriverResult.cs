@@ -29,6 +29,9 @@ public sealed record DriverResult
 
     public DriverVersion? OfferedVersion { get; private init; }
 
+    /// <summary>The manufacturer's name for the offered driver, when known.</summary>
+    public string? DriverName { get; private init; }
+
     /// <summary>The installed version, in the manufacturer's own numbering when that is known.</summary>
     public DriverVersion? InstalledVersion { get; private init; }
 
@@ -56,6 +59,7 @@ public sealed record DriverResult
                 InstalledVersion = InstalledIn(exact.Installed),
                 Manufacturer = exact.Manufacturer,
                 OfferedVersion = exact.Version,
+                DriverName = exact.Name,
                 Page = exact.Page,
                 Download = exact.Download,
             },

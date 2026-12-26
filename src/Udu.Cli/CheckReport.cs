@@ -9,7 +9,10 @@ internal static class CheckReport
     {
         Section("No driver installed", parts.Where(part => part.Part.IsMissingDriver));
 
-        var working = parts.Where(part => !part.Part.IsMissingDriver).ToList();
+        var problems = parts.Where(part => part.Part.HasProblem && !part.Part.IsMissingDriver).ToList();
+        Section("Not working", problems);
+
+        var working = parts.Where(part => !part.Part.IsMissingDriver).Except(problems).ToList();
         Section("Built-in parts", working.Where(part => IsShown(part) && part.Part.Product is null));
         Section("Plug-in devices", working.Where(part => IsShown(part) && part.Part.Product is not null));
 

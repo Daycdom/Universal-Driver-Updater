@@ -8,8 +8,8 @@ public sealed class SupportPageSource : IDriverSource
         ArgumentNullException.ThrowIfNull(question);
 
         var lookFor = question.Role == SourceRole.ComputerMaker
-            ? question.Computer.Model ?? question.Computer.BoardModel ?? "your PC's model"
-            : question.Part.Name;
+            ? question.Computer.Model ?? question.Computer.BoardModel ?? SourceAnswer.ModelOnLabel
+            : question.Part.Product?.SearchName ?? question.Part.Name;
         return Task.FromResult<SourceAnswer>(new SourceAnswer.ProductPage(
             question.Manufacturer.Name, question.Manufacturer.PageFor(question.Part.Type), LookFor: lookFor));
     }

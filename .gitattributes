@@ -1,0 +1,3 @@
+# Lenovo gives a checksum for each of these files, so they must stay exactly as they were downloaded.
+tests/Udu.Providers.Tests/Lenovo/*.xml -text
+*.cab binary

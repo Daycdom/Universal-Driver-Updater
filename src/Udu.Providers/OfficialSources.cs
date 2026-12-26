@@ -3,13 +3,16 @@ using Udu.Core;
 namespace Udu.Providers;
 
 /// <summary>Asks the module for each manufacturer, or points to the support page of one without a module.</summary>
-public sealed class OfficialSources(OfficialSiteClient client) : IDriverSource
+/// <remarks>HP has none on purpose: like NVIDIA's, its terms do not allow programs to gather data from its sites.</remarks>
+public sealed class OfficialSources(OfficialSiteClient client, CatalogStore catalogs) : IDriverSource
 {
     private readonly SupportPageSource _supportPages = new();
     private readonly Dictionary<string, IDriverSource> _modules = new()
     {
         ["amd"] = new AmdSource(client),
+        ["dell"] = new DellSource(catalogs),
         ["intel"] = new IntelSource(),
+        ["lenovo"] = new LenovoSource(catalogs),
         ["nvidia"] = new NvidiaSource(),
     };
 

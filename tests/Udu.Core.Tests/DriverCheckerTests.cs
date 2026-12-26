@@ -200,7 +200,7 @@ public class DriverCheckerTests
         Assert.Equal(3, parts[0].Devices.Count);
         Assert.Equal("gigabyte,intel", Ids(parts[0], CustomPc));
         Assert.StartsWith("Intel Corporation Wi-Fi 6 AX200", parts[1].Name, StringComparison.Ordinal);
-        Assert.Equal(@"Unknown device (ACPI\VEN_INTC&DEV_1056)", parts[2].Name);
+        Assert.Equal("Intel Serial IO GPIO controller (INTC1056)", parts[2].Name);
     }
 
     [Theory]
@@ -295,6 +295,93 @@ public class DriverCheckerTests
 
         static string Text(Device device, SourceAnswer answer) => ResultText.For(DriverResult.From(device, answer));
     }
+
+    /// <summary>Cases that a check on a real PC showed.</summary>
+    [Fact]
+    public async Task Network_scanner_belongs_to_its_brand_and_not_to_the_motherboard()
+    {
+        var scanner = new Device(@"SWD\DAFWSDPROVIDER\1", "HP ENVY 4520 series (NET)", [], new(Version("40.11"), "HP", null)) { ClassName = "Image" };
+
+        var part = await CheckAsync(new SupportPageSource(), CustomPc, scanner);
+
+        Assert.Equal("Look for \"HP ENVY 4520 series\" on HP's driver page. You have version 40.11.", ResultText.For(part.Result));
+        Assert.Empty(part.OtherPages);
+        Assert.NotNull(part.Part.Product);
+    }
+
+    [Fact]
+    public async Task Alienware_usb_devices_go_to_dell()
+    {
+        var device = Device(@"USB\VID_187C&PID_100E", "HIDClass", "Microsoft") with { Name = "HID Device", ProductId = Guid.NewGuid() };
+
+        var result = (await CheckAsync(new SupportPageSource(), CustomPc, device)).Result;
+
+        Assert.Equal("Dell", result.Manufacturer);
+        Assert.Equal(
+            "Find the model name on its label, then look for it on Dell's driver page. It uses a driver built into Windows now.",
+            ResultText.For(result));
+    }
+
+    [Fact]
+    public async Task Installed_version_is_that_of_the_products_main_driver()
+    {
+        var screen = Product(
+            Device(@"SWC\AWCC", "SoftwareComponent", "Alienware") with { Driver = new(Version("2.9.2.0"), "Alienware", null) },
+            Device(@"MONITOR\DELA1E4", "Monitor", "Dell") with { Name = "Generic Monitor (AW3423DWF)", Driver = new(Version("1.0.0.0"), "Dell", null) });
+        var printer = Product(
+            Device(@"USBPRINT\CANONMX490_FAX", "Printer", "Canon") with { Name = "Canon MX490 series FAX", Driver = new(Version("10.40.2.10"), "Canon", null) },
+            Device(@"USBPRINT\CANONMX490", "Printer", "Canon") with { Name = "Canon MX490 series Printer", Driver = new(Version("2.85.2.30"), "Canon", null) });
+
+        foreach (var (devices, version) in new[] { (screen, "1.0.0.0"), (printer, "2.85.2.30") })
+        {
+            var results = await new DriverChecker(ManufacturerList.Default, new SupportPageSource()).CheckAsync(new(CustomPc, devices));
+            Assert.Equal(version, Assert.Single(results).Result.InstalledVersion!.ToString());
+        }
+
+        static Device[] Product(params Device[] devices)
+        {
+            var id = Guid.NewGuid();
+            return [.. devices.Select(device => device with { ProductId = id })];
+        }
+    }
+
+    [Theory]
+    [InlineData("Generic Monitor (AW3423DWF)", @"MONITOR\DELA1E4", "AW3423DWF", "AW3423DWF")]
+    [InlineData("Generic PnP Monitor (U2720Q)", @"MONITOR\DEL4170", "U2720Q", "U2720Q")]
+    [InlineData("Generic Monitor (BenQ LCD)", @"MONITOR\BNQ8036", "BenQ LCD", null)]
+    [InlineData("Generic Monitor (LG TV SSCR2)", @"MONITOR\GSM82D7", "LG TV SSCR2", null)]
+    [InlineData("Generic PnP Monitor", @"MONITOR\BNQ8036", "Generic PnP Monitor", null)]
+    public async Task Screens_are_named_by_their_model_only_when_windows_knows_it(string name, string id, string shown, string? lookFor)
+    {
+        var part = await CheckAsync(
+            new SupportPageSource(), CustomPc, Device(id, "Monitor", "Microsoft") with { Name = name, ProductId = Guid.NewGuid() });
+
+        Assert.Equal(shown, part.Part.Name);
+        Assert.Equal(lookFor ?? SourceAnswer.ModelOnLabel, part.Result.LookFor);
+    }
+
+    [Fact]
+    public async Task A_device_that_does_not_work_is_never_reported_as_fine()
+    {
+        var broken = Device(@"USB\VID_0000&PID_0003", "USB", "Microsoft") with { ProductId = Guid.NewGuid(), ProblemCode = 43 };
+
+        var part = await CheckAsync(new SupportPageSource(), CustomPc, broken);
+
+        Assert.True(part.Part.HasProblem);
+        Assert.False(part.Part.IsMissingDriver);
+        Assert.Contains("not working (code 43)", ResultText.For(part.Result), StringComparison.Ordinal);
+
+        var disabled = await CheckAsync(new SupportPageSource(), CustomPc, broken with { ProblemCode = Udu.Core.Device.Disabled });
+        Assert.False(disabled.Part.HasProblem);
+    }
+
+    [Theory]
+    [InlineData(@"ACPI\VEN_INTC&DEV_1078", "Intel HID Event Filter (INTC1078)")]
+    [InlineData(@"ACPI\INTC1056", "Intel Serial IO GPIO controller (INTC1056)")]
+    [InlineData(@"ACPI\INTC10FF", "Intel device (INTC10FF)")]
+    [InlineData(@"ACPI\ZZZZ0001", @"Unknown device (ACPI\ZZZZ0001)")]
+    public void Parts_without_a_driver_get_a_name_that_helps(string id, string expected) =>
+        Assert.Equal(expected, Part(Device(id, null, null) with { Name = "Unknown device", ProblemCode = 28 }).Name);
 
     private static string Ids(PartToCheck part, ComputerInfo computer) =>
         string.Join(',', new DriverChecker(ManufacturerList.Default, new SupportPageSource())

@@ -5,7 +5,7 @@ download or support page. When the manufacturer offers no driver, which is commo
 it tells you so.
 
 **Status:** early development. It finds the right manufacturer's official page for each part,
-and exact versions for AMD graphics. Exact drivers for Dell, HP and Lenovo PCs come next.
+and exact drivers for Dell and Lenovo PCs and AMD graphics. Motherboards and plug-in devices come next.
 
 ## Build it
 
@@ -40,6 +40,17 @@ What it can tell you about graphics drivers:
 | AMD | The page for your exact product, whether a newer version exists, and whether AMD has stopped updating it |
 | Intel | The page for your generation of graphics, and whether Intel has stopped updating it |
 | NVIDIA | The driver page and your version in NVIDIA's numbering. NVIDIA's terms do not allow programs to look up more |
+
+And for complete PCs:
+
+| Maker | Result |
+| --- | --- |
+| Dell, Lenovo | The exact driver for your model, part and version of Windows, with a download link, and whether it is newer than yours |
+| HP | The driver page and the model to look for. HP's terms do not allow programs to look up more |
+| Others | The driver page and the model to look for |
+
+Dell's and Lenovo's lists of drivers are kept in `%LOCALAPPDATA%\UniversalDriverUpdater\Catalogs`, so that a second
+check downloads only what has changed. You can delete that folder at any time.
 
 `udu check --all` also lists parts that need nothing, and `udu check --from scan.json` checks a saved scan.
 

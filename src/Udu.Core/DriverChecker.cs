@@ -75,8 +75,8 @@ public sealed class DriverChecker(ManufacturerList manufacturers, IDriverSource 
         List<(Maker Maker, SourceRole Role)> order;
         if (part.Type == PartType.Graphics || MakerFinder.IsGraphicsAudio(part.Device))
         {
-            // Laptop makers often customise graphics drivers. In a desktop, only the chip maker matters.
-            order = computer.IsPortable == true ? [chipMaker, computerMaker] : [chipMaker];
+            // Laptop makers often customise graphics drivers, and some PC makers list the exact one for each model.
+            order = computer.IsPortable == true || computerMaker.Item1.Known?.ListsDrivers == true ? [chipMaker, computerMaker] : [chipMaker];
         }
         else if (_makers.OfCard(part.Device, computer) is { } cardMaker)
         {
@@ -124,6 +124,11 @@ public sealed class DriverChecker(ManufacturerList manufacturers, IDriverSource 
                     break;
                 case SourceAnswer.NothingOffered:
                     nothing ??= answer;
+                    break;
+                case SourceAnswer.ExactDriver when best is SourceAnswer.ProductPage:
+                    // An exact driver says more than a page to look through, so it comes first.
+                    otherPages.Insert(0, PageOf(best)!);
+                    best = answer;
                     break;
                 default:
                     if (best is not null && PageOf(answer) is { } page)

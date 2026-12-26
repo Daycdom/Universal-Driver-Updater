@@ -47,6 +47,9 @@ public sealed record Device(
     public bool IsMissingDriver =>
         ProblemCode == DriverNotInstalled || (Driver is null && ProblemCode is not (0 or Disabled));
 
+    /// <summary>True when the device has a driver but Windows says that it does not work.</summary>
+    public bool HasProblem => !IsMissingDriver && ProblemCode is not (0 or Disabled);
+
     /// <summary>True when the driver comes from a company other than Microsoft.</summary>
     public bool HasMakerDriver => Driver?.Provider is { } provider
         && !provider.Equals("Microsoft", StringComparison.OrdinalIgnoreCase);

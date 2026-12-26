@@ -9,16 +9,21 @@ public static class ResultText
 
         var maker = DisplayText.Clean(result.Manufacturer) is { Length: > 0 } name ? name : "the manufacturer";
         var installed = result.InstalledVersion is { } version
-            ? $"You have version {version}."
+            ? result.Device.HasMakerDriver
+                ? $"You have version {version}."
+                : "It uses a driver built into Windows now."
             : result.Device.IsMissingDriver ? "No driver is installed now." : "";
+        var driver = DisplayText.Clean(result.DriverName) is { Length: > 0 } title ? $" of \"{title}\"" : "";
         return (result.Kind switch
         {
             ResultKind.UpdateAvailable => result.OfferedVersion is { } offered
-                ? $"Version {offered} is available from {maker}. {installed}"
+                ? $"Version {offered}{driver} is available from {maker}. {installed}"
                 : $"A driver is available from {maker}. {installed}",
             ResultKind.UpToDate => $"You have the latest version that {maker} lists.",
             ResultKind.ManufacturerPage => result.LookFor is { } product
-                ? $"Look for \"{DisplayText.Clean(product)}\" on {maker}'s driver page. {installed}"
+                ? product == SourceAnswer.ModelOnLabel
+                    ? $"Find the model name on its label, then look for it on {maker}'s driver page. {installed}"
+                    : $"Look for \"{DisplayText.Clean(product)}\" on {maker}'s driver page. {installed}"
                 : $"{Capital(maker)} lists the drivers for this product on its page. {installed}",
             ResultKind.FinalVersion =>
                 $"{Capital(maker)} no longer updates this product. This is its last driver. {installed}",
@@ -27,7 +32,9 @@ public static class ResultText
                 + (result.Device.IsMissingDriver ? installed : "Your current driver stays as it is."),
             ResultKind.ProvidedByWindows => "Uses a driver built into Windows. Nothing to download.",
             _ => Failure(result, maker),
-        }).Trim();
+        }).Trim() + (result.Device.HasProblem
+            ? $" Windows reports that it is not working (code {result.Device.ProblemCode}). Unplug it and plug it in again, or restart the PC."
+            : "");
     }
 
     private static string Failure(DriverResult result, string maker) => result.Failure switch

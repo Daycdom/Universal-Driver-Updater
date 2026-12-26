@@ -152,7 +152,7 @@ public class SourceTests
             Architecture = "X64",
         };
 
-        var result = Assert.Single(await new DriverChecker(ManufacturerList.Default, new OfficialSources(client))
+        var result = Assert.Single(await new DriverChecker(ManufacturerList.Default, new OfficialSources(client, new CatalogStore(client, null)))
             .CheckAsync(new HardwareScan(computer, [device]))).Result;
 
         Assert.Equal(ResultKind.UpdateAvailable, result.Kind);
@@ -222,7 +222,7 @@ public class SourceTests
         var scan = new HardwareScan(
             Computer(Windows11, null), [Card("AMD Radeon RX 7900 XTX", "1002"), Card("AMD Radeon RX 7900 XTX", "1002", "2.0")]);
 
-        await new DriverChecker(ManufacturerList.Default, new OfficialSources(client)).CheckAsync(scan);
+        await new DriverChecker(ManufacturerList.Default, new OfficialSources(client, new CatalogStore(client, null))).CheckAsync(scan);
 
         Assert.Equal(2, network.Visited.Count);
     }
@@ -234,7 +234,7 @@ public class SourceTests
         using var client = new OfficialSiteClient(network);
         var computer = Computer(Windows10, null) with { Architecture = "X86" };
 
-        var results = await new DriverChecker(ManufacturerList.Default, new OfficialSources(client))
+        var results = await new DriverChecker(ManufacturerList.Default, new OfficialSources(client, new CatalogStore(client, null)))
             .CheckAsync(new HardwareScan(computer, [Card("AMD Radeon RX 7900 XTX", "1002"), Card("AMD Radeon R9 270", "1002")]));
 
         Assert.Equal([ResultKind.NoneAvailable, ResultKind.ManufacturerPage], results.Select(part => part.Result.Kind));
@@ -249,7 +249,7 @@ public class SourceTests
             ManufacturerList.Default.ByName("Realtek")!, SourceRole.ChipMaker,
             PartToCheck.From(new(new ComputerInfo(), [Card("Realtek", "10EC")]))[0], new ComputerInfo());
 
-        Assert.IsType<SourceAnswer.ProductPage>(await new OfficialSources(client).AskAsync(question, default));
+        Assert.IsType<SourceAnswer.ProductPage>(await new OfficialSources(client, new CatalogStore(client, null)).AskAsync(question, default));
     }
 
     private static async Task<DriverResult> CheckAsync(
@@ -258,7 +258,7 @@ public class SourceTests
     {
         using var client = new OfficialSiteClient(network);
         var scan = new HardwareScan(Computer(windows, processor), [Card(name, vendor, driver, package)]);
-        return Assert.Single(await new DriverChecker(ManufacturerList.Default, new OfficialSources(client)).CheckAsync(scan)).Result;
+        return Assert.Single(await new DriverChecker(ManufacturerList.Default, new OfficialSources(client, new CatalogStore(client, null))).CheckAsync(scan)).Result;
     }
 
     private static ComputerInfo Computer(string windows, string? processor) =>

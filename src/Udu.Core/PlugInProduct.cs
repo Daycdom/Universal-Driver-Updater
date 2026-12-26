@@ -31,14 +31,37 @@ public sealed partial record PlugInProduct(string Name, IReadOnlyList<Device> De
         return
         [
             .. devices
-                .Where(device => device.ProductId is not null)
-                .GroupBy(device => device.ProductId)
+                .Where(device => device.ProductId is not null || IsOnNetwork(device))
+                .GroupBy(device => device.ProductId is { } id ? (object)id : device)
                 .Select(group => group.ToList())
                 .Where(group => group.Exists(d => PartClassifier.Classify(d) != PartType.WindowsComponent))
-                .Select(group => new PlugInProduct(BestName(group), group))
+                .Select(group => new PlugInProduct(ScreenName().Replace(BestName(group), "$1"), group))
                 .OrderBy(product => product.Name, StringComparer.OrdinalIgnoreCase),
         ];
     }
+
+    /// <summary>The name to look for on the brand's site.</summary>
+    public string SearchName
+    {
+        get
+        {
+            var name = NetworkSuffix().Replace(Name, "");
+            if (IsGeneric(name))
+            {
+                return SourceAnswer.ModelOnLabel;
+            }
+
+            // Many screens call themselves only "BenQ LCD", and TVs use the name of their input, such as "LG TV SSCR2".
+            return Kinds is [PartType.Monitor, ..]
+                && (ScreenWord().IsMatch(name) || !name.Any(char.IsAsciiDigit))
+                    ? SourceAnswer.ModelOnLabel
+                    : name;
+        }
+    }
+
+    // A network printer or scanner is not plugged in, but it is a product of its own brand all the same.
+    private static bool IsOnNetwork(Device device) =>
+        device.Bus is "SWD" or "ROOT" && PartClassifier.Classify(device) is PartType.Printer or PartType.Camera;
 
     private static List<PartType> FindKinds(string name, IReadOnlyList<Device> devices)
     {
@@ -114,6 +137,16 @@ public sealed partial record PlugInProduct(string Name, IReadOnlyList<Device> De
         .Where(match => match.Success)
         .Select(match => match.Groups[part].Value.ToUpperInvariant())
         .FirstOrDefault();
+
+    // Windows adds "Generic Monitor" to the name of a screen that uses its standard driver.
+    [GeneratedRegex(@"^Generic .*Monitor \((.+)\)$", RegexOptions.CultureInvariant)]
+    private static partial Regex ScreenName();
+
+    [GeneratedRegex(@"\b(?:TV|LCD)\b", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
+    private static partial Regex ScreenWord();
+
+    [GeneratedRegex(@"\s*\((?:NET|Network)\)$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
+    private static partial Regex NetworkSuffix();
 
     [GeneratedRegex(@"MI_[0-9A-F]{2}(?:&COL[0-9A-F]{2})?", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
     private static partial Regex FunctionNumber();

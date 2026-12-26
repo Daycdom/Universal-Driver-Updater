@@ -1,0 +1,658 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ManifestIndex baseLocation="downloads.dell.com" creationDateTime="2026-12-24T03:30:56-06:00" version="2026.12.24" baseLocationAccessProtocols="HTTPS" schemaVersion="3.0" xmlns="openmanage/cm/dm">
+  <InventoryComponent inventoryCollectorType="COMPACT" schemaVersion="3.0" releaseID="95PTH" releaseDate="December 23,2026" vendorVersion="15.1.0.432" dellVersion="A00" osCode="WIN" path="FOLDER15373894M/1/InvColPC_x64_15.1.0.432.exe" size="2046872">
+    <ICManifest URL="https://dellupdater.dell.com/non_du/ClientService/invcol/12232026/1/ICManifest.cab">
+      <Cryptography>
+        <Hash algorithm="MD5">13D1C4CBB0F711903559F031C8173B44</Hash>
+        <Hash algorithm="SHA256">44AA9F38774B43B3A99E401BF3F0AD03A67D78142BF5EA4081DE0EDDEF4CED7E</Hash>
+        <Hash algorithm="SHA1">820677685679BBC84EE43701AFFF357B2FC50B87</Hash>
+      </Cryptography>
+    </ICManifest>
+    <Cryptography>
+      <Hash algorithm="MD5">d5ddb4d1c473bacef19da3cdfe6ad906</Hash>
+      <Hash algorithm="SHA256">6eee47ec1d262d9de3c12ea6ca8c95a199fcfbc4f395e462c150ff27260f2aa9</Hash>
+      <Hash algorithm="SHA1">767a2af06a252d70e8cd1aaec4db8d4b30619801</Hash>
+    </Cryptography>
+  </InventoryComponent>
+  <InventoryComponent inventoryCollectorType="ARM64" schemaVersion="3.0" releaseID="KM6T9" releaseDate="December 23,2026" vendorVersion="15.1.0.432" dellVersion="A00" osCode="WIN" path="FOLDER15373878M/1/InvColPC_ARM64_15.1.0.432.exe" size="2334752">
+    <ICManifest URL="https://dellupdater.dell.com/non_du/ClientService/invcol/12232026/2/ICManifest.cab">
+      <Cryptography>
+        <Hash algorithm="MD5">2E89443106842FDADB420B27A947418F</Hash>
+        <Hash algorithm="SHA256">CA41D610ADE3C2FECA9BD3ED373815594E32586B5CBE593961936ABB30B535F7</Hash>
+        <Hash algorithm="SHA1">3AA27211DEBAF8B33FCFE6F0F684B84C2AF1D907</Hash>
+      </Cryptography>
+    </ICManifest>
+    <Cryptography>
+      <Hash algorithm="MD5">797cdaf7604021481bee1f45e0af11ff</Hash>
+      <Hash algorithm="SHA256">4576f10a818752e67b0585a2b40eed395a41e3ae4a667279309bc9bf6f7185ea</Hash>
+      <Hash algorithm="SHA1">f6d67730aa6957dfe7421632b48bf78d5be1d6fc</Hash>
+    </Cryptography>
+  </InventoryComponent>
+  <GroupManifest type="MTPDK" id="866e68f1-a7c7-46c4-900f-bf6daaba88a9" latest="dd0698b3-0dbb-48c7-b974-76110d6ccf2c" eol="false" BKCCompliance="false" creationDateTime="2026-12-24T03:30:57-06:00">
+    <Display lang="en"><![CDATA[ PDK Catalog for Inspiron Desktop INSPIRON 24-5488]]></Display>
+    <SupportedSystems>
+      <Brand key="26" prefix="INSDT">
+        <Display lang="en"><![CDATA[Inspiron Desktop]]></Display>
+        <Model systemID="07E8" systemIDType="BIOS">
+          <Display lang="en"><![CDATA[INSPIRON 24-5488]]></Display>
+        </Model>
+      </Brand>
+    </SupportedSystems>
+    <ManifestInformation id="dd0698b3-0dbb-48c7-b974-76110d6ccf2c" releaseID="6MDHD" creationDateTime="2026-08-30T04:46:07-05:00" version="2026.08.30" path="FOLDER14968537M/1/Inspiron_Desktop_07E8.cab" size="77944" inventoryCollectorType="COMPACT">
+      <Cryptography>
+        <Hash algorithm="MD5">5b7b116e48c820201edda11218959f74</Hash>
+        <Hash algorithm="SHA1">96123cdad014e1340d02cb2271eb377d36b4e268</Hash>
+        <Hash algorithm="SHA256">3df43f605b91e22a763a61a369353ac074910129c1580a1ea0d982125f13d3d8</Hash>
+      </Cryptography>
+      <Display lang="en"><![CDATA[ PDK Catalog for Inspiron Desktop INSPIRON 24-5488]]></Display>
+    </ManifestInformation>
+  </GroupManifest>
+  <GroupManifest type="MTPDK" id="a117ed54-e972-4304-acf7-187295ecdaad" latest="e34f5a3e-5656-43b4-b401-dbc1530d3984" eol="false" BKCCompliance="false" creationDateTime="2026-12-24T03:30:59-06:00">
+    <Display lang="en"><![CDATA[ PDK Catalog for Latitude E4300]]></Display>
+    <SupportedSystems>
+      <Brand key="28" prefix="LAT">
+        <Display lang="en"><![CDATA[Latitude]]></Display>
+        <Model systemID="024D" systemIDType="BIOS">
+          <Display lang="en"><![CDATA[E4300]]></Display>
+        </Model>
+      </Brand>
+    </SupportedSystems>
+    <ManifestInformation id="e34f5a3e-5656-43b4-b401-dbc1530d3984" releaseID="Y4KND" creationDateTime="2025-12-28T00:40:44-06:00" version="2025.12.28" path="FOLDER14025503M/1/Latitude_024D.cab" size="21844" inventoryCollectorType="COMPACT">
+      <Cryptography>
+        <Hash algorithm="MD5">343d192096259ba3720db014c5ba85c6</Hash>
+        <Hash algorithm="SHA1">0a139a69c4770db16e49629ee07d97a00275836a</Hash>
+        <Hash algorithm="SHA256">d51b7644a5c82a62e528681ba2e32e0e82bdad64ddd1c3963c50a4c5e1fa8ec4</Hash>
+      </Cryptography>
+      <Display lang="en"><![CDATA[ PDK Catalog for Latitude E4300]]></Display>
+    </ManifestInformation>
+  </GroupManifest>
+  <GroupManifest type="MTPDK" id="c1a5c73c-1b5a-4141-a2eb-481ee2990a4f" latest="a596055b-39d8-41ab-be44-ba4d5fd716ea" eol="false" BKCCompliance="false" creationDateTime="2026-12-24T03:31:00-06:00">
+    <Display lang="en"><![CDATA[ PDK Catalog for Latitude E6500]]></Display>
+    <SupportedSystems>
+      <Brand key="28" prefix="LAT">
+        <Display lang="en"><![CDATA[Latitude]]></Display>
+        <Model systemID="024F" systemIDType="BIOS">
+          <Display lang="en"><![CDATA[E6500]]></Display>
+        </Model>
+      </Brand>
+    </SupportedSystems>
+    <ManifestInformation id="a596055b-39d8-41ab-be44-ba4d5fd716ea" releaseID="Y4KND" creationDateTime="2025-12-28T00:40:42-06:00" version="2025.12.28" path="FOLDER14025503M/1/Latitude_024F.cab" size="22784" inventoryCollectorType="COMPACT">
+      <Cryptography>
+        <Hash algorithm="MD5">60d4d13323b806b0cba1bd37c5e6043f</Hash>
+        <Hash algorithm="SHA1">c8b759407b9e53a0a9b039b74638af16ae737882</Hash>
+        <Hash algorithm="SHA256">c50c41bdd4b1ed2ece000c421a0a72067cadd0a5353b21c1fbe860cf1b0f543e</Hash>
+      </Cryptography>
+      <Display lang="en"><![CDATA[ PDK Catalog for Latitude E6500]]></Display>
+    </ManifestInformation>
+  </GroupManifest>
+  <GroupManifest type="MTPDK" id="1f1259fb-afff-43f8-89d1-b29da2bdd772" latest="55fbcb97-8d87-4e31-bff8-56506a28829a" eol="false" BKCCompliance="false" creationDateTime="2026-12-24T03:31:02-06:00">
+    <Display lang="en"><![CDATA[ PDK Catalog for Latitude E5400]]></Display>
+    <SupportedSystems>
+      <Brand key="28" prefix="LAT">
+        <Display lang="en"><![CDATA[Latitude]]></Display>
+        <Model systemID="0262" systemIDType="BIOS">
+          <Display lang="en"><![CDATA[E5400]]></Display>
+        </Model>
+      </Brand>
+    </SupportedSystems>
+    <ManifestInformation id="55fbcb97-8d87-4e31-bff8-56506a28829a" releaseID="Y4KND" creationDateTime="2025-12-28T00:40:43-06:00" version="2025.12.28" path="FOLDER14025503M/1/Latitude_0262.cab" size="21856" inventoryCollectorType="COMPACT">
+      <Cryptography>
+        <Hash algorithm="MD5">b4da4f3193f3be4ca60d68be2312fd9f</Hash>
+        <Hash algorithm="SHA1">262a786bf3dfb72a7cbf757e577690fe21ac5a8a</Hash>
+        <Hash algorithm="SHA256">165868faa8dbf9d89768f7b288f9a6912dc10d92774c7e15926cc630cf3d41eb</Hash>
+      </Cryptography>
+      <Display lang="en"><![CDATA[ PDK Catalog for Latitude E5400]]></Display>
+    </ManifestInformation>
+  </GroupManifest>
+  <GroupManifest type="MTPDK" id="e93ca560-2535-4df2-a75a-cfbd4ba05bb0" latest="70d81a11-1e48-4b74-8b9e-1d0f017b8951" eol="false" BKCCompliance="false" creationDateTime="2026-12-24T03:31:04-06:00">
+    <Display lang="en"><![CDATA[ PDK Catalog for Latitude E5500]]></Display>
+    <SupportedSystems>
+      <Brand key="28" prefix="LAT">
+        <Display lang="en"><![CDATA[Latitude]]></Display>
+        <Model systemID="0263" systemIDType="BIOS">
+          <Display lang="en"><![CDATA[E5500]]></Display>
+        </Model>
+      </Brand>
+    </SupportedSystems>
+    <ManifestInformation id="70d81a11-1e48-4b74-8b9e-1d0f017b8951" releaseID="Y4KND" creationDateTime="2025-12-28T00:46:41-06:00" version="2025.12.28" path="FOLDER14025503M/1/Latitude_0263.cab" size="20782" inventoryCollectorType="COMPACT">
+      <Cryptography>
+        <Hash algorithm="MD5">ec88ac7850d51fe43877063274742819</Hash>
+        <Hash algorithm="SHA1">6be737c526a4968015c69c6a78ad72eaf1cacec2</Hash>
+        <Hash algorithm="SHA256">d37536942cb8554d31cf142b9898667f1aa2f12d26cb9bc1d915b70bf3faf534</Hash>
+      </Cryptography>
+      <Display lang="en"><![CDATA[ PDK Catalog for Latitude E5500]]></Display>
+    </ManifestInformation>
+  </GroupManifest>
+  <GroupManifest type="MTPDK" id="55f5e556-7475-43fb-8299-68fa4147170a" latest="349093f1-2fb1-4346-96ce-9c29d0709284" eol="false" BKCCompliance="false" creationDateTime="2026-12-24T03:31:05-06:00">
+    <Display lang="en"><![CDATA[ PDK Catalog for Latitude E4200]]></Display>
+    <SupportedSystems>
+      <Brand key="28" prefix="LAT">
+        <Display lang="en"><![CDATA[Latitude]]></Display>
+        <Model systemID="0277" systemIDType="BIOS">
+          <Display lang="en"><![CDATA[E4200]]></Display>
+        </Model>
+      </Brand>
+    </SupportedSystems>
+    <ManifestInformation id="349093f1-2fb1-4346-96ce-9c29d0709284" releaseID="T031W" creationDateTime="2026-02-15T04:40:27-06:00" version="2026.02.15" path="FOLDER14215801M/1/Latitude_0277.cab" size="21684" inventoryCollectorType="COMPACT">
+      <Cryptography>
+        <Hash algorithm="MD5">a6e4a46a2e053a10b25fd44cfd399a69</Hash>
+        <Hash algorithm="SHA1">9e80ba34a59e1a8c835d7575e2fab570d5cb0ead</Hash>
+        <Hash algorithm="SHA256">e56954c7152e7bf5dea924f835d3d05cf408f9c87b60c996ea19c6bb23493516</Hash>
+      </Cryptography>
+      <Display lang="en"><![CDATA[ PDK Catalog for Latitude E4200]]></Display>
+    </ManifestInformation>
+  </GroupManifest>
+  <GroupManifest type="MTPDK" id="cf1aa944-61c8-4fad-97b5-7cd68bee759e" latest="ce8619e2-fcdd-4451-a63b-82abd7acd341" eol="false" BKCCompliance="false" creationDateTime="2026-12-24T03:31:07-06:00">
+    <Display lang="en"><![CDATA[ PDK Catalog for Latitude E6510]]></Display>
+    <SupportedSystems>
+      <Brand key="28" prefix="LAT">
+        <Display lang="en"><![CDATA[Latitude]]></Display>
+        <Model systemID="040B" systemIDType="BIOS">
+          <Display lang="en"><![CDATA[E6510]]></Display>
+        </Model>
+      </Brand>
+    </SupportedSystems>
+    <ManifestInformation id="ce8619e2-fcdd-4451-a63b-82abd7acd341" releaseID="T031W" creationDateTime="2026-02-15T04:51:11-06:00" version="2026.02.15" path="FOLDER14215801M/1/Latitude_040B.cab" size="30844" inventoryCollectorType="COMPACT">
+      <Cryptography>
+        <Hash algorithm="MD5">81efd1ce0137813eea1cc5b09b71791d</Hash>
+        <Hash algorithm="SHA1">e71aa9d177a20d498f60afdd23fc123548ba3acc</Hash>
+        <Hash algorithm="SHA256">641b5c43f094ef545916e76a0de5b98aa95c18e0559e4e0a84eff640b60ca336</Hash>
+      </Cryptography>
+      <Display lang="en"><![CDATA[ PDK Catalog for Latitude E6510]]></Display>
+    </ManifestInformation>
+  </GroupManifest>
+  <GroupManifest type="MTPDK" id="2f1f86c7-9d79-4f05-8a58-b103a57cd1fd" latest="2fc2f655-e98b-4761-a895-b84574170b56" eol="false" BKCCompliance="false" creationDateTime="2026-12-24T03:31:09-06:00">
+    <Display lang="en"><![CDATA[ PDK Catalog for Latitude E4310]]></Display>
+    <SupportedSystems>
+      <Brand key="28" prefix="LAT">
+        <Display lang="en"><![CDATA[Latitude]]></Display>
+        <Model systemID="0410" systemIDType="BIOS">
+          <Display lang="en"><![CDATA[E4310]]></Display>
+        </Model>
+      </Brand>
+    </SupportedSystems>
+    <ManifestInformation id="2fc2f655-e98b-4761-a895-b84574170b56" releaseID="T031W" creationDateTime="2026-02-15T04:47:41-06:00" version="2026.02.15" path="FOLDER14215801M/1/Latitude_0410.cab" size="27351" inventoryCollectorType="COMPACT">
+      <Cryptography>
+        <Hash algorithm="MD5">b8f0ba969f8fe76e6e573bec911a0672</Hash>
+        <Hash algorithm="SHA1">a9e7fb3037b586f4b59a3354a42caa4d00de717f</Hash>
+        <Hash algorithm="SHA256">49bb01e3b6a02f4e8cf21766a66cbef85be594abef1303e390e0fedbdb35fe89</Hash>
+      </Cryptography>
+      <Display lang="en"><![CDATA[ PDK Catalog for Latitude E4310]]></Display>
+    </ManifestInformation>
+  </GroupManifest>
+  <GroupManifest type="MTPDK" id="0f6f35e4-5bc3-411d-b70e-5fae3f615ce5" latest="76f46579-a332-48d4-ad3d-167ea652fa9a" eol="false" BKCCompliance="false" creationDateTime="2026-12-24T03:31:10-06:00">
+    <Display lang="en"><![CDATA[ PDK Catalog for Latitude E5510]]></Display>
+    <SupportedSystems>
+      <Brand key="28" prefix="LAT">
+        <Display lang="en"><![CDATA[Latitude]]></Display>
+        <Model systemID="0428" systemIDType="BIOS">
+          <Display lang="en"><![CDATA[E5510]]></Display>
+        </Model>
+      </Brand>
+    </SupportedSystems>
+    <ManifestInformation id="76f46579-a332-48d4-ad3d-167ea652fa9a" releaseID="T031W" creationDateTime="2026-02-15T04:47:40-06:00" version="2026.02.15" path="FOLDER14215801M/1/Latitude_0428.cab" size="26496" inventoryCollectorType="COMPACT">
+      <Cryptography>
+        <Hash algorithm="MD5">2facc2c58a90bdfc7a7dece285b52326</Hash>
+        <Hash algorithm="SHA1">8713c89f119a51df9be8155f9954dec7018d1e9d</Hash>
+        <Hash algorithm="SHA256">110e1354b99d65b7701df5df3399794c2f84d82811366e90cd0a066e88e23828</Hash>
+      </Cryptography>
+      <Display lang="en"><![CDATA[ PDK Catalog for Latitude E5510]]></Display>
+    </ManifestInformation>
+  </GroupManifest>
+  <GroupManifest type="MTPDK" id="802725f0-7abe-4427-93c8-fa39272edd15" latest="1dce43d1-85c1-400e-bba3-1a4512b04063" eol="false" BKCCompliance="false" creationDateTime="2026-12-24T03:31:12-06:00">
+    <Display lang="en"><![CDATA[ PDK Catalog for Latitude E5410]]></Display>
+    <SupportedSystems>
+      <Brand key="28" prefix="LAT">
+        <Display lang="en"><![CDATA[Latitude]]></Display>
+        <Model systemID="0429" systemIDType="BIOS">
+          <Display lang="en"><![CDATA[E5410]]></Display>
+        </Model>
+      </Brand>
+    </SupportedSystems>
+    <ManifestInformation id="1dce43d1-85c1-400e-bba3-1a4512b04063" releaseID="T031W" creationDateTime="2026-02-15T04:40:23-06:00" version="2026.02.15" path="FOLDER14215801M/1/Latitude_0429.cab" size="26367" inventoryCollectorType="COMPACT">
+      <Cryptography>
+        <Hash algorithm="MD5">24c4b27a9b1a2458faecaa17bfe117cd</Hash>
+        <Hash algorithm="SHA1">00780b50f0396092901b8180aa89a214630e2174</Hash>
+        <Hash algorithm="SHA256">5ce14290ce269189760443800dddb6b0421c1f1aa0976120c9d9cece6cd1dd11</Hash>
+      </Cryptography>
+      <Display lang="en"><![CDATA[ PDK Catalog for Latitude E5410]]></Display>
+    </ManifestInformation>
+  </GroupManifest>
+  <GroupManifest type="MTPDK" id="945769f4-373c-4509-80ed-608d903546c4" latest="18a7374e-3f98-439c-b6b1-248ebe5c3ce0" eol="false" BKCCompliance="false" creationDateTime="2026-12-24T03:31:14-06:00">
+    <Display lang="en"><![CDATA[ PDK Catalog for Latitude E6320]]></Display>
+    <SupportedSystems>
+      <Brand key="28" prefix="LAT">
+        <Display lang="en"><![CDATA[Latitude]]></Display>
+        <Model systemID="0492" systemIDType="BIOS">
+          <Display lang="en"><![CDATA[E6320]]></Display>
+        </Model>
+      </Brand>
+    </SupportedSystems>
+    <ManifestInformation id="18a7374e-3f98-439c-b6b1-248ebe5c3ce0" releaseID="T031W" creationDateTime="2026-02-15T04:53:33-06:00" version="2026.02.15" path="FOLDER14215801M/1/Latitude_0492.cab" size="47964" inventoryCollectorType="COMPACT">
+      <Cryptography>
+        <Hash algorithm="MD5">a401113083532d13d79c5a7d1c2536b8</Hash>
+        <Hash algorithm="SHA1">d075aaccefd4a91fe49979c2f054abc64c3f3099</Hash>
+        <Hash algorithm="SHA256">3dbbdc2376fc64417386a87feed51442ce2f6bc77dba9c169fabef731467c69b</Hash>
+      </Cryptography>
+      <Display lang="en"><![CDATA[ PDK Catalog for Latitude E6320]]></Display>
+    </ManifestInformation>
+  </GroupManifest>
+  <GroupManifest type="MTPDK" id="b259798c-340b-48b7-b8ed-66368792dc61" latest="cab9b6e1-0890-4b5d-b307-ee177a61a5b1" eol="false" BKCCompliance="false" creationDateTime="2026-12-24T03:31:15-06:00">
+    <Display lang="en"><![CDATA[ PDK Catalog for Latitude E6520]]></Display>
+    <SupportedSystems>
+      <Brand key="28" prefix="LAT">
+        <Display lang="en"><![CDATA[Latitude]]></Display>
+        <Model systemID="0494" systemIDType="BIOS">
+          <Display lang="en"><![CDATA[E6520]]></Display>
+        </Model>
+      </Brand>
+    </SupportedSystems>
+    <ManifestInformation id="cab9b6e1-0890-4b5d-b307-ee177a61a5b1" releaseID="T031W" creationDateTime="2026-02-15T04:53:31-06:00" version="2026.02.15" path="FOLDER14215801M/1/Latitude_0494.cab" size="49379" inventoryCollectorType="COMPACT">
+      <Cryptography>
+        <Hash algorithm="MD5">9ec150952919fef4c3c51eaac651c6b7</Hash>
+        <Hash algorithm="SHA1">4d6be6cbe4fde747b7aa42245f34a3ea1015e7e0</Hash>
+        <Hash algorithm="SHA256">303c603c6c0543803cf2a12000655a9d912a51c251dd624d6797f5b4fc513373</Hash>
+      </Cryptography>
+      <Display lang="en"><![CDATA[ PDK Catalog for Latitude E6520]]></Display>
+    </ManifestInformation>
+  </GroupManifest>
+  <GroupManifest type="MTPDK" id="d5ba4757-87f8-42f1-9f02-9eb74087cd17" latest="8f10dfb2-01d9-41f5-9f31-ccbf06140efc" eol="false" BKCCompliance="false" creationDateTime="2026-12-24T03:31:17-06:00">
+    <Display lang="en"><![CDATA[ PDK Catalog for Latitude E5520]]></Display>
+    <SupportedSystems>
+      <Brand key="28" prefix="LAT">
+        <Display lang="en"><![CDATA[Latitude]]></Display>
+        <Model systemID="049A" systemIDType="BIOS">
+          <Display lang="en"><![CDATA[E5520]]></Display>
+        </Model>
+      </Brand>
+    </SupportedSystems>
+    <ManifestInformation id="8f10dfb2-01d9-41f5-9f31-ccbf06140efc" releaseID="T031W" creationDateTime="2026-02-15T04:53:32-06:00" version="2026.02.15" path="FOLDER14215801M/1/Latitude_049A.cab" size="45926" inventoryCollectorType="COMPACT">
+      <Cryptography>
+        <Hash algorithm="MD5">f94c88cada77921d2e51636c030d7080</Hash>
+        <Hash algorithm="SHA1">f912b75dd1f1dfdd3459aa1771e40844a7fa7e11</Hash>
+        <Hash algorithm="SHA256">a9d679ea281f530e75cf5146bdc007acb8ece972030a74c37e6223fb7847a65c</Hash>
+      </Cryptography>
+      <Display lang="en"><![CDATA[ PDK Catalog for Latitude E5520]]></Display>
+    </ManifestInformation>
+  </GroupManifest>
+  <GroupManifest type="MTPDK" id="0632c5ca-2e2e-4c61-9243-07695385839b" latest="174e9e20-c8a8-4209-9a54-2b5fadf7b7a3" eol="false" BKCCompliance="false" creationDateTime="2026-12-24T03:31:19-06:00">
+    <Display lang="en"><![CDATA[ PDK Catalog for Latitude E5420]]></Display>
+    <SupportedSystems>
+      <Brand key="28" prefix="LAT">
+        <Display lang="en"><![CDATA[Latitude]]></Display>
+        <Model systemID="049B" systemIDType="BIOS">
+          <Display lang="en"><![CDATA[E5420]]></Display>
+        </Model>
+      </Brand>
+    </SupportedSystems>
+    <ManifestInformation id="174e9e20-c8a8-4209-9a54-2b5fadf7b7a3" releaseID="T031W" creationDateTime="2026-02-15T04:53:31-06:00" version="2026.02.15" path="FOLDER14215801M/1/Latitude_049B.cab" size="45661" inventoryCollectorType="COMPACT">
+      <Cryptography>
+        <Hash algorithm="MD5">dc70ec6cd4caf7562b97afabc6d17fda</Hash>
+        <Hash algorithm="SHA1">f2f5376d28f8d2a955a339356504969f079194bd</Hash>
+        <Hash algorithm="SHA256">911142c65d139e5d77684c18286f8a9468fcb05e45633a364f18b57017c24868</Hash>
+      </Cryptography>
+      <Display lang="en"><![CDATA[ PDK Catalog for Latitude E5420]]></Display>
+    </ManifestInformation>
+  </GroupManifest>
+  <GroupManifest type="MTPDK" id="ec6d6518-2a79-4d60-a099-5da630e83b89" latest="d419f2d5-1106-46bb-8814-d15c866fa2aa" eol="false" BKCCompliance="false" creationDateTime="2026-12-24T03:31:20-06:00">
+    <Display lang="en"><![CDATA[ PDK Catalog for Latitude 2120]]></Display>
+    <SupportedSystems>
+      <Brand key="28" prefix="LAT">
+        <Display lang="en"><![CDATA[Latitude]]></Display>
+        <Model systemID="04A5" systemIDType="BIOS">
+          <Display lang="en"><![CDATA[2120]]></Display>
+        </Model>
+      </Brand>
+    </SupportedSystems>
+    <ManifestInformation id="d419f2d5-1106-46bb-8814-d15c866fa2aa" releaseID="T031W" creationDateTime="2026-02-15T04:40:29-06:00" version="2026.02.15" path="FOLDER14215801M/1/Latitude_04A5.cab" size="23170" inventoryCollectorType="COMPACT">
+      <Cryptography>
+        <Hash algorithm="MD5">54187fab89a002241e9e3710dd193d35</Hash>
+        <Hash algorithm="SHA1">66eb0f6a1781c3fb4ab461c177f0b4006cb4e805</Hash>
+        <Hash algorithm="SHA256">304a6f728490201341e5fc7d38ebfe96a081c90dceae33cb45409148d5de6ab9</Hash>
+      </Cryptography>
+      <Display lang="en"><![CDATA[ PDK Catalog for Latitude 2120]]></Display>
+    </ManifestInformation>
+  </GroupManifest>
+  <GroupManifest type="MTPDK" id="5ea224a7-f16c-4adc-8da7-e8aaa84d54f2" latest="76501bc4-04a0-4a51-b236-e8e9bf66ca77" eol="false" BKCCompliance="false" creationDateTime="2026-12-24T03:31:22-06:00">
+    <Display lang="en"><![CDATA[ PDK Catalog for Latitude E6220]]></Display>
+    <SupportedSystems>
+      <Brand key="28" prefix="LAT">
+        <Display lang="en"><![CDATA[Latitude]]></Display>
+        <Model systemID="04A9" systemIDType="BIOS">
+          <Display lang="en"><![CDATA[E6220]]></Display>
+        </Model>
+      </Brand>
+    </SupportedSystems>
+    <ManifestInformation id="76501bc4-04a0-4a51-b236-e8e9bf66ca77" releaseID="T031W" creationDateTime="2026-02-15T04:51:10-06:00" version="2026.02.15" path="FOLDER14215801M/1/Latitude_04A9.cab" size="44382" inventoryCollectorType="COMPACT">
+      <Cryptography>
+        <Hash algorithm="MD5">28b66b3a899b8e3e62103c6cb66090bc</Hash>
+        <Hash algorithm="SHA1">6b80898d3b404fdb9c971c238213c65d0758d1ed</Hash>
+        <Hash algorithm="SHA256">3c6679a2e6e1abb3a901d9fbd06c70d593105511664444a67477a8bc0064d23e</Hash>
+      </Cryptography>
+      <Display lang="en"><![CDATA[ PDK Catalog for Latitude E6220]]></Display>
+    </ManifestInformation>
+  </GroupManifest>
+  <GroupManifest type="MTPDK" id="ce580f5a-a8f6-4ea3-90b6-e6152c40af33" latest="b7174e83-35fe-4b0d-9963-acb4d76f5a0c" eol="false" BKCCompliance="false" creationDateTime="2026-12-24T03:31:24-06:00">
+    <Display lang="en"><![CDATA[ PDK Catalog for Latitude XT3]]></Display>
+    <SupportedSystems>
+      <Brand key="28" prefix="LAT">
+        <Display lang="en"><![CDATA[Latitude]]></Display>
+        <Model systemID="04B4" systemIDType="BIOS">
+          <Display lang="en"><![CDATA[XT3]]></Display>
+        </Model>
+      </Brand>
+    </SupportedSystems>
+    <ManifestInformation id="b7174e83-35fe-4b0d-9963-acb4d76f5a0c" releaseID="T031W" creationDateTime="2026-02-15T05:05:59-06:00" version="2026.02.15" path="FOLDER14215801M/1/Latitude_04B4.cab" size="34899" inventoryCollectorType="COMPACT">
+      <Cryptography>
+        <Hash algorithm="MD5">19e532a5de69809d2d6aa49b6da35ff3</Hash>
+        <Hash algorithm="SHA1">7e3c2e4b14cf01c4edccf6a9e5e0e23a64372205</Hash>
+        <Hash algorithm="SHA256">b3777fad3930b65e8d35d9b1603c42acfc87eec2a4476594212de5bce7af0824</Hash>
+      </Cryptography>
+      <Display lang="en"><![CDATA[ PDK Catalog for Latitude XT3]]></Display>
+    </ManifestInformation>
+  </GroupManifest>
+  <GroupManifest type="MTPDK" id="b05dcc94-d4aa-466d-ae46-b7faad86dea4" latest="d3fdca91-b246-4feb-98c3-3841eb15626b" eol="false" BKCCompliance="false" creationDateTime="2026-12-24T03:31:25-06:00">
+    <Display lang="en"><![CDATA[ PDK Catalog for Latitude E6420 XFR]]></Display>
+    <SupportedSystems>
+      <Brand key="28" prefix="LAT">
+        <Display lang="en"><![CDATA[Latitude]]></Display>
+        <Model systemID="04E4" systemIDType="BIOS">
+          <Display lang="en"><![CDATA[E6420 XFR]]></Display>
+        </Model>
+      </Brand>
+    </SupportedSystems>
+    <ManifestInformation id="d3fdca91-b246-4feb-98c3-3841eb15626b" releaseID="T031W" creationDateTime="2026-02-15T04:49:10-06:00" version="2026.02.15" path="FOLDER14215801M/1/Latitude_04E4.cab" size="50483" inventoryCollectorType="COMPACT">
+      <Cryptography>
+        <Hash algorithm="MD5">15e2d47dceb5f490265d0162cc8b872c</Hash>
+        <Hash algorithm="SHA1">1c57e5007351db466ee960600a4e80c4645952f2</Hash>
+        <Hash algorithm="SHA256">bcd23504e08a3bb40936be1e154531e8fc0144825a854d6eb1a2e3f9831820fa</Hash>
+      </Cryptography>
+      <Display lang="en"><![CDATA[ PDK Catalog for Latitude E6420 XFR]]></Display>
+    </ManifestInformation>
+  </GroupManifest>
+  <GroupManifest type="MTPDK" id="90572d92-fcf1-42ac-99d3-767b1d531383" latest="7814adde-e95a-4375-b89d-4bb845f282ab" eol="false" BKCCompliance="false" creationDateTime="2026-12-24T03:31:27-06:00">
+    <Display lang="en"><![CDATA[ PDK Catalog for Latitude ST]]></Display>
+    <SupportedSystems>
+      <Brand key="28" prefix="LAT">
+        <Display lang="en"><![CDATA[Latitude]]></Display>
+        <Model systemID="050B" systemIDType="BIOS">
+          <Display lang="en"><![CDATA[ST]]></Display>
+        </Model>
+      </Brand>
+    </SupportedSystems>
+    <ManifestInformation id="7814adde-e95a-4375-b89d-4bb845f282ab" releaseID="T031W" creationDateTime="2026-02-15T04:40:24-06:00" version="2026.02.15" path="FOLDER14215801M/1/Latitude_050B.cab" size="19253" inventoryCollectorType="COMPACT">
+      <Cryptography>
+        <Hash algorithm="MD5">30de5c29c970a841588a1bd2e648f9ff</Hash>
+        <Hash algorithm="SHA1">6ba905d6c3ed0fb1cc905d9e680182495c147806</Hash>
+        <Hash algorithm="SHA256">d8b4cc88a0147bdf4d8034037787b15371fe5891adacff5dfb67d0d265ebe7cc</Hash>
+      </Cryptography>
+      <Display lang="en"><![CDATA[ PDK Catalog for Latitude ST]]></Display>
+    </ManifestInformation>
+  </GroupManifest>
+  <GroupManifest type="MTPDK" id="f1ff49a0-e7b1-4678-863f-388148e53050" latest="cf100016-c2ac-4370-b830-fcb20aa6c600" eol="false" BKCCompliance="false" creationDateTime="2026-12-24T03:31:29-06:00">
+    <Display lang="en"><![CDATA[ PDK Catalog for Latitude E6230]]></Display>
+    <SupportedSystems>
+      <Brand key="28" prefix="LAT">
+        <Display lang="en"><![CDATA[Latitude]]></Display>
+        <Model systemID="0532" systemIDType="BIOS">
+          <Display lang="en"><![CDATA[E6230]]></Display>
+        </Model>
+      </Brand>
+    </SupportedSystems>
+    <ManifestInformation id="cf100016-c2ac-4370-b830-fcb20aa6c600" releaseID="T031W" creationDateTime="2026-02-15T04:53:34-06:00" version="2026.02.15" path="FOLDER14215801M/1/Latitude_0532.cab" size="125324" inventoryCollectorType="COMPACT">
+      <Cryptography>
+        <Hash algorithm="MD5">caa7a9817dc6b6a5c33cceecb28174f2</Hash>
+        <Hash algorithm="SHA1">f48938cde984901771162fd7d9f80cf4086dcfbf</Hash>
+        <Hash algorithm="SHA256">5f9552c954b9b285ee405ab64a06d1a3d887cabfd9d228a9d4c1808b80752e23</Hash>
+      </Cryptography>
+      <Display lang="en"><![CDATA[ PDK Catalog for Latitude E6230]]></Display>
+    </ManifestInformation>
+  </GroupManifest>
+  <GroupManifest type="MTPDK" id="b15673e5-b764-4683-abab-4ba910300ad0" latest="16ab3fa4-384f-4491-a779-f358c98fee87" eol="false" BKCCompliance="false" creationDateTime="2026-12-24T03:31:30-06:00">
+    <Display lang="en"><![CDATA[ PDK Catalog for Latitude E6330]]></Display>
+    <SupportedSystems>
+      <Brand key="28" prefix="LAT">
+        <Display lang="en"><![CDATA[Latitude]]></Display>
+        <Model systemID="0533" systemIDType="BIOS">
+          <Display lang="en"><![CDATA[E6330]]></Display>
+        </Model>
+      </Brand>
+    </SupportedSystems>
+    <ManifestInformation id="16ab3fa4-384f-4491-a779-f358c98fee87" releaseID="T031W" creationDateTime="2026-02-15T04:49:21-06:00" version="2026.02.15" path="FOLDER14215801M/1/Latitude_0533.cab" size="117050" inventoryCollectorType="COMPACT">
+      <Cryptography>
+        <Hash algorithm="MD5">66a2d612dad0fa165f04f3d952d65975</Hash>
+        <Hash algorithm="SHA1">8b8c8a9faf525e702e8a6eab39dcff9d6de6e353</Hash>
+        <Hash algorithm="SHA256">dde09c159d8106ea0530259d7f27d6cb2fce8cb3a401fb6e8fd5195cb533415e</Hash>
+      </Cryptography>
+      <Display lang="en"><![CDATA[ PDK Catalog for Latitude E6330]]></Display>
+    </ManifestInformation>
+  </GroupManifest>
+  <GroupManifest type="MTPDK" id="8bf4b40f-725b-495f-aff8-2055cc75eb3f" latest="03e4de47-475b-4996-b5fb-5c40bc1dabb1" eol="false" BKCCompliance="false" creationDateTime="2026-12-24T03:31:32-06:00">
+    <Display lang="en"><![CDATA[ PDK Catalog for Latitude E6530]]></Display>
+    <SupportedSystems>
+      <Brand key="28" prefix="LAT">
+        <Display lang="en"><![CDATA[Latitude]]></Display>
+        <Model systemID="0535" systemIDType="BIOS">
+          <Display lang="en"><![CDATA[E6530]]></Display>
+        </Model>
+      </Brand>
+    </SupportedSystems>
+    <ManifestInformation id="03e4de47-475b-4996-b5fb-5c40bc1dabb1" releaseID="T031W" creationDateTime="2026-02-15T04:49:20-06:00" version="2026.02.15" path="FOLDER14215801M/1/Latitude_0535.cab" size="120984" inventoryCollectorType="COMPACT">
+      <Cryptography>
+        <Hash algorithm="MD5">1cc5cd1cf4d521458a5938407c432794</Hash>
+        <Hash algorithm="SHA1">cf12988343853d6be75b10fef7ab4789040d48c5</Hash>
+        <Hash algorithm="SHA256">00df249844880bacdaee3ef02f2633ad7ec44af26d3252f7d23d6228e7812dbd</Hash>
+      </Cryptography>
+      <Display lang="en"><![CDATA[ PDK Catalog for Latitude E6530]]></Display>
+    </ManifestInformation>
+  </GroupManifest>
+  <GroupManifest type="MTPDK" id="51287538-e742-4c05-b6e4-e2ac1d4bef5f" latest="5d807fab-4b2b-4735-b994-ebf4a0cf87f6" eol="false" BKCCompliance="false" creationDateTime="2026-12-24T03:31:34-06:00">
+    <Display lang="en"><![CDATA[ PDK Catalog for Latitude 6430U]]></Display>
+    <SupportedSystems>
+      <Brand key="28" prefix="LAT">
+        <Display lang="en"><![CDATA[Latitude]]></Display>
+        <Model systemID="0584" systemIDType="BIOS">
+          <Display lang="en"><![CDATA[6430U]]></Display>
+        </Model>
+      </Brand>
+    </SupportedSystems>
+    <ManifestInformation id="5d807fab-4b2b-4735-b994-ebf4a0cf87f6" releaseID="T031W" creationDateTime="2026-02-15T04:47:42-06:00" version="2026.02.15" path="FOLDER14215801M/1/Latitude_0584.cab" size="116520" inventoryCollectorType="COMPACT">
+      <Cryptography>
+        <Hash algorithm="MD5">21c66c8097e0421e06b975e2023f4ca4</Hash>
+        <Hash algorithm="SHA1">d894b759b0dcf9a15ca74a6a1e12c9d44addfa0d</Hash>
+        <Hash algorithm="SHA256">92833290cb1d3cd3cf1ac94199caf1a9de496181b92ba220c6d3537fb94bb921</Hash>
+      </Cryptography>
+      <Display lang="en"><![CDATA[ PDK Catalog for Latitude 6430U]]></Display>
+    </ManifestInformation>
+  </GroupManifest>
+  <GroupManifest type="MTPDK" id="25acb61d-c7ec-4e1b-88ab-4a552a0219e8" latest="fa0f489e-38a3-4c68-940a-69bfbc5faec0" eol="false" BKCCompliance="false" creationDateTime="2026-12-24T03:31:35-06:00">
+    <Display lang="en"><![CDATA[ PDK Catalog for Latitude E6440]]></Display>
+    <SupportedSystems>
+      <Brand key="28" prefix="LAT">
+        <Display lang="en"><![CDATA[Latitude]]></Display>
+        <Model systemID="05BD" systemIDType="BIOS">
+          <Display lang="en"><![CDATA[E6440]]></Display>
+        </Model>
+      </Brand>
+    </SupportedSystems>
+    <ManifestInformation id="fa0f489e-38a3-4c68-940a-69bfbc5faec0" releaseID="T031W" creationDateTime="2026-02-15T04:49:19-06:00" version="2026.02.15" path="FOLDER14215801M/1/Latitude_05BD.cab" size="157469" inventoryCollectorType="COMPACT">
+      <Cryptography>
+        <Hash algorithm="MD5">4cb2bdeb964fdc8381e026ba9d83abee</Hash>
+        <Hash algorithm="SHA1">d9139f284fa8b72b0d6ca9b658248e3e955a5eda</Hash>
+        <Hash algorithm="SHA256">cdbf0078819fdb65d34b29bff412d89518b60c7cb9d078555ae1f9d1e92dc8e2</Hash>
+      </Cryptography>
+      <Display lang="en"><![CDATA[ PDK Catalog for Latitude E6440]]></Display>
+    </ManifestInformation>
+  </GroupManifest>
+  <GroupManifest type="MTPDK" id="ba49124d-9564-4b76-931b-7d47aaac31fa" latest="7bbd1b3f-1b4c-42bc-9dcd-82f23f386f4b" eol="false" BKCCompliance="false" creationDateTime="2026-12-24T03:31:37-06:00">
+    <Display lang="en"><![CDATA[ PDK Catalog for Latitude E6540]]></Display>
+    <SupportedSystems>
+      <Brand key="28" prefix="LAT">
+        <Display lang="en"><![CDATA[Latitude]]></Display>
+        <Model systemID="05BE" systemIDType="BIOS">
+          <Display lang="en"><![CDATA[E6540]]></Display>
+        </Model>
+      </Brand>
+    </SupportedSystems>
+    <ManifestInformation id="7bbd1b3f-1b4c-42bc-9dcd-82f23f386f4b" releaseID="T031W" creationDateTime="2026-02-15T04:49:24-06:00" version="2026.02.15" path="FOLDER14215801M/1/Latitude_05BE.cab" size="159686" inventoryCollectorType="COMPACT">
+      <Cryptography>
+        <Hash algorithm="MD5">bd71a445669c59131694464106b5ed6a</Hash>
+        <Hash algorithm="SHA1">e3c9ef18dcc87ec6b2a18b4f367d2fa0341c3fe4</Hash>
+        <Hash algorithm="SHA256">7bf9e354f464174233b488202d0589d92ad626fe942e42d9f38038bff46c4b60</Hash>
+      </Cryptography>
+      <Display lang="en"><![CDATA[ PDK Catalog for Latitude E6540]]></Display>
+    </ManifestInformation>
+  </GroupManifest>
+  <GroupManifest type="MTPDK" id="12c444c8-197b-4bea-9a16-9ccc89759138" latest="305aad4a-2c10-4222-b23c-f2efa45f2c54" eol="false" BKCCompliance="false" creationDateTime="2026-12-24T03:31:39-06:00">
+    <Display lang="en"><![CDATA[ PDK Catalog for Latitude E7240]]></Display>
+    <SupportedSystems>
+      <Brand key="28" prefix="LAT">
+        <Display lang="en"><![CDATA[Latitude]]></Display>
+        <Model systemID="05CA" systemIDType="BIOS">
+          <Display lang="en"><![CDATA[E7240]]></Display>
+        </Model>
+      </Brand>
+    </SupportedSystems>
+    <ManifestInformation id="305aad4a-2c10-4222-b23c-f2efa45f2c54" releaseID="T031W" creationDateTime="2026-02-15T04:55:27-06:00" version="2026.02.15" path="FOLDER14215801M/1/Latitude_05CA.cab" size="173219" inventoryCollectorType="COMPACT">
+      <Cryptography>
+        <Hash algorithm="MD5">ea99390c94555165e21bed836b82b417</Hash>
+        <Hash algorithm="SHA1">67d65a8fed4f0fa340d647942d067f98f8eefac8</Hash>
+        <Hash algorithm="SHA256">9024bec5042cb007df804e5974d1843c6a162e0e951ca7372523165f6cb80487</Hash>
+      </Cryptography>
+      <Display lang="en"><![CDATA[ PDK Catalog for Latitude E7240]]></Display>
+    </ManifestInformation>
+  </GroupManifest>
+  <GroupManifest type="MTPDK" id="cd4e0181-bb9d-4fab-975c-f0f691ca4852" latest="50fd7712-1579-42e5-b7ae-f7814dc7cdae" eol="false" BKCCompliance="false" creationDateTime="2026-12-24T03:31:40-06:00">
+    <Display lang="en"><![CDATA[ PDK Catalog for Latitude E7440]]></Display>
+    <SupportedSystems>
+      <Brand key="28" prefix="LAT">
+        <Display lang="en"><![CDATA[Latitude]]></Display>
+        <Model systemID="05CB" systemIDType="BIOS">
+          <Display lang="en"><![CDATA[E7440]]></Display>
+        </Model>
+      </Brand>
+    </SupportedSystems>
+    <ManifestInformation id="50fd7712-1579-42e5-b7ae-f7814dc7cdae" releaseID="T031W" creationDateTime="2026-02-15T04:55:29-06:00" version="2026.02.15" path="FOLDER14215801M/1/Latitude_05CB.cab" size="170198" inventoryCollectorType="COMPACT">
+      <Cryptography>
+        <Hash algorithm="MD5">a4a106de0788487f3ac73ccd249583a2</Hash>
+        <Hash algorithm="SHA1">6a0266a3c1df56eb01763c261baf151303d357a3</Hash>
+        <Hash algorithm="SHA256">68c003fb63ea868dbf1a06fd644a8db65e3f3f1f73f9f025bcc572e8869f17e8</Hash>
+      </Cryptography>
+      <Display lang="en"><![CDATA[ PDK Catalog for Latitude E7440]]></Display>
+    </ManifestInformation>
+  </GroupManifest>
+  <GroupManifest type="MTPDK" id="b1d0dbc8-f91d-4a4c-b6a8-826c0c54e826" latest="c68ef39d-a5d4-4d29-bef5-1b0ead22ed79" eol="false" BKCCompliance="false" creationDateTime="2026-12-24T03:31:42-06:00">
+    <Display lang="en"><![CDATA[ PDK Catalog for Latitude 3330]]></Display>
+    <SupportedSystems>
+      <Brand key="28" prefix="LAT">
+        <Display lang="en"><![CDATA[Latitude]]></Display>
+        <Model systemID="05DC" systemIDType="BIOS">
+          <Display lang="en"><![CDATA[3330]]></Display>
+        </Model>
+      </Brand>
+    </SupportedSystems>
+    <ManifestInformation id="c68ef39d-a5d4-4d29-bef5-1b0ead22ed79" releaseID="T031W" creationDateTime="2026-02-15T04:51:15-06:00" version="2026.02.15" path="FOLDER14215801M/1/Latitude_05DC.cab" size="98630" inventoryCollectorType="COMPACT">
+      <Cryptography>
+        <Hash algorithm="MD5">3d95d62bb5d40f1bf388954316b16272</Hash>
+        <Hash algorithm="SHA1">86b56edec13c93177f094160ac33aac9116949af</Hash>
+        <Hash algorithm="SHA256">cc2a65a9537431004b9c3cdf8a06668b25221e1d24a21bf00798fc6d19899d4d</Hash>
+      </Cryptography>
+      <Display lang="en"><![CDATA[ PDK Catalog for Latitude 3330]]></Display>
+    </ManifestInformation>
+  </GroupManifest>
+  <GroupManifest type="MTPDK" id="052a3473-680f-47e8-9c46-3bae5f8f851e" latest="303cd5a3-36e2-4278-b2fd-158ead3936ad" eol="false" BKCCompliance="false" creationDateTime="2026-12-24T03:31:44-06:00">
+    <Display lang="en"><![CDATA[ PDK Catalog for Latitude E5440]]></Display>
+    <SupportedSystems>
+      <Brand key="28" prefix="LAT">
+        <Display lang="en"><![CDATA[Latitude]]></Display>
+        <Model systemID="05DE" systemIDType="BIOS">
+          <Display lang="en"><![CDATA[E5440]]></Display>
+        </Model>
+      </Brand>
+    </SupportedSystems>
+    <ManifestInformation id="303cd5a3-36e2-4278-b2fd-158ead3936ad" releaseID="T031W" creationDateTime="2026-02-15T04:49:25-06:00" version="2026.02.15" path="FOLDER14215801M/1/Latitude_05DE.cab" size="172549" inventoryCollectorType="COMPACT">
+      <Cryptography>
+        <Hash algorithm="MD5">2c397b12bdbe22c75fe9838326dcffa1</Hash>
+        <Hash algorithm="SHA1">ab07b192bd30fa3382c1da1c4c69697a8bc7a2e6</Hash>
+        <Hash algorithm="SHA256">14f7dbf9f24fb359867d4d25c4a8a8d8c84d784ce6b4c0056ec676bee4945fd3</Hash>
+      </Cryptography>
+      <Display lang="en"><![CDATA[ PDK Catalog for Latitude E5440]]></Display>
+    </ManifestInformation>
+  </GroupManifest>
+  <GroupManifest type="MTPDK" id="6f030545-cc56-4b5e-9305-ed6262963712" latest="894dcb4d-251f-4fab-894f-65347fe959f1" eol="false" BKCCompliance="false" creationDateTime="2026-12-24T03:31:45-06:00">
+    <Display lang="en"><![CDATA[ PDK Catalog for Latitude E5440]]></Display>
+    <SupportedSystems>
+      <Brand key="28" prefix="LAT">
+        <Display lang="en"><![CDATA[Latitude]]></Display>
+        <Model systemID="05DF" systemIDType="BIOS">
+          <Display lang="en"><![CDATA[E5440]]></Display>
+        </Model>
+      </Brand>
+    </SupportedSystems>
+    <ManifestInformation id="894dcb4d-251f-4fab-894f-65347fe959f1" releaseID="T031W" creationDateTime="2026-02-15T04:49:23-06:00" version="2026.02.15" path="FOLDER14215801M/1/Latitude_05DF.cab" size="172572" inventoryCollectorType="COMPACT">
+      <Cryptography>
+        <Hash algorithm="MD5">49eaa99aeea3490ed54970bf03df261e</Hash>
+        <Hash algorithm="SHA1">4bf6cd63826d7f376811af72c9675a19b69a2663</Hash>
+        <Hash algorithm="SHA256">d8fd83c00a2daa3807020a7ec3c22c64eb5d2f3ff926bb92af48b685bfaeb013</Hash>
+      </Cryptography>
+      <Display lang="en"><![CDATA[ PDK Catalog for Latitude E5440]]></Display>
+    </ManifestInformation>
+  </GroupManifest>
+  <GroupManifest type="MTPDK" id="20d16006-f0e1-4d64-8963-0f1bd06889cf" latest="d4f73456-0b01-41ae-a838-cda9d6107cd5" eol="false" BKCCompliance="true" creationDateTime="2026-12-24T03:36:55-06:00">
+    <Display lang="en"><![CDATA[ PDK Catalog for Latitude 9520]]></Display>
+    <SupportedSystems>
+      <Brand key="28" prefix="LAT">
+        <Display lang="en"><![CDATA[Latitude]]></Display>
+        <Model systemID="0A3F" systemIDType="BIOS">
+          <Display lang="en"><![CDATA[9520]]></Display>
+        </Model>
+      </Brand>
+    </SupportedSystems>
+    <ManifestInformation id="d4f73456-0b01-41ae-a838-cda9d6107cd5" releaseID="7V5N5" creationDateTime="2026-12-23T02:33:41-06:00" version="2026.12.23" path="FOLDER15376027M/1/Latitude_0A3F.cab" size="390472" inventoryCollectorType="COMPACT">
+      <Cryptography>
+        <Hash algorithm="MD5">e89570ce3af0c76c18eea6d50260b34b</Hash>
+        <Hash algorithm="SHA1">405d1a82388fde35a734f41fd5c118d14d84b71e</Hash>
+        <Hash algorithm="SHA256">4410ba715d80bb1568fe614d2149662d6657aa0212ce17619f04c8dc514f57df</Hash>
+      </Cryptography>
+      <Display lang="en"><![CDATA[ PDK Catalog for Latitude 9520]]></Display>
+    </ManifestInformation>
+  </GroupManifest>
+  <GroupManifest type="MTPDK" id="4047355e-5650-47b4-bcf4-11533f8a2407" latest="f3c6f178-efac-4451-a61c-74a96cef2405" eol="false" BKCCompliance="true" creationDateTime="2026-12-24T04:01:07-06:00">
+    <Display lang="en"><![CDATA[ PDK Catalog for XPS Notebook XPS 15 9520]]></Display>
+    <SupportedSystems>
+      <Brand key="53" prefix="XPSNOTEBOOK">
+        <Display lang="en"><![CDATA[XPS Notebook]]></Display>
+        <Model systemID="0B19" systemIDType="BIOS">
+          <Display lang="en"><![CDATA[XPS 15 9520]]></Display>
+        </Model>
+      </Brand>
+    </SupportedSystems>
+    <ManifestInformation id="f3c6f178-efac-4451-a61c-74a96cef2405" releaseID="7V5N5" creationDateTime="2026-12-23T02:58:49-06:00" version="2026.12.23" path="FOLDER15376027M/1/XPS_Notebook_0B19.cab" size="434937" inventoryCollectorType="COMPACT">
+      <Cryptography>
+        <Hash algorithm="MD5">30cded296dfc1de4e6e8c45070935d45</Hash>
+        <Hash algorithm="SHA1">071343d6a8525a3a2d2ebb9840f9063077043f56</Hash>
+        <Hash algorithm="SHA256">089cfac12788dda42a0de99713abbe19add9a6ec15233263fb8bc38fffc7489d</Hash>
+      </Cryptography>
+      <Display lang="en"><![CDATA[ PDK Catalog for XPS Notebook XPS 15 9520]]></Display>
+    </ManifestInformation>
+  </GroupManifest>
+  <GroupManifest type="MTPDK" id="496cfb0c-0b1c-4354-aee3-61d2d07946cd" latest="1c136471-d7a0-412d-92af-61410d0651c7" eol="false" BKCCompliance="true" creationDateTime="2026-12-24T04:08:22-06:00">
+    <Display lang="en"><![CDATA[ PDK Catalog for Optiplex OptiPlex Tower 7020]]></Display>
+    <SupportedSystems>
+      <Brand key="33" prefix="OP">
+        <Display lang="en"><![CDATA[Optiplex]]></Display>
+        <Model systemID="0C6D" systemIDType="BIOS">
+          <Display lang="en"><![CDATA[OptiPlex Tower 7020]]></Display>
+        </Model>
+      </Brand>
+    </SupportedSystems>
+    <ManifestInformation id="1c136471-d7a0-412d-92af-61410d0651c7" releaseID="7V5N5" creationDateTime="2026-12-23T03:19:09-06:00" version="2026.12.23" path="FOLDER15376027M/1/Optiplex_0C6D.cab" size="478107" inventoryCollectorType="COMPACT">
+      <Cryptography>
+        <Hash algorithm="MD5">7746d7e90556c6ddf36130bcd49e60d5</Hash>
+        <Hash algorithm="SHA1">b6f33e43effbd53f5310ccd15ff0f8c8431501ce</Hash>
+        <Hash algorithm="SHA256">374dd1bea69e661d128b6016d3939ad8f9d1aab8ec361cd97014c81ed5af5c4e</Hash>
+      </Cryptography>
+      <Display lang="en"><![CDATA[ PDK Catalog for Optiplex OptiPlex Tower 7020]]></Display>
+    </ManifestInformation>
+  </GroupManifest>
+</ManifestIndex>

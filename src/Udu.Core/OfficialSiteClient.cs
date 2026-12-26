@@ -33,11 +33,16 @@ public sealed class OfficialSiteClient : IDisposable
 
     public void Dispose() => _client.Dispose();
 
-    /// <summary>Reads a page as text.</summary>
+    /// <summary>Reads a page as text. Fails in the same ways as <see cref="ReadFileAsync"/>.</summary>
+    public async Task<string> ReadPageAsync(
+        Manufacturer manufacturer, HttpsLink link, CancellationToken cancellation = default) =>
+        Encoding.UTF8.GetString(await ReadFileAsync(manufacturer, link, cancellation).ConfigureAwait(false));
+
+    /// <summary>Reads a page or a small file.</summary>
     /// <exception cref="UnofficialLinkException">The link or a redirect leads away from the manufacturer's sites.</exception>
     /// <exception cref="HttpRequestException">The site cannot be reached or did not return the page.</exception>
     /// <exception cref="InvalidDataException">The page is far too large to be real.</exception>
-    public async Task<string> ReadPageAsync(
+    public async Task<byte[]> ReadFileAsync(
         Manufacturer manufacturer, HttpsLink link, CancellationToken cancellation = default)
     {
         using var limit = CancellationTokenSource.CreateLinkedTokenSource(cancellation);
@@ -61,7 +66,7 @@ public sealed class OfficialSiteClient : IDisposable
                 page.Write(buffer, 0, count);
             }
 
-            return Encoding.UTF8.GetString(page.GetBuffer(), 0, (int)page.Length);
+            return page.ToArray();
         }
     }
 
