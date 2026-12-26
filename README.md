@@ -4,8 +4,8 @@ A Windows tool that finds the hardware in your PC and points you to the manufact
 download or support page. When the manufacturer offers no driver, which is common for older hardware,
 it tells you so.
 
-**Status:** early development. It finds the right manufacturer's official page for each part.
-Looking up exact driver versions comes next.
+**Status:** early development. It finds the right manufacturer's official page for each part,
+and exact versions for AMD graphics. Exact drivers for Dell, HP and Lenovo PCs come next.
 
 ## Build it
 
@@ -32,6 +32,14 @@ may have chosen, such as a phone's name, are left out.
 `udu check` shows, for each part and plug-in device, where the manufacturer offers its drivers. Parts built into
 the PC go to the PC or motherboard maker first, then to the maker of the chip. Every link leads to a manufacturer's
 own site. The full list is in [`manufacturers.json`](src/Udu.Core/Data/manufacturers.json).
+
+What it can tell you about graphics drivers:
+
+| Maker | Result |
+| --- | --- |
+| AMD | The page for your exact product, whether a newer version exists, and whether AMD has stopped updating it |
+| Intel | The page for your generation of graphics, and whether Intel has stopped updating it |
+| NVIDIA | The driver page and your version in NVIDIA's numbering. NVIDIA's terms do not allow programs to look up more |
 
 `udu check --all` also lists parts that need nothing, and `udu check --from scan.json` checks a saved scan.
 
