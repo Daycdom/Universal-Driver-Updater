@@ -168,8 +168,14 @@ jobs:
           # Versions before 1.0 are marked as a beta.
           beta=""
           case "$GITHUB_REF_NAME" in v0.*) beta="--prerelease" ;; esac
-          gh release create "$GITHUB_REF_NAME" package/* $beta --verify-tag \
-            --title "Universal Driver Updater ${GITHUB_REF_NAME#v}${beta:+ beta}" \
-            --notes-file "docs/release-notes/$GITHUB_REF_NAME.md"
+          details=($beta --title "Universal Driver Updater ${GITHUB_REF_NAME#v}${beta:+ beta}" \
+            --notes-file "docs/release-notes/$GITHUB_REF_NAME.md")
+          # A release that was made on GitHub's page, which also adds the tag, only gets its files and notes here.
+          if gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1; then
+            gh release edit "$GITHUB_REF_NAME" "${details[@]}"
+            gh release upload "$GITHUB_REF_NAME" package/* --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" package/* --verify-tag "${details[@]}"
+          fi
         env:
           GH_TOKEN: ${{ github.token }}
