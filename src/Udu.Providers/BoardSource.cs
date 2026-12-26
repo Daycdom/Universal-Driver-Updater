@@ -27,7 +27,7 @@ public sealed partial class BoardSource : IDriverSource
             return _supportPage.AskAsync(question, cancellation);
         }
 
-        return Task.FromResult<SourceAnswer>(new SourceAnswer.ProductPage(maker.Name, page, LookFor: board));
+        return Task.FromResult<SourceAnswer>(new SourceAnswer.ProductPage(maker.Name, page, LookFor: board, IsForProduct: true));
     }
 
     private static string? AddressFor(string maker, string board) => (maker, BoardName().IsMatch(board)) switch

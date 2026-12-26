@@ -40,13 +40,24 @@ public sealed class PartView
             links.Add(new LinkView("Open", page, Name));
         }
 
+        // One button for the best place, and a menu for the rest.
+        var more = part.OtherPages.Select(other => new LinkView("Open", other.Page, Name)).ToList();
         if (part.Search is { } search)
         {
-            links.Insert(part.IsGeneralPage ? 0 : links.Count, new LinkView("Find", search.Link, Name, search.Site));
+            var find = new LinkView("Find", search.Link, Name, search.Site);
+            if (part.IsGeneralPage)
+            {
+                more.InsertRange(0, links);
+                links = [find];
+            }
+            else
+            {
+                more.Insert(0, find);
+            }
         }
 
-        links.AddRange(part.OtherPages.Select(other => new LinkView("Also open", other.Page, Name)));
         Links = links;
+        MoreLinks = more;
     }
 
     public string Name { get; }
@@ -59,6 +70,13 @@ public sealed class PartView
     public DownloadView? Download { get; }
 
     public IReadOnlyList<LinkView> Links { get; }
+
+    /// <summary>Other places to look, in case the first one does not have the driver.</summary>
+    public IReadOnlyList<LinkView> MoreLinks { get; }
+
+    public bool HasMoreLinks => MoreLinks.Count > 0;
+
+    public string MoreLinksName => $"More links for {Name}";
 }
 
 /// <summary>A button that opens a manufacturer's site. It always shows which one.</summary>

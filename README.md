@@ -27,7 +27,17 @@ dotnet run --project src/Udu.App
 ```
 
 Press **Check my PC**. The results are grouped by what needs your attention, and every button shows which site it
-opens. The app only reads. It installs and changes nothing, and needs no administrator rights.
+opens. The check only reads, and needs no administrator rights.
+
+Where a manufacturer lists a direct file that programs may download, there are two more buttons:
+
+- **Download now** saves the driver in your download folder, in a folder of its own.
+- **Download and install** does the same and then opens the manufacturer's own installer. Windows asks you first, and
+  nothing installs silently.
+
+A file is kept only if it comes from the manufacturer's own site, matches the size and SHA-256 that the manufacturer
+lists, and carries the manufacturer's valid digital signature. Today this covers Dell and Lenovo PCs. For other
+products the download starts on the manufacturer's page, which the app opens.
 
 It follows the light, dark and high-contrast themes and the text size set in Windows, and works with a keyboard and a
 screen reader.
@@ -43,7 +53,7 @@ may have chosen, such as a phone's name, are left out.
 ## Find drivers
 
 `udu check` shows, for each part and plug-in device, where the manufacturer offers its drivers. Parts built into
-the PC go to the PC or motherboard maker first, then to the maker of the chip. Every link leads to a manufacturer's
+the PC go to the PC or motherboard maker, or to the maker of the chip when that has the better page. Every link leads to a manufacturer's
 own site, except the search described below. The full list is in [`manufacturers.json`](src/Udu.Core/Data/manufacturers.json).
 
 What it can tell you about graphics drivers:
@@ -73,9 +83,11 @@ For custom-built PCs:
 | ASUS, MSI, ASRock | Your motherboard's own driver page. Their terms do not allow programs to look up more |
 | Gigabyte | Your motherboard's own driver page for most boards with a Z690, B760, X870 or B850 chipset. For others, a search, because their addresses need a revision number that boards do not report |
 
-Each part of the board also gets the chip maker's page. For current Intel Wi-Fi, Bluetooth, wired internet and
-chipsets in a desktop, the first link is the download page of that one driver. ASMedia, MediaTek and Qualcomm leave drivers to the board's
-maker, so they have none.
+Each part gets one manufacturer. Parts of the board go to the board's maker. In a desktop, current Intel Wi-Fi,
+Bluetooth, wired internet and chipsets go to Intel instead, and AMD chipsets to AMD, because those companies have a
+page for just that driver. Laptop makers customise drivers, so there only the graphics go to the chip maker. When the
+result is not certain, **More links** has the other places to look. ASMedia, MediaTek and Qualcomm leave drivers to
+the maker of the board, so they are not among them.
 
 Dell's and Lenovo's lists of drivers are kept in `%LOCALAPPDATA%\UniversalDriverUpdater\Catalogs`, so that a second
 check downloads only what has changed. You can delete that folder at any time.

@@ -54,7 +54,6 @@ public sealed class PcMakerTests : IDisposable
             Assert.Equal(offered, result.OfferedVersion!.ToString());
         }
 
-        Assert.Contains(part.OtherPages, page => page.Manufacturer == "Intel");
     }
 
     [Theory]

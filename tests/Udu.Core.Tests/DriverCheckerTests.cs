@@ -56,7 +56,7 @@ public class DriverCheckerTests
     }
 
     [Fact]
-    public async Task Working_parts_get_the_board_maker_first_and_the_chip_maker_too()
+    public async Task Working_parts_get_the_board_maker_with_the_chip_maker_as_another_place()
     {
         var checkedPart = await CheckAsync(
             new SupportPageSource(), CustomPc, Device(@"PCI\VEN_10EC&DEV_8125&SUBSYS_E0001458", "Net", "Realtek"));
@@ -177,7 +177,6 @@ public class DriverCheckerTests
         Assert.Equal(ResultKind.ProvidedByWindows, screen.Result.Kind);
         Assert.Equal(ResultKind.ProvidedByWindows, unused.Result.Kind);
         Assert.Equal("Intel", chipset.Result.Manufacturer);
-        Assert.Empty(chipset.OtherPages);
     }
 
     [Fact]
@@ -305,7 +304,6 @@ public class DriverCheckerTests
         var part = await CheckAsync(new SupportPageSource(), CustomPc, scanner);
 
         Assert.Equal("Look for \"HP ENVY 4520 series\" on HP's driver page. You have version 40.11.", ResultText.For(part.Result));
-        Assert.Empty(part.OtherPages);
         Assert.NotNull(part.Part.Product);
     }
 

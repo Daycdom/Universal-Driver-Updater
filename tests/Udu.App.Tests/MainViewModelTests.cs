@@ -32,7 +32,7 @@ public class MainViewModelTests
         model.ShowAll = true;
         await model.CheckAsync();
 
-        var links = model.Groups.SelectMany(group => group.Parts).SelectMany(part => part.Links).ToList();
+        var links = model.Groups.SelectMany(group => group.Parts).SelectMany(part => part.Links.Concat(part.MoreLinks)).ToList();
 
         Assert.NotEmpty(links);
         Assert.All(links, link =>

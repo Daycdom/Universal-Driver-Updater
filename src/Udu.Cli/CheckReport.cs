@@ -36,19 +36,21 @@ internal static class CheckReport
             output.WriteLine($"    Download: {download}");
         }
 
+        var links = new List<string>();
         if (part.Result.Page is { } page)
         {
-            output.WriteLine($"    {page}");
+            links.Add($"{page}");
         }
 
         if (part.Search is { } search)
         {
-            output.WriteLine($"    Find its page on {search.Site} (through DuckDuckGo): {search.Link}");
+            links.Insert(part.IsGeneralPage ? 0 : links.Count, $"Find its page on {search.Site} (through DuckDuckGo): {search.Link}");
         }
 
-        foreach (var other in part.OtherPages)
+        links.AddRange(part.OtherPages.Select(other => $"{other.Page}"));
+        for (var i = 0; i < links.Count; i++)
         {
-            output.WriteLine($"    Also from {DisplayText.Clean(other.Manufacturer)}: {other.Page}");
+            output.WriteLine($"    {(i == 0 ? "" : "Not there? ")}{links[i]}");
         }
     }
 }

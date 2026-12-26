@@ -32,7 +32,17 @@
                              Visibility="{Binding IsDownloading, Converter={StaticResource Visible}}"
                              AutomationProperties.Name="Progress of the download" />
                 <app:ReadableText Text="{Binding Status, NotifyOnTargetUpdated=True}" TextWrapping="Wrap"
-                                  TargetUpdated="AnnounceStatus" AutomationProperties.LiveSetting="Polite" />
+                                  TargetUpdated="AnnounceStatus" AutomationProperties.LiveSetting="Polite" Margin="0,2,0,4">
+                    <app:ReadableText.Style>
+                        <Style TargetType="app:ReadableText">
+                            <Style.Triggers>
+                                <Trigger Property="Text" Value="">
+                                    <Setter Property="Visibility" Value="Collapsed" />
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </app:ReadableText.Style>
+                </app:ReadableText>
             </StackPanel>
         </DataTemplate>
 
@@ -54,6 +64,9 @@
                             </ItemsPanelTemplate>
                         </ItemsControl.ItemsPanel>
                     </ItemsControl>
+                    <Button Content="☰ More links" Margin="0,8,0,0" Padding="12,6" Click="ShowMoreLinks" HorizontalAlignment="Left"
+                            Visibility="{Binding HasMoreLinks, Converter={StaticResource Visible}}"
+                            AutomationProperties.Name="{Binding MoreLinksName}" />
                 </StackPanel>
             </Border>
         </DataTemplate>
@@ -87,8 +100,8 @@
                               TargetUpdated="AnnounceStatus"
                               AutomationProperties.AutomationId="Status" AutomationProperties.LiveSetting="Polite" />
             <WrapPanel Margin="0,12,0,0">
-                <Button x:Name="CheckButton" Content="_Check my PC" Command="{Binding CheckCommand}" Padding="20,8" Margin="0,0,8,8"
-                        FontWeight="SemiBold" AutomationProperties.AutomationId="Check" />
+                <Button x:Name="CheckButton" Content="_Check my PC" Command="{Binding CheckCommand}" Padding="28,10" Margin="0,0,8,8"
+                        FontWeight="SemiBold" FontSize="16" AutomationProperties.AutomationId="Check" />
                 <Button Content="_Stop" Command="{Binding StopCommand}" Padding="20,8" Margin="0,0,16,8" IsCancel="True"
                         Visibility="{Binding IsBusy, Converter={StaticResource Visible}}"
                         AutomationProperties.AutomationId="Stop" />
@@ -103,8 +116,8 @@
                          AutomationProperties.Name="Progress of the check" />
         </StackPanel>
         <ScrollViewer x:Name="Results" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
-                      Padding="24,0,24,24" AutomationProperties.Name="Results">
-            <ItemsControl ItemsSource="{Binding Groups}" Focusable="False" />
+                      Padding="24,0,24,0" AutomationProperties.Name="Results">
+            <ItemsControl ItemsSource="{Binding Groups}" Focusable="False" Margin="0,0,0,24" />
         </ScrollViewer>
     </DockPanel>
 </Window>

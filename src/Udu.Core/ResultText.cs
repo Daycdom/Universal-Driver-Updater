@@ -23,7 +23,9 @@ public static class ResultText
             ResultKind.ManufacturerPage => result.LookFor is { } product
                 ? product == SourceAnswer.ModelOnLabel
                     ? $"Find the model name on its label, then look for it on {maker}'s driver page. {installed}"
-                    : $"Look for \"{DisplayText.Clean(product)}\" on {maker}'s driver page. {installed}"
+                    : result.IsForProduct
+                        ? $"Look for this part on {maker}'s page for \"{DisplayText.Clean(product)}\". {installed}"
+                        : $"Look for \"{DisplayText.Clean(product)}\" on {maker}'s driver page. {installed}"
                 : driver.Length > 0
                     ? $"Download \"{DisplayText.Clean(result.DriverName)}\" from {maker}'s page for it. {installed}"
                     : $"{Capital(maker)} lists the drivers for this product on its page. {installed}",

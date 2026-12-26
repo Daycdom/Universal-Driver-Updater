@@ -87,15 +87,15 @@ public sealed class BoardTests
             Board("ASUSTeK COMPUTER INC.", "PRIME Z690-P") with { Processor = "12th Gen Intel(R) Core(TM) i5-12600K" },
             Part(@"PCI\VEN_8086&DEV_7AA3", "System", "INTEL"),
             Part(@"PCI\VEN_10EC&DEV_8125&SUBSYS_87D71043", "Net", "Realtek", NetworkMedium.Wired),
-            Part(@"PCI\VEN_8086&DEV_7AF0&SUBSYS_00948086", "Net", "Intel", NetworkMedium.WiFi),
+            Part(@"PCI\VEN_8086&DEV_7AF0&SUBSYS_00948086", "Net", "Intel", NetworkMedium.WiFi) with { Name = "Intel(R) Wi-Fi 6E AX211" },
             Part(@"USB\VID_8087&PID_0033", "Bluetooth", "Intel"),
             Part(@"HDAUDIO\FUNC_01&VEN_10EC&DEV_0897&SUBSYS_10438797", "MEDIA", "Realtek"),
             Part(@"PCI\VEN_1B21&DEV_3242", "USB", "ASMedia"),
             Part(@"PCI\VEN_8086&DEV_7AE2", "HDC", "Intel"));
 
         Check(results,
-            (PartType.ProcessorAndChipset, "Intel"), (PartType.WiredInternet, "Realtek"), (PartType.WiFi, "Intel"),
-            (PartType.Bluetooth, "Intel"), (PartType.Audio, "Realtek"), (PartType.Usb, null), (PartType.Storage, "Intel"));
+            (PartType.ProcessorAndChipset, "Intel"), (PartType.WiredInternet, "ASUS"), (PartType.WiFi, "Intel"),
+            (PartType.Bluetooth, "Intel"), (PartType.Audio, "ASUS"), (PartType.Usb, "ASUS"), (PartType.Storage, "ASUS"));
     }
 
     [Fact]
@@ -112,8 +112,8 @@ public sealed class BoardTests
             Part(@"PCI\VEN_1022&DEV_43EB", "HDC", "Advanced Micro Devices, Inc"));
 
         Check(results,
-            (PartType.ProcessorAndChipset, "AMD"), (PartType.WiredInternet, "Realtek"), (PartType.WiFi, null),
-            (PartType.Bluetooth, null), (PartType.Audio, "Realtek"), (PartType.Usb, "AMD"), (PartType.Storage, "AMD"));
+            (PartType.ProcessorAndChipset, "AMD"), (PartType.WiredInternet, "MSI"), (PartType.WiFi, "MSI"),
+            (PartType.Bluetooth, "MSI"), (PartType.Audio, "MSI"), (PartType.Usb, "AMD"), (PartType.Storage, "AMD"));
     }
 
     [Theory]
@@ -165,33 +165,12 @@ public sealed class BoardTests
 
         Assert.Equal(brand, part.Result.Manufacturer);
         Assert.Equal(name, part.Result.LookFor);
-        Assert.Empty(part.OtherPages);
         Assert.True(part.IsGeneralPage);
         Assert.Contains(Uri.EscapeDataString(name), part.Search!.Link.ToString(), StringComparison.Ordinal);
     }
 
-    private static void Check(IReadOnlyList<CheckedPart> results, params (PartType Type, string? ChipMaker)[] expected)
-    {
-        Assert.Equal(expected.Select(e => e.Type), results.Select(part => part.Part.Type));
-        foreach (var (part, chipMaker) in results.Zip(expected, (part, e) => (part, e.ChipMaker)))
-        {
-            // The page of the one driver comes first, then the board's own page, then a chip maker's general page.
-            // A chip maker without downloads is left out.
-            Assert.Equal(ResultKind.ManufacturerPage, part.Result.Kind);
-            var others = part.OtherPages.Select(page => page.Manufacturer).ToList();
-            if (part.Result.DriverName is not null)
-            {
-                Assert.Equal(chipMaker, part.Result.Manufacturer);
-                Assert.True(Assert.Single(others) is "ASUS" or "MSI");
-                Assert.Null(part.Search);
-            }
-            else
-            {
-                Assert.True(part.Result.Manufacturer is "ASUS" or "MSI");
-                Assert.Equal(chipMaker is null ? [] : [chipMaker], others);
-            }
-        }
-    }
+    private static void Check(IReadOnlyList<CheckedPart> results, params (PartType Type, string Maker)[] expected) =>
+        Assert.Equal(expected, results.Select(part => (part.Part.Type, part.Result.Manufacturer!)));
 
     private static async Task<IReadOnlyList<CheckedPart>> CheckAsync(ComputerInfo computer, params Device[] devices)
     {

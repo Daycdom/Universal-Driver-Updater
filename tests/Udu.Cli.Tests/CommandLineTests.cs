@@ -64,7 +64,7 @@ public sealed class CommandLineTests : IDisposable
         var text = _output.ToString().ReplaceLineEndings("\n");
         Assert.Contains("No driver installed\n\n  Intel Corporation Wi-Fi 6 AX200 (Wi-Fi)\n", text, StringComparison.Ordinal);
         Assert.Contains("Look for \"PRIME B550\" on ASUS's driver page. No driver is installed now.\n", text, StringComparison.Ordinal);
-        Assert.Contains("Also from Intel: https://www.intel.com/", text, StringComparison.Ordinal);
+        Assert.Contains("    Not there? https://www.intel.com/", text, StringComparison.Ordinal);
         Assert.Contains("NVIDIA GeForce (Graphics)\n", text, StringComparison.Ordinal);
         Assert.Contains("G502 Gaming Mouse (Mouse)\n    Look for \"G502 Gaming Mouse\" on Logitech's", text, StringComparison.Ordinal);
         Assert.True(

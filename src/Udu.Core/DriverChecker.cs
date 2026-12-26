@@ -31,10 +31,10 @@ public interface IDriverSource
     Task<SourceAnswer> AskAsync(DriverQuestion question, CancellationToken cancellation);
 }
 
-/// <summary>The result for one part, with other official pages worth a look.</summary>
+/// <summary>The result for one part. It names one manufacturer, so that the user does not have to choose.</summary>
 /// <param name="Part">What was checked.</param>
 /// <param name="Result">What was found.</param>
-/// <param name="OtherPages">Other official pages.</param>
+/// <param name="OtherPages">Pages of other manufacturers, to look at when the result is not certain and leads nowhere.</param>
 /// <param name="Search">Finds the product's own page, when its address is not known for certain.</param>
 /// <param name="IsGeneralPage">True when the result's page is not about this product, so the search is the better start.</param>
 public sealed record CheckedPart(
@@ -122,63 +122,50 @@ public sealed class DriverChecker(ManufacturerList manufacturers, IDriverSource 
             return new CheckedPart(part, DriverResult.From(part.Device, new SourceAnswer.BuiltIntoWindows()), []);
         }
 
+        var answers = new List<SourceAnswer>();
         SourceAnswer? best = null;
         SourceAnswer? failure = null;
         SourceAnswer? nothing = null;
-        var otherPages = new List<OfficialPage>();
-        var failedPages = new List<OfficialPage>();
         foreach (var (maker, role) in makers)
         {
             var answer = await AskAsync(maker, role, subject, computer, cancellation).ConfigureAwait(false);
+            answers.Add(answer);
             switch (answer)
             {
                 case SourceAnswer.CheckFailed:
                     failure ??= answer;
-                    if (PageOf(answer) is { } support)
-                    {
-                        failedPages.Add(support);
-                    }
-
                     break;
                 case SourceAnswer.NothingOffered:
                     nothing ??= answer;
                     break;
-                case SourceAnswer.ExactDriver when best is SourceAnswer.ProductPage:
-                    // An exact driver says more than a page to look through, so it comes first.
-                    otherPages.Insert(0, PageOf(best)!);
-                    best = answer;
-                    break;
-                case SourceAnswer.ProductPage { Name: not null } when best is SourceAnswer.ProductPage { Name: null }
-                    && computer.IsPortable == false:
-                    // The same goes for the page of one driver. Laptop makers customise theirs, so there the laptop's page stays first.
-                    otherPages.Insert(0, PageOf(best)!);
-                    best = answer;
-                    break;
                 default:
-                    if (best is not null && PageOf(answer) is { } page)
-                    {
-                        otherPages.Add(page);
-                    }
-
-                    best ??= answer;
+                    best = best is null || IsBetter(answer, best, computer) ? answer : best;
                     break;
             }
-        }
-
-        if (best is not null)
-        {
-            // This program could not read these, but the user still can.
-            otherPages.AddRange(failedPages);
         }
 
         // One failed check is enough to make "none available" unproven, so a failure outranks it.
         var final = best ?? failure ?? nothing ?? new SourceAnswer.CheckFailed(CheckFailure.UnknownManufacturer);
         var result = DriverResult.From(part.Device, final);
         var asked = makers.Select(entry => entry.Maker.Known).FirstOrDefault(maker => maker?.Name == result.Manufacturer);
+        var others = result.Kind is ResultKind.UpToDate or ResultKind.UpdateAvailable
+            ? []
+            : answers.Where(answer => answer != final).Select(PageOf).OfType<OfficialPage>().ToList();
         return new CheckedPart(
-            part, result, otherPages, asked is null ? null : ProductSearch.For(asked, result.LookFor),
+            part, result, others, asked is null ? null : ProductSearch.For(asked, result.LookFor),
             asked is not null && result.Page == asked.PageFor(subject.Type));
     }
+
+    /// <summary>True when the answer of a later manufacturer is more use than that of an earlier one.</summary>
+    private static bool IsBetter(SourceAnswer answer, SourceAnswer best, ComputerInfo computer) => (answer, best) switch
+    {
+        // An exact driver says more than a page to look through.
+        (SourceAnswer.ExactDriver, SourceAnswer.ProductPage) => true,
+
+        // So does the page of one driver. Laptop makers customise theirs, so there the laptop's page stays.
+        (SourceAnswer.ProductPage { Name: not null }, SourceAnswer.ProductPage { Name: null }) => computer.IsPortable == false,
+        _ => false,
+    };
 
     private async Task<SourceAnswer> AskAsync(
         Maker maker, SourceRole role, PartToCheck part, ComputerInfo computer, CancellationToken cancellation)
@@ -247,6 +234,7 @@ public sealed class DriverChecker(ManufacturerList manufacturers, IDriverSource 
         _ => [],
     };
 
+    // Also for a site that could not be read, because the user can still open it.
     private static OfficialPage? PageOf(SourceAnswer answer) => answer switch
     {
         SourceAnswer.ExactDriver exact => new(exact.Manufacturer, exact.Page),

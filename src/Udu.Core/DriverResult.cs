@@ -38,8 +38,11 @@ public sealed record DriverResult
     /// <summary>The manufacturer's page to open, when there is one.</summary>
     public HttpsLink? Page { get; private init; }
 
-    /// <summary>What to look for on the page, when it is not the page for this exact product.</summary>
+    /// <summary>What to look for on the page, when it is not the page of this exact driver.</summary>
     public string? LookFor { get; private init; }
+
+    /// <summary>True when the page is the one for the product in <see cref="LookFor"/>.</summary>
+    public bool IsForProduct { get; private init; }
 
     /// <summary>The installer to download, when the manufacturer links one directly.</summary>
     public HttpsLink? Download { get; private init; }
@@ -75,6 +78,7 @@ public sealed record DriverResult
                 Page = page.Page,
                 DriverName = page.Name,
                 LookFor = page.LookFor,
+                IsForProduct = page.IsForProduct,
             },
             SourceAnswer.NothingOffered none => new(device, ResultKind.NoneAvailable)
             {

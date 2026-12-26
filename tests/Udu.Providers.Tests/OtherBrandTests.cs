@@ -67,12 +67,19 @@ public sealed class OtherBrandTests
             Assert.All(results, part =>
             {
                 var chip = ChipMaker(part.Part.Device.HardwareIds[0]);
-                var offered = part.OtherPages.Select(page => page.Manufacturer).Append(part.Result.Manufacturer).ToList();
 
-                // The maker of the PC is always offered, except for the graphics of a desktop, which are a separate card.
-                Assert.Equal(isLaptop || part.Part.Type != PartType.Graphics, offered.Contains(expected));
-                Assert.Equal(chip != "MediaTek", offered.Contains(chip));
-                Assert.All(offered, name => Assert.Contains(name, new[] { expected, chip }));
+                // Graphics go to the chip maker. On a laptop, all else goes to its maker, who customises drivers. On a
+                // desktop, a chip maker with a page for just this driver comes first.
+                var goesToChipMaker = part.Part.Type == PartType.Graphics
+                    || (!isLaptop && (chip == "AMD" || (chip == "Intel" && part.Part.Type != PartType.Storage)));
+                // AMD's page for these exact chipsets is not among the samples, so there the PC maker's page is the best.
+                goesToChipMaker &= chip != "AMD" || part.Part.Type == PartType.Graphics;
+                Assert.Equal(goesToChipMaker ? chip : expected, part.Result.Manufacturer);
+
+                // The other one is still a place to look, unless it offers no drivers at all or makes only the PC.
+                var other = goesToChipMaker ? expected : chip;
+                var hasOther = part.Result.Kind is ResultKind.ManufacturerPage && other != "MediaTek" && (isLaptop || part.Part.Type != PartType.Graphics);
+                Assert.Equal(hasOther ? [other] : [], part.OtherPages.Select(page => page.Manufacturer));
 
                 // Nothing here was asked for a version, so the result must never claim to know one.
                 Assert.True(part.Result.Kind is ResultKind.ManufacturerPage or ResultKind.UpdateAvailable or ResultKind.UpToDate, $"{part.Result.Kind}");
@@ -81,10 +88,6 @@ public sealed class OtherBrandTests
                 Assert.NotNull(part.Result.Page);
                 Assert.NotEmpty(ResultText.For(part.Result));
             });
-
-            // On a laptop, the maker's own versions come first. Only the graphics start with the chip maker.
-            Assert.All(results.Where(part => isLaptop && part.Part.Type is PartType.WiFi or PartType.Audio or PartType.Bluetooth),
-                part => Assert.Equal(isLaptop ? expected : part.Result.Manufacturer, part.Result.Manufacturer));
         }
     }
 

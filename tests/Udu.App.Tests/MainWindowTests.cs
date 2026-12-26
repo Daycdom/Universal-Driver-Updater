@@ -4,6 +4,8 @@ using System.Windows.Automation;
 using System.Windows.Automation.Peers;
 using System.Windows.Controls;
 using System.Windows.Documents;
+using System.Windows.Interop;
+using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
@@ -48,8 +50,8 @@ public class MainWindowTests(WindowThread thread)
         await model.CheckAsync();
         await WindowThread.IdleAsync();
 
-        // A part with a download has two more buttons.
-        var links = model.Groups.SelectMany(group => group.Parts).Sum(part => part.Links.Count + (part.Download is null ? 0 : 2));
+        // A part with a download has two more buttons, and the menu with more links has one.
+        var links = model.Groups.SelectMany(group => group.Parts).Sum(part => part.Links.Count + (part.Download is null ? 0 : 2) + (part.HasMoreLinks ? 1 : 0));
         var reached = new HashSet<object>(ReferenceEqualityComparer.Instance);
         var names = new List<string>();
         window.CheckButton.Focus();
@@ -90,6 +92,28 @@ public class MainWindowTests(WindowThread thread)
             peers.Where(peer => peer.GetAutomationControlType() is AutomationControlType.Button or AutomationControlType.CheckBox
                 && !peer.IsOffscreen()),
             peer => Assert.False(string.IsNullOrWhiteSpace(peer.GetName())));
+    });
+
+    [Fact]
+    public Task More_links_open_in_a_menu() => thread.RunAsync(async () =>
+    {
+        var model = Samples.Model();
+        var window = Show(model);
+        await model.CheckAsync();
+        await WindowThread.IdleAsync();
+        var part = model.Groups.SelectMany(group => group.Parts).First(part => part.MoreLinks.Count > 1);
+        var button = Descendants(window.Results).OfType<Button>()
+            .Single(button => button.DataContext == part && AutomationProperties.GetName(button) == part.MoreLinksName);
+
+        button.RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent));
+        await WindowThread.IdleAsync();
+
+        var menu = Assert.Single(PresentationSource.CurrentSources.OfType<HwndSource>()
+            .SelectMany(source => source.RootVisual is null ? [] : Descendants(source.RootVisual)).OfType<ContextMenu>());
+        var names = menu.Items.OfType<MenuItem>().Select(AutomationProperties.GetName).ToList();
+        menu.IsOpen = false;
+        window.Close();
+        Assert.Equal(part.MoreLinks.Select(link => link.FullText), names);
     });
 
     [Theory]
@@ -194,12 +218,13 @@ public class MainWindowTests(WindowThread thread)
             return;
         }
 
-        var size = new Size(window.Body.ActualWidth, window.Body.ActualHeight);
+        // The size on the screen, which text scaling makes larger than the layout.
+        var size = window.Body.TransformToAncestor(window).TransformBounds(new Rect(window.Body.RenderSize)).Size;
         var picture = new DrawingVisual();
         using (var drawing = picture.RenderOpen())
         {
             drawing.DrawRectangle(name == "dark" ? new SolidColorBrush(Color.FromRgb(32, 32, 32)) : Brushes.WhiteSmoke, null, new Rect(size));
-            drawing.DrawRectangle(new VisualBrush(window.Body) { Stretch = Stretch.None }, null, new Rect(size));
+            drawing.DrawRectangle(new VisualBrush(window.Body) { Stretch = Stretch.Fill }, null, new Rect(size));
         }
 
         var bitmap = new RenderTargetBitmap((int)(size.Width * 2), (int)(size.Height * 2), 192, 192, PixelFormats.Pbgra32);

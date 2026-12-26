@@ -42,9 +42,10 @@ public abstract record SourceAnswer
     /// <param name="Name">
     /// The driver's name, when the page is the download page of the one driver that this part needs.
     /// </param>
+    /// <param name="IsForProduct">True when the page is the one for the product in <paramref name="LookFor"/>.</param>
     public sealed record ProductPage(
         string Manufacturer, HttpsLink Page, bool IsFinal = false, string? LookFor = null, DriverVersion? Installed = null,
-        string? Name = null)
+        string? Name = null, bool IsForProduct = false)
         : SourceAnswer;
 
     /// <summary>The official source was reached and offers no driver for this device.</summary>

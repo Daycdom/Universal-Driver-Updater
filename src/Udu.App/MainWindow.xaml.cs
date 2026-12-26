@@ -2,7 +2,10 @@ using System.ComponentModel;
 using System.Diagnostics;
 using System.Globalization;
 using System.Windows;
+using System.Windows.Automation;
 using System.Windows.Automation.Peers;
+using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using System.Windows.Data;
 using System.Windows.Media;
 using Microsoft.Win32;
@@ -42,6 +45,24 @@ public partial class MainWindow : Window
 
     private void AnnounceStatus(object? sender, DataTransferEventArgs e) =>
         UIElementAutomationPeer.FromElement((UIElement)e.TargetObject)?.RaiseAutomationEvent(AutomationEvents.LiveRegionChanged);
+
+    private void ShowMoreLinks(object sender, RoutedEventArgs e)
+    {
+        if (sender is Button { DataContext: PartView part } button)
+        {
+            var menu = new ContextMenu { PlacementTarget = button, Placement = PlacementMode.Bottom };
+            foreach (var link in part.MoreLinks)
+            {
+                // As a TextBlock, because a menu would read an underscore in the text as a shortcut key.
+                var item = new MenuItem { Header = new TextBlock { Text = link.Text }, DataContext = link, ToolTip = link.Address };
+                AutomationProperties.SetName(item, link.FullText);
+                item.Click += OpenLink;
+                menu.Items.Add(item);
+            }
+
+            menu.IsOpen = true;
+        }
+    }
 
     private void OpenLink(object sender, RoutedEventArgs e)
     {
