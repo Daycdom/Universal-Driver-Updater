@@ -14,6 +14,9 @@ public sealed record Device(
     /// <summary>Windows' code for "the drivers for this device are not installed".</summary>
     public const int DriverNotInstalled = 28;
 
+    /// <summary>Windows' code for "this device is disabled".</summary>
+    public const int Disabled = 22;
+
     /// <summary>Broader IDs that a generic driver can match.</summary>
     public IReadOnlyList<string> CompatibleIds { get; init; } = [];
 
@@ -37,9 +40,16 @@ public sealed record Device(
     /// </summary>
     public Guid? ProductId { get; init; }
 
+    /// <summary>True when a program created this device, so there is no hardware behind it.</summary>
+    public bool IsVirtual { get; init; }
+
     /// <summary>True when the device needs a driver and has none.</summary>
     public bool IsMissingDriver =>
-        ProblemCode == DriverNotInstalled || (Driver is null && ProblemCode != 0);
+        ProblemCode == DriverNotInstalled || (Driver is null && ProblemCode is not (0 or Disabled));
+
+    /// <summary>True when the driver comes from a company other than Microsoft.</summary>
+    public bool HasMakerDriver => Driver?.Provider is { } provider
+        && !provider.Equals("Microsoft", StringComparison.OrdinalIgnoreCase);
 
     /// <summary>The first part of the instance ID, such as PCI or USB.</summary>
     public string Bus => InstanceId.Split('\\', 2)[0].ToUpperInvariant();

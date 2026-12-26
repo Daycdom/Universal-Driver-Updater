@@ -33,6 +33,9 @@ public class PartClassifierTests
     [InlineData("Printer", @"USBPRINT\HP\1", PartType.Printer)]
     [InlineData("Firmware", @"UEFI\RES_1\0", PartType.Other)]
     [InlineData("SomethingNew", @"PCI\VEN_1234&DEV_5678\1", PartType.Other)]
+    [InlineData("System", @"{DD8E82AE-334B-49A2-AEAE-AEB0FD5C40DD}\TSUSBHUB\1", PartType.WindowsComponent)]
+    [InlineData("Net", @"{5D624F94-8850-40C3-A3FA-A4FD2080BAF3}\VWIFIMP_WFD\1", PartType.WindowsComponent)]
+    [InlineData("Bluetooth", @"BTH\MS_BTHBRB\1", PartType.WindowsComponent)]
     [InlineData("Volume", @"STORAGE\VOLUME\1", PartType.WindowsComponent)]
     public void Uses_the_windows_class(string className, string instanceId, PartType expected) =>
         Assert.Equal(expected, PartClassifier.Classify(Device(instanceId) with { ClassName = className }));
@@ -91,6 +94,9 @@ public class PartClassifierTests
     {
         var queue = Device(@"SWD\PRINTENUM\1") with { ClassName = "PrintQueue" };
 
+        Assert.Equal(
+            PartType.Camera,
+            PartClassifier.Classify(queue with { ClassName = "Image", Driver = new(null, "HP", null) }));
         Assert.Equal(PartType.Printer, PartClassifier.Classify(queue with { Driver = new(null, "HP", null) }));
         Assert.Equal(
             PartType.WindowsComponent, PartClassifier.Classify(queue with { Driver = new(null, "Microsoft", null) }));

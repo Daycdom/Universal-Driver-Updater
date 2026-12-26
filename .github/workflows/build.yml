@@ -26,6 +26,11 @@ jobs:
           /p:CollectCoverage=true "/p:Include=[Udu.Core]*" /p:Threshold=90 /p:ThresholdType=line
       - name: Test the command-line tool
         run: dotnet test tests/Udu.Cli.Tests --no-build --configuration Release
+      - name: Disable one device, so that the comparison covers disabled devices
+        shell: pwsh
+        run: |
+          Get-PnpDevice -PresentOnly -Class Mouse | Select-Object -First 1 | Disable-PnpDevice -Confirm:$false
+          if (-not (Get-CimInstance Win32_PnPEntity -Filter "ConfigManagerErrorCode = 22")) { throw "Nothing was disabled" }
       - name: Compare a real scan with Windows' own records
         run: dotnet test tests/Udu.Windows.Tests --no-build --configuration Release
       - name: Scan this machine

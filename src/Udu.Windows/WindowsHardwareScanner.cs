@@ -15,7 +15,7 @@ public static class WindowsHardwareScanner
     /// <exception cref="Win32Exception">Windows did not return its device list.</exception>
     public static HardwareScan Scan() => new(
         ComputerReader.Read(),
-        [.. PresentInstanceIds().Select(ReadDevice).OfType<Device>()]);
+        DeviceTree.Complete([.. PresentInstanceIds().Select(ReadDevice).OfType<(Device, string?)>()]));
 
     internal static IReadOnlyList<string> PresentInstanceIds()
     {
@@ -38,7 +38,7 @@ public static class WindowsHardwareScanner
     }
 
     /// <summary>Returns null when the device was unplugged during the scan.</summary>
-    internal static Device? ReadDevice(string instanceId)
+    internal static (Device Device, string? ParentId)? ReadDevice(string instanceId)
     {
         if (NativeMethods.LocateDevice(out var handle, instanceId, 0) != NativeMethods.Success)
         {
@@ -51,7 +51,7 @@ public static class WindowsHardwareScanner
         var driverKey = Read(handle, PropertyKey.DriverKey).AsString();
         var productId = Read(handle, PropertyKey.ProductId).AsGuid();
 
-        return new Device(
+        var device = new Device(
             instanceId,
             Read(handle, PropertyKey.FriendlyName).AsString() ?? description ?? productName ?? "Unknown device",
             Read(handle, PropertyKey.HardwareIds).AsStringList(),
@@ -61,12 +61,13 @@ public static class WindowsHardwareScanner
             Description = description,
             ProductName = productName,
             ClassName = className,
-            ProblemCode = Read(handle, PropertyKey.ProblemCode).AsInt32() ?? 0,
+            ProblemCode = ReadProblem(handle),
             Medium = string.Equals(className, "Net", StringComparison.OrdinalIgnoreCase)
                 ? ReadMedium(driverKey)
                 : NetworkMedium.Unknown,
             ProductId = productId == ThisPc || productId == Guid.Empty ? null : productId,
         };
+        return (device, Read(handle, PropertyKey.Parent).AsString());
     }
 
     internal static NetworkMedium MediumFrom(string? interfaceType, string? physicalType) =>
@@ -77,6 +78,13 @@ public static class WindowsHardwareScanner
             ("6", _) or (_, "14") => NetworkMedium.Wired,
             _ => NetworkMedium.Unknown,
         };
+
+    // The matching device property is empty for a disabled device, so ask for the status instead.
+    private static int ReadProblem(uint handle) =>
+        NativeMethods.GetStatus(out var status, out var problem, handle, 0) == NativeMethods.Success
+        && (status & NativeMethods.HasProblem) != 0
+            ? (int)problem
+            : 0;
 
     private static InstalledDriver? ReadDriver(uint handle, string? driverKey)
     {

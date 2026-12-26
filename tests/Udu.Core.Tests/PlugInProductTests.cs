@@ -43,6 +43,52 @@ public class PlugInProductTests
     }
 
     [Fact]
+    public void Paired_bluetooth_product_uses_the_name_shown_when_pairing()
+    {
+        Device[] devices =
+        [
+            Entry(@"BTHENUM\{0000111f}\1", "Hands-Free Gateway", "MEDIA") with { ProductName = "Headset Gateway" },
+            Entry(@"BTHENUM\DEV_A1B2C3D4E5F6\1", "My phone", "Bluetooth"),
+        ];
+
+        Assert.Equal("My phone", Assert.Single(PlugInProduct.Find(devices)).Name);
+    }
+
+    [Fact]
+    public void Receiver_uses_the_product_name_from_the_makers_driver()
+    {
+        Device[] devices =
+        [
+            Entry(@"USB\VID_046D&PID_C547\1", "USB Composite Device", "USB") with { ProductName = "USB Receiver" },
+            Entry(@"HID\VID_046D&PID_C547&MI_00\1", "G502 X PLUS", "Mouse") with { Driver = new(null, "Logitech", null) },
+        ];
+
+        Assert.Equal("G502 X PLUS", Assert.Single(PlugInProduct.Find(devices)).Name);
+
+        // With two products on one receiver, naming it after either would be wrong.
+        var second = devices[1] with { InstanceId = @"HID\VID_046D&PID_C547&MI_01\1", Name = "G915" };
+        Assert.Equal("USB Receiver", Assert.Single(PlugInProduct.Find([.. devices, second])).Name);
+    }
+
+    [Theory]
+    [InlineData("80HE", "MI_02&COL01", "MI_02&COL03", PartType.Keyboard)]
+    [InlineData("80HE", "MI_01", "MI_00", PartType.Mouse)]
+    [InlineData("80HE", "MI_00", "MI_00", PartType.Mouse)]
+    [InlineData("Some Keyboard", "MI_01", "MI_00", PartType.Keyboard)]
+    [InlineData("Some Mouse", "MI_00", "MI_01", PartType.Mouse)]
+    public void Main_function_comes_first(string name, string keyboard, string mouse, PartType expected)
+    {
+        Device[] devices =
+        [
+            Entry($@"HID\VID_1&{keyboard}\1", "HID Keyboard Device", "Keyboard"),
+            Entry($@"HID\VID_1&{mouse}\1", "HID-compliant mouse", "Mouse"),
+            Entry(@"USB\VID_1\1", "USB Composite Device", "USB") with { ProductName = name },
+        ];
+
+        Assert.Equal(expected, Assert.Single(PlugInProduct.Find(devices)).Kinds[0]);
+    }
+
+    [Fact]
     public void Bluetooth_product_codes_are_read()
     {
         var device = Entry(@"BTHLEDEVICE\X\1", "Bluetooth keyboard", "Keyboard") with

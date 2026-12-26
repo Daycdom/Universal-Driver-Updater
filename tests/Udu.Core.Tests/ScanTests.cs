@@ -41,6 +41,7 @@ public class ScanTests
     [InlineData(28, false, true)]
     [InlineData(28, true, true)]
     [InlineData(1, false, true)]
+    [InlineData(22, false, false)]
     [InlineData(0, false, false)]
     [InlineData(0, true, false)]
     [InlineData(43, true, false)]

@@ -8,6 +8,7 @@ internal static partial class NativeMethods
     public const int Success = 0x00;
     public const int BufferTooSmall = 0x1A;
     public const uint PresentDevicesOnly = 0x100;
+    public const uint HasProblem = 0x400;
 
     [LibraryImport("cfgmgr32.dll", EntryPoint = "CM_Get_Device_ID_List_SizeW", StringMarshalling = StringMarshalling.Utf16)]
     [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
@@ -20,6 +21,10 @@ internal static partial class NativeMethods
     [LibraryImport("cfgmgr32.dll", EntryPoint = "CM_Locate_DevNodeW", StringMarshalling = StringMarshalling.Utf16)]
     [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
     public static partial int LocateDevice(out uint device, string instanceId, uint flags);
+
+    [LibraryImport("cfgmgr32.dll", EntryPoint = "CM_Get_DevNode_Status")]
+    [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+    public static partial int GetStatus(out uint status, out uint problem, uint device, uint flags);
 
     [LibraryImport("cfgmgr32.dll", EntryPoint = "CM_Get_DevNode_PropertyW")]
     [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
@@ -43,7 +48,7 @@ internal readonly struct PropertyKey(string category, uint id)
     public static readonly PropertyKey DriverDate = new(Driver, 2);
     public static readonly PropertyKey DriverVersion = new(Driver, 3);
     public static readonly PropertyKey DriverProvider = new(Driver, 9);
-    public static readonly PropertyKey ProblemCode = new("4340a6c5-93fa-4706-972c-7b648008a5a7", 3);
+    public static readonly PropertyKey Parent = new("4340a6c5-93fa-4706-972c-7b648008a5a7", 8);
     public static readonly PropertyKey ProductName = new("540b947e-8b40-45bc-a8a2-6a0b894cbda2", 4);
     public static readonly PropertyKey ProductId = new("8c7ed206-3f8a-4827-b3ab-ae9e1faefc6c", 2);
 

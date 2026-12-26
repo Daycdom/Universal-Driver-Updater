@@ -14,6 +14,8 @@ public enum PartType
     Usb,
     Storage,
     CardReader,
+
+    /// <summary>Cameras and scanners, which older drivers put in the same Windows class.</summary>
     Camera,
     Fingerprint,
     Mouse,
@@ -45,16 +47,19 @@ public static class PartClassifier
     {
         var type = FromClass(device);
 
-        // A network printer exists only as a software entry, so it must be kept. Windows' own
-        // "Print to PDF" and similar entries are not printers.
-        if (type == PartType.Printer && device.Bus == "SWD")
+        // A network printer or scanner exists only as a software entry, so it must be kept. Windows'
+        // own "Print to PDF" and similar entries are not printers.
+        if (type is PartType.Printer or PartType.Camera && device.Bus == "SWD")
         {
             return string.Equals(device.Driver?.Provider, "Microsoft", StringComparison.OrdinalIgnoreCase)
                 ? PartType.WindowsComponent
-                : PartType.Printer;
+                : type.Value;
         }
 
-        if (SoftwareBuses.Contains(device.Bus))
+        if (device.IsVirtual
+            || SoftwareBuses.Contains(device.Bus)
+            || device.Bus.StartsWith('{') // Windows names its own software buses with a GUID.
+            || device.InstanceId.StartsWith(@"BTH\MS_", StringComparison.OrdinalIgnoreCase))
         {
             return PartType.WindowsComponent;
         }

@@ -7,7 +7,6 @@ namespace Udu.Windows;
 /// <remarks>Every reader returns null when the value has another type or is damaged.</remarks>
 internal readonly record struct PropertyValue(uint Type, byte[] Data)
 {
-    public const uint UInt32Type = 0x07;
     public const uint GuidType = 0x0D;
     public const uint FileTimeType = 0x10;
     public const uint StringType = 0x12;
@@ -29,10 +28,6 @@ internal readonly record struct PropertyValue(uint Type, byte[] Data)
     public IReadOnlyList<string> AsStringList() => Type == StringListType
         ? Encoding.Unicode.GetString(Data).Split('\0', StringSplitOptions.RemoveEmptyEntries)
         : [];
-
-    public int? AsInt32() => Type == UInt32Type && Data.Length == sizeof(uint)
-        ? unchecked((int)BinaryPrimitives.ReadUInt32LittleEndian(Data))
-        : null;
 
     public Guid? AsGuid() => Type == GuidType && Data.Length == 16 ? new Guid(Data) : null;
 

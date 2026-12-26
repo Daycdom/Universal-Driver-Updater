@@ -133,6 +133,29 @@ public sealed class CommandLineTests : IDisposable
     }
 
     [Fact]
+    public void Problems_odd_dates_and_vague_names_are_shown_clearly()
+    {
+        var product = Guid.NewGuid();
+        var scan = new HardwareScan(new ComputerInfo(),
+        [
+            Entry(@"PCI\A\1", "Adapter", "Net", "Maker") with { ProblemCode = 22 },
+            Entry(@"PCI\B\1", "Chipset", "System", "INTEL") with
+            {
+                Driver = new(null, "INTEL", new DateOnly(1968, 7, 18)),
+            },
+            Entry(@"USB\C\1", "USB Input Device", "HIDClass", "Microsoft") with { ProductName = "ITE Device" },
+            Entry(@"USB\D\1", "Unknown USB Device", "USB", "Microsoft") with { ProblemCode = 43, ProductId = product },
+        ]);
+        ScanReport.Write(_output, scan, all: false);
+
+        var text = _output.ToString();
+        Assert.Contains("Adapter: 1.0, Maker, 2024-01-02 (disabled)", text, StringComparison.Ordinal);
+        Assert.Contains("ITE Device (USB Input Device): 1.0", text, StringComparison.Ordinal);
+        Assert.Contains("Unknown USB Device: 1.0, Microsoft, 2024-01-02 (Device Manager problem 43)", text, StringComparison.Ordinal);
+        Assert.DoesNotContain("1968", text, StringComparison.Ordinal);
+    }
+
+    [Fact]
     public void Hidden_characters_in_device_names_are_not_printed()
     {
         var scan = new HardwareScan(new ComputerInfo(), [Entry(@"PCI\X\1", "Bad\u001b[2J\nname", "Display", "A\nB")]);

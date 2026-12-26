@@ -22,12 +22,11 @@ public class PropertyValueTests
         Assert.Equal(expected, new PropertyValue(PropertyValue.StringListType, Encoding.Unicode.GetBytes(raw)).AsStringList());
 
     [Fact]
-    public void Reads_numbers_ids_and_dates()
+    public void Reads_ids_and_dates()
     {
         var id = Guid.NewGuid();
         var date = new DateTime(2024, 2, 29, 0, 0, 0, DateTimeKind.Utc);
 
-        Assert.Equal(28, new PropertyValue(PropertyValue.UInt32Type, [28, 0, 0, 0]).AsInt32());
         Assert.Equal(id, new PropertyValue(PropertyValue.GuidType, id.ToByteArray()).AsGuid());
         Assert.Equal(
             new DateOnly(2024, 2, 29),
@@ -43,7 +42,6 @@ public class PropertyValueTests
 
     [Theory]
     [InlineData(0u)]
-    [InlineData(PropertyValue.UInt32Type)]
     [InlineData(PropertyValue.GuidType)]
     [InlineData(PropertyValue.FileTimeType)]
     [InlineData(PropertyValue.StringType)]
@@ -57,7 +55,6 @@ public class PropertyValueTests
 
             _ = value.AsString();
             _ = value.AsStringList();
-            _ = value.AsInt32();
             _ = value.AsGuid();
             _ = value.AsDate();
         }
@@ -70,7 +67,6 @@ public class PropertyValueTests
 
         Assert.Null(value.AsString());
         Assert.Empty(value.AsStringList());
-        Assert.Null(value.AsInt32());
         Assert.Null(value.AsGuid());
         Assert.Null(value.AsDate());
     }
