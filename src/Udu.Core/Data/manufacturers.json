@@ -88,7 +88,7 @@
     "id": "gigabyte",
     "name": "Gigabyte",
     "domains": ["gigabyte.com"],
-    "page": "https://www.gigabyte.com/Support",
+    "page": "https://www.gigabyte.com/Support/Consumer/Download",
     "makesComputers": true,
     "names": ["Gigabyte", "GIGA-BYTE", "AORUS"],
     "codes": {
@@ -204,7 +204,7 @@
     "id": "supermicro",
     "name": "Supermicro",
     "domains": ["supermicro.com"],
-    "page": "https://www.supermicro.com/support/resources/downloadcenter/",
+    "page": "https://www.supermicro.com/en/support/product-resources",
     "makesComputers": true,
     "names": ["Supermicro"],
     "codes": {
@@ -312,7 +312,7 @@
     "id": "apple",
     "name": "Apple",
     "domains": ["apple.com"],
-    "page": "https://support.apple.com/downloads",
+    "page": "https://support.apple.com/en-us/102465",
     "names": ["Apple"],
     "codes": {
       "pci": ["106B"],
@@ -333,8 +333,8 @@
   {
     "id": "behringer",
     "name": "Behringer",
-    "domains": ["behringer.com", "musictribe.com"],
-    "page": "https://kb.musictribe.com/musickb/view/article/all/en_US/Downloads-Where-Can-I-Download-Drivers-For-My-Behringer-Product",
+    "domains": ["behringer.com"],
+    "page": "https://www.behringer.com/en/support",
     "names": ["Behringer"],
     "codes": {
       "usb": ["1397"]

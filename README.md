@@ -4,7 +4,8 @@ A Windows tool that finds the hardware in your PC and points you to the manufact
 download or support page. When the manufacturer offers no driver, which is common for older hardware,
 it tells you so.
 
-**Status:** early development. The hardware scan works; finding the manufacturers' drivers comes next.
+**Status:** early development. It finds the right manufacturer's official page for each part.
+Looking up exact driver versions comes next.
 
 ## Build it
 
@@ -26,6 +27,14 @@ needs no administrator rights.
 `udu scan --save scan.json` also saves the result. Serial numbers, Bluetooth addresses and names you
 may have chosen, such as a phone's name, are left out.
 
+## Find drivers
+
+`udu check` shows, for each part and plug-in device, where the manufacturer offers its drivers. Parts built into
+the PC go to the PC or motherboard maker first, then to the maker of the chip. Every link leads to a manufacturer's
+own site. The full list is in [`manufacturers.json`](src/Udu.Core/Data/manufacturers.json).
+
+`udu check --all` also lists parts that need nothing, and `udu check --from scan.json` checks a saved scan.
+
 ## Layout
 
 | Folder | Contents |
@@ -35,7 +44,7 @@ may have chosen, such as a phone's name, are left out.
 | `src/Udu.Providers` | One module per manufacturer |
 | `src/Udu.Cli` | The `udu` command |
 | `src/Udu.App` | The desktop app |
-| `tests` | Automated tests |
+| `tests` | Automated tests. `Udu.Online.Tests` needs the internet: it opens every manufacturer page |
 | `docs/test-reports` | The test report for each sprint |
 
 ## Licence
