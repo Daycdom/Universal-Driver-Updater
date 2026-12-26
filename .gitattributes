@@ -1,3 +1,4 @@
-# Lenovo gives a checksum for each of these files, so they must stay exactly as they were downloaded.
+# Sample catalogs for tests must stay exactly as they are, because of their checksums and sizes.
 tests/Udu.Providers.Tests/Lenovo/*.xml -text
+tests/Udu.Providers.Tests/Dell/*.xml -text
 *.cab binary

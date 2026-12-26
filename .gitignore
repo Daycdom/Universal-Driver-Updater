@@ -484,3 +484,6 @@ $RECYCLE.BIN/
 # Local SDK copy and saved scans
 .dotnet/
 scan*.json
+
+# A small sample for tests
+!tests/Udu.Providers.Tests/Dell/index.cab
