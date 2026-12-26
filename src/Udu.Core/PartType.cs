@@ -36,6 +36,13 @@ public static class PartClassifier
     {
         ArgumentNullException.ThrowIfNull(device);
 
+        // Windows entries are normally hidden, and a device without a driver must never be.
+        var type = Group(device);
+        return type == PartType.WindowsComponent && device.IsMissingDriver ? PartType.Other : type;
+    }
+
+    private static PartType Group(Device device)
+    {
         var type = FromClass(device);
 
         // A network printer exists only as a software entry, so it must be kept. Windows' own
@@ -153,9 +160,10 @@ public static class PartClassifier
             : null;
     }
 
-    // ACPI\PNPxxxx entries are generic parts such as timers, which always use Windows' own driver.
+    // These IDs are for generic parts such as timers, which always use Windows' own driver.
     private static bool IsStandardAcpi(Device device) =>
-        device.InstanceId.StartsWith(@"ACPI\PNP", StringComparison.OrdinalIgnoreCase)
+        device.InstanceId.StartsWith(@"ACPI\ACPI", StringComparison.OrdinalIgnoreCase)
+        || device.InstanceId.StartsWith(@"ACPI\PNP", StringComparison.OrdinalIgnoreCase)
         || device.InstanceId.StartsWith(@"ACPI\FIXEDBUTTON", StringComparison.OrdinalIgnoreCase)
         || device.InstanceId.StartsWith(@"ACPI\THERMALZONE", StringComparison.OrdinalIgnoreCase)
         || device.InstanceId.StartsWith(@"ACPI_HAL\", StringComparison.OrdinalIgnoreCase);

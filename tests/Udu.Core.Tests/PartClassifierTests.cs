@@ -8,6 +8,7 @@ public class PartClassifierTests
     [InlineData("System", @"PCI\VEN_1022&DEV_1480\1", PartType.ProcessorAndChipset)]
     [InlineData("System", @"ACPI\INTC1055\1", PartType.ProcessorAndChipset)]
     [InlineData("System", @"ACPI\PNP0C0A\1", PartType.WindowsComponent)]
+    [InlineData("System", @"ACPI\ACPI0004\1", PartType.WindowsComponent)]
     [InlineData("System", @"ACPI_HAL\PNP0C08\0", PartType.WindowsComponent)]
     [InlineData("System", @"ACPI\FixedButton\1", PartType.WindowsComponent)]
     [InlineData("System", @"ROOT\SYSTEM\0000", PartType.WindowsComponent)]
@@ -93,6 +94,17 @@ public class PartClassifierTests
         Assert.Equal(PartType.Printer, PartClassifier.Classify(queue with { Driver = new(null, "HP", null) }));
         Assert.Equal(
             PartType.WindowsComponent, PartClassifier.Classify(queue with { Driver = new(null, "Microsoft", null) }));
+    }
+
+    [Theory]
+    [InlineData(@"ROOT\SYSTEM\1")]
+    [InlineData(@"ACPI\PNP0C0A\1")]
+    [InlineData(@"SWD\X\1")]
+    public void A_missing_driver_is_never_hidden(string instanceId)
+    {
+        var device = Device(instanceId) with { ClassName = "System", ProblemCode = Udu.Core.Device.DriverNotInstalled };
+
+        Assert.Equal(PartType.Other, PartClassifier.Classify(device));
     }
 
     [Theory]
