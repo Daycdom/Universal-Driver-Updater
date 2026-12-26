@@ -49,7 +49,7 @@ public static class PartClassifier
 
         // A network printer or scanner exists only as a software entry, so it must be kept. Windows'
         // own "Print to PDF" and similar entries are not printers.
-        if (type is PartType.Printer or PartType.Camera && device.Bus == "SWD")
+        if (type is PartType.Printer or PartType.Camera && device.Bus is ("SWD" or "ROOT"))
         {
             return string.Equals(device.Driver?.Provider, "Microsoft", StringComparison.OrdinalIgnoreCase)
                 ? PartType.WindowsComponent
@@ -59,7 +59,7 @@ public static class PartClassifier
         if (device.IsVirtual
             || SoftwareBuses.Contains(device.Bus)
             || device.Bus.StartsWith('{') // Windows names its own software buses with a GUID.
-            || device.InstanceId.StartsWith(@"BTH\MS_", StringComparison.OrdinalIgnoreCase))
+            || IsWindowsBluetooth(device))
         {
             return PartType.WindowsComponent;
         }
@@ -164,6 +164,10 @@ public static class PartClassifier
             ? id.Substring(start + marker.Length, length).ToUpperInvariant()
             : null;
     }
+
+    // Windows adds these below every Bluetooth adapter. A saved scan keeps this only in the hardware IDs.
+    private static bool IsWindowsBluetooth(Device device) =>
+        device.HardwareIds.Any(id => id.StartsWith(@"BTH\MS_", StringComparison.OrdinalIgnoreCase));
 
     // These IDs are for generic parts such as timers, which always use Windows' own driver.
     private static bool IsStandardAcpi(Device device) =>

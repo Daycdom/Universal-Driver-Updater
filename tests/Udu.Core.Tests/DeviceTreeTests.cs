@@ -44,6 +44,40 @@ public class DeviceTreeTests
     }
 
     [Fact]
+    public void Detached_audio_driver_joins_the_makers_only_product()
+    {
+        var result = DeviceTree.Complete(
+        [
+            (Made(@"USB\SCARLETT\1", "Focusrite", "Other", Product), null),
+            (Made(@"FOCUSRITEUSB\AUDIO\1", "Focusrite", "MEDIA", Extra), @"ROOT\FOCUSRITE_AUDIO\0"),
+            (Entry(@"ROOT\FOCUSRITE_AUDIO\0"), null),
+            (Made(@"SWD\MMDEVAPI\1", "Microsoft", "AudioEndpoint", Extra), null),
+            (Made(@"PROGRAMBUS\AUDIO\1", "Some program", "MEDIA", Guid.NewGuid()), @"ROOT\FOCUSRITE_AUDIO\0"),
+        ]);
+
+        Assert.Equal([Product, Product], result.Take(2).Select(device => device.ProductId));
+        Assert.Equal(Product, result[3].ProductId);
+        Assert.Equal(PartType.Audio, PartClassifier.Classify(result[1]));
+        Assert.Equal(PartType.WindowsComponent, PartClassifier.Classify(result[4]));
+        Assert.Equal(PartType.Audio, PlugInProduct.Find(result).First(p => p.Devices.Contains(result[0])).Kinds[0]);
+    }
+
+    [Fact]
+    public void Detached_audio_driver_stays_visible_when_the_product_is_unclear()
+    {
+        var result = DeviceTree.Complete(
+        [
+            (Made(@"USB\ONE\1", "Maker", "Other", Product), null),
+            (Made(@"USB\TWO\1", "Maker", "Other", Guid.NewGuid()), null),
+            (Made(@"MAKERBUS\AUDIO\1", "Maker", "MEDIA", Extra), @"ROOT\MAKER\0"),
+            (Entry(@"ROOT\MAKER\0"), null),
+        ]);
+
+        Assert.Equal(Extra, result[2].ProductId);
+        Assert.Equal(PartType.Audio, PartClassifier.Classify(result[2]));
+    }
+
+    [Fact]
     public void Built_in_parts_do_not_join_a_product_and_products_do_not_join_the_pc()
     {
         var result = DeviceTree.Complete(
@@ -70,6 +104,9 @@ public class DeviceTreeTests
         Assert.Equal(4, result.Count);
         Assert.Empty(DeviceTree.Complete([]));
     }
+
+    private static Device Made(string instanceId, string provider, string className, Guid product) =>
+        Entry(instanceId) with { Driver = new(null, provider, null), ClassName = className, ProductId = product };
 
     private static Device Entry(string instanceId) => new(instanceId, "Test", [], null);
 }

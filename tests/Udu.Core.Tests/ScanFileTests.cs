@@ -38,6 +38,11 @@ public class ScanFileTests
                 Medium = NetworkMedium.WiFi,
                 ProblemCode = 10,
             },
+            new(@"BTH\MS_BTHBRB\8&1", "Microsoft Bluetooth Enumerator", [@"BTH\MS_BTHBRB"], new(null, "Microsoft", null))
+            {
+                ClassName = "Bluetooth",
+            },
+            new(@"HID\FAKE\1", "Virtual mouse", [], null) { ClassName = "Mouse", IsVirtual = true },
             new("", "No class", [], null),
         ]);
 

@@ -35,7 +35,6 @@ public class PartClassifierTests
     [InlineData("SomethingNew", @"PCI\VEN_1234&DEV_5678\1", PartType.Other)]
     [InlineData("System", @"{DD8E82AE-334B-49A2-AEAE-AEB0FD5C40DD}\TSUSBHUB\1", PartType.WindowsComponent)]
     [InlineData("Net", @"{5D624F94-8850-40C3-A3FA-A4FD2080BAF3}\VWIFIMP_WFD\1", PartType.WindowsComponent)]
-    [InlineData("Bluetooth", @"BTH\MS_BTHBRB\1", PartType.WindowsComponent)]
     [InlineData("Volume", @"STORAGE\VOLUME\1", PartType.WindowsComponent)]
     public void Uses_the_windows_class(string className, string instanceId, PartType expected) =>
         Assert.Equal(expected, PartClassifier.Classify(Device(instanceId) with { ClassName = className }));
@@ -88,6 +87,27 @@ public class PartClassifierTests
     [InlineData("", PartType.Other)]
     public void Without_a_driver_uses_the_standard_codes(string id, PartType expected) =>
         Assert.Equal(expected, PartClassifier.Classify(Device(@"PCI\X\1") with { CompatibleIds = [id] }));
+
+    [Fact]
+    public void Windows_own_bluetooth_entries_are_not_hardware()
+    {
+        var device = Device(@"BTH\7") with { ClassName = "Bluetooth", HardwareIds = [@"BTH\MS_BTHBRB"] };
+
+        Assert.Equal(PartType.WindowsComponent, PartClassifier.Classify(device));
+    }
+
+    [Fact]
+    public void Keeps_network_scanners_that_their_maker_installed()
+    {
+        var scanner = Device(@"ROOT\SCANNER\0000") with
+        {
+            ClassName = "Image",
+            IsVirtual = true,
+            Driver = new(null, "HP", null),
+        };
+
+        Assert.Equal(PartType.Camera, PartClassifier.Classify(scanner));
+    }
 
     [Fact]
     public void Keeps_network_printers_but_not_windows_print_to_pdf()

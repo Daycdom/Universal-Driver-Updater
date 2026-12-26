@@ -18,12 +18,44 @@ public static class DeviceTree
             byId.TryAdd(item.Device.InstanceId, item);
         }
 
-        return [.. found.Select(item => item.Device with
+        return JoinAudioDrivers([.. found.Select(item => item.Device with
         {
             IsVirtual = IsVirtual(item, byId),
             ProductId = ProductId(item, byId),
-        })];
+        })]);
     }
+
+    // Some makers' audio drivers are not connected to the product in Windows' records at all. They look like
+    // virtual audio programs, except that a real product with a driver from the same maker is plugged in.
+    private static List<Device> JoinAudioDrivers(List<Device> devices)
+    {
+        foreach (var audio in devices.Where(IsDetachedAudio).ToList())
+        {
+            var products = devices
+                .Where(d => !d.IsVirtual && d.ProductId is not null && HardwareBuses.Contains(d.Bus)
+                    && string.Equals(d.Driver?.Provider, audio.Driver?.Provider, StringComparison.OrdinalIgnoreCase))
+                .Select(d => d.ProductId)
+                .Distinct()
+                .ToList();
+            if (products.Count == 0)
+            {
+                continue;
+            }
+
+            // With several products from one maker there is no telling which it is, so it stays on its own.
+            var target = products.Count == 1 ? products[0] : audio.ProductId;
+            devices = devices.ConvertAll(d => d.ProductId == audio.ProductId
+                ? d with { ProductId = target, IsVirtual = d.IsVirtual && !IsDetachedAudio(d) }
+                : d);
+        }
+
+        return devices;
+    }
+
+    private static bool IsDetachedAudio(Device device) =>
+        device.IsVirtual && device.ProductId is not null && device.HasMakerDriver
+        && device.Bus is not ("ROOT" or "SWD")
+        && string.Equals(device.ClassName, "MEDIA", StringComparison.OrdinalIgnoreCase);
 
     /// <summary>True when a program created the device, so following its connections never reaches hardware.</summary>
     private static bool IsVirtual(
