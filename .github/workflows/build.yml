@@ -20,7 +20,7 @@ jobs:
       - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: 10.0.x
-      - run: dotnet test tests/Udu.Online.Tests --configuration Release --logger "console;verbosity=normal"
+      - run: dotnet test tests/Udu.Online.Tests --configuration Release --logger "console;verbosity=detailed"
 
   windows:
     runs-on: windows-latest

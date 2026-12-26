@@ -165,6 +165,10 @@
     "name": "Microsoft",
     "domains": ["microsoft.com", "xbox.com"],
     "page": "https://support.microsoft.com/en-us/surface/download-drivers-and-firmware-for-surface-09bb2e09-2a4b-cb69-0951-078a7739e120",
+    "pages": {
+      "Mouse": "https://www.microsoft.com/accessories/en-ww/downloads",
+      "Keyboard": "https://www.microsoft.com/accessories/en-ww/downloads"
+    },
     "makesComputers": true,
     "names": ["Microsoft"],
     "codes": {
@@ -329,8 +333,8 @@
   {
     "id": "behringer",
     "name": "Behringer",
-    "domains": ["behringer.com"],
-    "page": "https://www.behringer.com/downloads.html",
+    "domains": ["behringer.com", "musictribe.com"],
+    "page": "https://kb.musictribe.com/musickb/view/article/all/en_US/Downloads-Where-Can-I-Download-Drivers-For-My-Behringer-Product",
     "names": ["Behringer"],
     "codes": {
       "usb": ["1397"]
@@ -371,7 +375,7 @@
     "id": "coolermaster",
     "name": "Cooler Master",
     "domains": ["coolermaster.com"],
-    "page": "https://www.coolermaster.com/en-global/downloads/",
+    "page": "https://www.coolermaster.com/en-us/masterplus.html",
     "names": ["Cooler Master"],
     "codes": {
       "usb": ["2516"]
@@ -474,7 +478,7 @@
     "id": "keychron",
     "name": "Keychron",
     "domains": ["keychron.com"],
-    "page": "https://www.keychron.com/pages/firmware-and-json-files-of-the-keychron-qmk-k-pro-and-q-series-keyboards",
+    "page": "https://www.keychron.com/pages/firmware",
     "names": ["Keychron"],
     "codes": {
       "usb": ["3434"]
@@ -484,7 +488,7 @@
     "id": "logitech",
     "name": "Logitech",
     "domains": ["logitech.com", "logi.com", "logitechg.com"],
-    "page": "https://support.logi.com/hc/en-us/categories/360001702893-Downloads",
+    "page": "https://www.logitech.com/en-us/software",
     "names": ["Logitech", "Logicool", "Blue Microphones"],
     "codes": {
       "usb": ["046D", "B58E"]
