@@ -5,7 +5,8 @@ download or support page. When the manufacturer offers no driver, which is commo
 it tells you so.
 
 **Status:** early development. It finds the right manufacturer's official page for each part,
-and exact drivers for Dell and Lenovo PCs and AMD graphics. The desktop app comes next.
+and exact drivers for Dell and Lenovo PCs and AMD graphics, on the command line or in a
+desktop app. There is no download yet, so you need to build it.
 
 ## Build it
 
@@ -19,7 +20,19 @@ dotnet test
 dotnet run --project src/Udu.Cli -- scan
 ```
 
-## Scan your PC
+## The desktop app
+
+```
+dotnet run --project src/Udu.App
+```
+
+Press **Check my PC**. The results are grouped by what needs your attention, and every button shows which site it
+opens. The app only reads. It installs and changes nothing, and needs no administrator rights.
+
+It follows the light, dark and high-contrast themes and the text size set in Windows, and works with a keyboard and a
+screen reader.
+
+## Scan your PC on the command line
 
 `udu scan` lists each part of your PC, each plug-in device and the driver it uses. It only reads, and
 needs no administrator rights.

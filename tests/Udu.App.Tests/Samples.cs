@@ -55,6 +55,7 @@ internal static class Samples
         return new($@"{id}\1", name, [id], provider is null ? null : new(version, provider, null))
         {
             ClassName = className,
+            Description = name,
             ProblemCode = problem,
         };
     }

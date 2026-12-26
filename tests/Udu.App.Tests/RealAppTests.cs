@@ -17,10 +17,10 @@ public sealed class RealAppTests
         await File.WriteAllTextAsync(file, ScanFile.Write(Samples.Scan with { Computer = pc }));
         try
         {
-            await CheckAsync(["--from", file], window =>
+            await CheckAsync(["--from", file], async window =>
             {
-                Assert.NotNull(Find(window, "Open www.asrock.com for Realtek PCIe GbE Family Controller"));
-                Assert.NotNull(Find(window, "No driver installed (1)"));
+                await WaitAsync(() => Find(window, "Open www.asrock.com for Realtek PCIe GbE Family Controller"));
+                await WaitAsync(() => Find(window, "No driver installed (1)"));
             });
         }
         finally
@@ -31,9 +31,9 @@ public sealed class RealAppTests
 
     [Fact]
     public Task This_pc_is_checked_with_one_button() => CheckAsync([], window =>
-        Assert.NotNull(window.FindFirst(TreeScope.Descendants, Id("ShowAll"))));
+        WaitAsync(() => window.FindFirst(TreeScope.Descendants, Id("ShowAll"))));
 
-    private static async Task CheckAsync(string[] arguments, Action<AutomationElement> verify)
+    private static async Task CheckAsync(string[] arguments, Func<AutomationElement, Task> verify)
     {
         using var app = Process.Start(new ProcessStartInfo(Path.Combine(AppContext.BaseDirectory, "Udu.App.exe"), arguments))!;
         try
@@ -45,7 +45,7 @@ public sealed class RealAppTests
             await WaitAsync(() => window.FindFirst(TreeScope.Descendants, Id("Status")) is { } status
                 && status.Current.Name.Contains("checked", StringComparison.Ordinal) ? status : null);
 
-            verify(window);
+            await verify(window);
             Assert.False(app.HasExited);
         }
         finally
