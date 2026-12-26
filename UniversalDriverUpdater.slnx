@@ -10,6 +10,7 @@
     <Project Path="tests/Udu.Cli.Tests/Udu.Cli.Tests.csproj" />
     <Project Path="tests/Udu.Core.Tests/Udu.Core.Tests.csproj" />
     <Project Path="tests/Udu.Online.Tests/Udu.Online.Tests.csproj" />
+    <Project Path="tests/Udu.Providers.Tests/Udu.Providers.Tests.csproj" />
     <Project Path="tests/Udu.Windows.Tests/Udu.Windows.Tests.csproj" />
   </Folder>
 </Solution>

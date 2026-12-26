@@ -1,6 +1,7 @@
 using System.Collections.Concurrent;
 using System.Net;
 using Udu.Core;
+using Udu.Providers;
 using Xunit.Abstractions;
 
 namespace Udu.Online.Tests;
@@ -43,7 +44,9 @@ public sealed class OpenedPages : IAsyncLifetime
     private readonly ConcurrentDictionary<string, (HttpStatusCode? Status, string Detail)> _answers = new();
 
     public static IEnumerable<(Manufacturer Maker, string Page)> All => ManufacturerList.Default.All
-        .SelectMany(maker => maker.Pages.Values.Prepend(maker.Page).Distinct().Select(page => (maker, page)));
+        .Where(maker => maker.Id != "nvidia") // NVIDIA's terms do not allow programs to read its site. Check it by hand.
+        .SelectMany(maker => maker.Pages.Values.Prepend(maker.Page).Distinct().Select(page => (maker, page)))
+        .Concat(IntelSource.Pages.Select(page => (ManufacturerList.Default.ByName("Intel")!, page)));
 
     public (HttpStatusCode? Status, string Detail) this[string page] => _answers[page];
 

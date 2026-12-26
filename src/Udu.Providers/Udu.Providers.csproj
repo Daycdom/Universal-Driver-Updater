@@ -1,6 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
+    <InternalsVisibleTo Include="Udu.Providers.Tests" />
     <ProjectReference Include="..\Udu.Core\Udu.Core.csproj" />
   </ItemGroup>
 

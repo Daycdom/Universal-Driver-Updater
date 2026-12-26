@@ -8,7 +8,7 @@ public static class ResultText
         ArgumentNullException.ThrowIfNull(result);
 
         var maker = DisplayText.Clean(result.Manufacturer) is { Length: > 0 } name ? name : "the manufacturer";
-        var installed = result.Device.Driver?.Version is { } version
+        var installed = result.InstalledVersion is { } version
             ? $"You have version {version}."
             : result.Device.IsMissingDriver ? "No driver is installed now." : "";
         return (result.Kind switch

@@ -59,7 +59,14 @@ public sealed record Device(
 /// <param name="Version">The version, or null when Windows reports none or it cannot be read.</param>
 /// <param name="Provider">The company named in the driver package.</param>
 /// <param name="Date">The date in the driver package.</param>
-public sealed record InstalledDriver(DriverVersion? Version, string? Provider, DateOnly? Date);
+public sealed record InstalledDriver(DriverVersion? Version, string? Provider, DateOnly? Date)
+{
+    /// <summary>
+    /// The version of the manufacturer's package that the driver came in, when it differs from
+    /// <see cref="Version"/> and is recorded. AMD's "26.12.1" is an example.
+    /// </summary>
+    public DriverVersion? PackageVersion { get; init; }
+}
 
 public enum NetworkMedium
 {

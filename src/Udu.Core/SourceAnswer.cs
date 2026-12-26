@@ -14,10 +14,14 @@ public abstract record SourceAnswer
     /// <param name="Manufacturer">The manufacturer's name.</param>
     /// <param name="Version">The offered version, or null when it cannot be compared with Windows' version.</param>
     /// <param name="Page">The page that describes the driver.</param>
-    /// <param name="Download">The installer itself.</param>
+    /// <param name="Download">The installer itself, or null when it can be downloaded only from the page.</param>
     /// <param name="IsFinal">True when the manufacturer has said that no more drivers are coming.</param>
+    /// <param name="Installed">
+    /// The installed version in the manufacturer's own numbering, when that differs from Windows' numbering.
+    /// </param>
     public sealed record ExactDriver(
-        string Manufacturer, DriverVersion? Version, HttpsLink Page, HttpsLink Download, bool IsFinal = false)
+        string Manufacturer, DriverVersion? Version, HttpsLink Page, HttpsLink? Download, bool IsFinal = false,
+        DriverVersion? Installed = null)
         : SourceAnswer;
 
     /// <summary>The manufacturer has a driver page for the user to look at.</summary>
@@ -27,8 +31,12 @@ public abstract record SourceAnswer
     /// <param name="LookFor">
     /// What to look for on the page. Null when the page is already the one for this exact product.
     /// </param>
+    /// <param name="Installed">
+    /// The installed version in the manufacturer's own numbering, when that differs from Windows' numbering.
+    /// </param>
     public sealed record ProductPage(
-        string Manufacturer, HttpsLink Page, bool IsFinal = false, string? LookFor = null) : SourceAnswer;
+        string Manufacturer, HttpsLink Page, bool IsFinal = false, string? LookFor = null, DriverVersion? Installed = null)
+        : SourceAnswer;
 
     /// <summary>The official source was reached and offers no driver for this device.</summary>
     public sealed record NothingOffered(string Manufacturer) : SourceAnswer;

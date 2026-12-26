@@ -77,9 +77,9 @@ public sealed class CommandLineTests : IDisposable
     {
         var scan = new HardwareScan(new ComputerInfo(), [Entry(@"SCSI\DISK\1", "Drive", "DiskDrive", "Microsoft")]);
 
-        Assert.Equal(0, new CommandLine(_output, _error, () => scan).Run(["check"]));
+        Assert.Equal(0, new CommandLine(_output, _error, () => scan, new SupportPageSource()).Run(["check"]));
         Assert.DoesNotContain("Drive (", _output.ToString(), StringComparison.Ordinal);
-        Assert.Equal(0, new CommandLine(_output, _error, () => scan).Run(["check", "--all"]));
+        Assert.Equal(0, new CommandLine(_output, _error, () => scan, new SupportPageSource()).Run(["check", "--all"]));
         Assert.Contains("Drive (Storage)", _output.ToString(), StringComparison.Ordinal);
     }
 
@@ -109,7 +109,7 @@ public sealed class CommandLineTests : IDisposable
         var file = Path.Combine(_folder, "scan.json");
 
         Assert.Equal(0, Run("scan", "--save", file));
-        Assert.Equal(0, new CommandLine(_output, _error, () => throw new InvalidOperationException()).Run(["scan", "--from", file]));
+        Assert.Equal(0, new CommandLine(_output, _error, () => throw new InvalidOperationException(), new SupportPageSource()).Run(["scan", "--from", file]));
         Assert.Empty(_error.ToString());
     }
 
@@ -130,7 +130,7 @@ public sealed class CommandLineTests : IDisposable
     [Fact]
     public void A_failed_scan_is_reported()
     {
-        var command = new CommandLine(_output, _error, () => throw new Win32Exception("No device list."));
+        var command = new CommandLine(_output, _error, () => throw new Win32Exception("No device list."), new SupportPageSource());
 
         Assert.Equal(1, command.Run(["scan"]));
         Assert.Contains("The scan did not finish: No device list.", _error.ToString(), StringComparison.Ordinal);
@@ -193,7 +193,7 @@ public sealed class CommandLineTests : IDisposable
         Assert.Contains("Bad[2Jname: 1.0, AB", _output.ToString(), StringComparison.Ordinal);
     }
 
-    private int Run(params string[] args) => new CommandLine(_output, _error, () => Sample).Run(args);
+    private int Run(params string[] args) => new CommandLine(_output, _error, () => Sample, new SupportPageSource()).Run(args);
 
     private static Device Entry(string instanceId, string name, string className, string provider)
     {

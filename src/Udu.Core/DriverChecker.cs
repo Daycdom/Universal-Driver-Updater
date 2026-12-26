@@ -46,9 +46,10 @@ public sealed class DriverChecker(ManufacturerList manufacturers, IDriverSource 
         ArgumentNullException.ThrowIfNull(scan);
 
         var results = new List<CheckedPart>();
-        foreach (var part in PartToCheck.From(scan))
+        var parts = PartToCheck.From(scan);
+        foreach (var part in parts)
         {
-            results.Add(await CheckAsync(part, scan.Computer, cancellation).ConfigureAwait(false));
+            results.Add(await CheckAsync(part, CardOf(part, parts), scan.Computer, cancellation).ConfigureAwait(false));
         }
 
         return results;
@@ -89,7 +90,19 @@ public sealed class DriverChecker(ManufacturerList manufacturers, IDriverSource 
         return [.. order.DistinctBy(entry => entry.Maker.Known?.Id ?? entry.Maker.Name)];
     }
 
-    private async Task<CheckedPart> CheckAsync(PartToCheck part, ComputerInfo computer, CancellationToken cancellation)
+    // The driver for a graphics card's sound output comes with the card's own, so ask about the card instead.
+    private PartToCheck CardOf(PartToCheck part, IReadOnlyList<PartToCheck> parts) =>
+        MakerFinder.IsGraphicsAudio(part.Device)
+            ? parts.FirstOrDefault(other => other.Type == PartType.Graphics
+                && _makers.OfChip(other.Device) == _makers.OfChip(part.Device)) ?? part
+            : part;
+
+    /// <param name="part">The part that the result is for.</param>
+    /// <param name="subject">The part to ask about.</param>
+    /// <param name="computer">The PC that the part is in.</param>
+    /// <param name="cancellation">Stops the check.</param>
+    private async Task<CheckedPart> CheckAsync(
+        PartToCheck part, PartToCheck subject, ComputerInfo computer, CancellationToken cancellation)
     {
         var makers = MakersFor(part, computer);
         if (UsesWindowsDriver(part, makers))
@@ -103,7 +116,7 @@ public sealed class DriverChecker(ManufacturerList manufacturers, IDriverSource 
         var otherPages = new List<OfficialPage>();
         foreach (var (maker, role) in makers)
         {
-            var answer = await AskAsync(maker, role, part, computer, cancellation).ConfigureAwait(false);
+            var answer = await AskAsync(maker, role, subject, computer, cancellation).ConfigureAwait(false);
             switch (answer)
             {
                 case SourceAnswer.CheckFailed:
@@ -188,7 +201,7 @@ public sealed class DriverChecker(ManufacturerList manufacturers, IDriverSource 
 
     private static IEnumerable<HttpsLink> LinksIn(SourceAnswer answer) => answer switch
     {
-        SourceAnswer.ExactDriver exact => [exact.Page, exact.Download],
+        SourceAnswer.ExactDriver exact => exact.Download is { } download ? [exact.Page, download] : [exact.Page],
         SourceAnswer.ProductPage page => [page.Page],
         SourceAnswer.CheckFailed { SupportPage: { } page } => [page],
         _ => [],

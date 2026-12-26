@@ -38,6 +38,10 @@ jobs:
         run: >
           dotnet test tests/Udu.Core.Tests --no-build --configuration Release
           /p:CollectCoverage=true "/p:Include=[Udu.Core]*" /p:Threshold=90 /p:ThresholdType=line
+      - name: Test the manufacturer modules, with coverage
+        run: >
+          dotnet test tests/Udu.Providers.Tests --no-build --configuration Release
+          /p:CollectCoverage=true "/p:Include=[Udu.Providers]*" /p:Threshold=90 /p:ThresholdType=line
       - name: Test the command-line tool
         run: dotnet test tests/Udu.Cli.Tests --no-build --configuration Release
       - name: Disable one device, so that the comparison covers disabled devices

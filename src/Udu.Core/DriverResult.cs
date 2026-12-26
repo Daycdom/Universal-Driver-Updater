@@ -29,6 +29,9 @@ public sealed record DriverResult
 
     public DriverVersion? OfferedVersion { get; private init; }
 
+    /// <summary>The installed version, in the manufacturer's own numbering when that is known.</summary>
+    public DriverVersion? InstalledVersion { get; private init; }
+
     /// <summary>The manufacturer's page to open, when there is one.</summary>
     public HttpsLink? Page { get; private init; }
 
@@ -50,6 +53,7 @@ public sealed record DriverResult
         {
             SourceAnswer.ExactDriver exact => new(device, KindOf(exact, device.Driver))
             {
+                InstalledVersion = InstalledIn(exact.Installed),
                 Manufacturer = exact.Manufacturer,
                 OfferedVersion = exact.Version,
                 Page = exact.Page,
@@ -58,12 +62,14 @@ public sealed record DriverResult
             SourceAnswer.ProductPage page => new(
                 device, page.IsFinal ? ResultKind.FinalVersion : ResultKind.ManufacturerPage)
             {
+                InstalledVersion = InstalledIn(page.Installed),
                 Manufacturer = page.Manufacturer,
                 Page = page.Page,
                 LookFor = page.LookFor,
             },
             SourceAnswer.NothingOffered none => new(device, ResultKind.NoneAvailable)
             {
+                InstalledVersion = InstalledIn(null),
                 Manufacturer = none.Manufacturer,
             },
             SourceAnswer.BuiltIntoWindows => new(device, ResultKind.ProvidedByWindows),
@@ -75,6 +81,9 @@ public sealed record DriverResult
             },
             _ => throw new ArgumentException($"Unhandled answer: {answer.GetType().Name}", nameof(answer)),
         };
+
+        DriverVersion? InstalledIn(DriverVersion? ownNumbering) =>
+            device.Driver is null ? null : ownNumbering ?? device.Driver.Version;
     }
 
     private static ResultKind KindOf(SourceAnswer.ExactDriver exact, InstalledDriver? installed)
@@ -90,11 +99,11 @@ public sealed record DriverResult
         }
 
         // Without two comparable versions, saying "update" or "up to date" would be a guess.
-        if (exact.Version is null || installed.Version is null)
+        if (exact.Version is null || (exact.Installed ?? installed.Version) is not { } current)
         {
             return ResultKind.ManufacturerPage;
         }
 
-        return exact.Version > installed.Version ? ResultKind.UpdateAvailable : ResultKind.UpToDate;
+        return exact.Version > current ? ResultKind.UpdateAvailable : ResultKind.UpToDate;
     }
 }

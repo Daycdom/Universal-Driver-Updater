@@ -18,6 +18,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\Udu.Core\Udu.Core.csproj" />
+    <ProjectReference Include="..\..\src\Udu.Providers\Udu.Providers.csproj" />
   </ItemGroup>
 
 </Project>

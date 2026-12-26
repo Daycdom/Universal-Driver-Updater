@@ -55,7 +55,7 @@ public static class WindowsHardwareScanner
             instanceId,
             Read(handle, PropertyKey.FriendlyName).AsString() ?? description ?? productName ?? "Unknown device",
             Read(handle, PropertyKey.HardwareIds).AsStringList(),
-            ReadDriver(handle, driverKey))
+            ReadDriver(handle, driverKey, className))
         {
             CompatibleIds = Read(handle, PropertyKey.CompatibleIds).AsStringList(),
             Description = description,
@@ -86,7 +86,7 @@ public static class WindowsHardwareScanner
             ? (int)problem
             : 0;
 
-    private static InstalledDriver? ReadDriver(uint handle, string? driverKey)
+    private static InstalledDriver? ReadDriver(uint handle, string? driverKey, string? className)
     {
         var versionText = Read(handle, PropertyKey.DriverVersion).AsString();
         if (driverKey is null && versionText is null)
@@ -97,28 +97,39 @@ public static class WindowsHardwareScanner
         return new InstalledDriver(
             DriverVersion.TryParse(versionText, out var version) ? version : null,
             Read(handle, PropertyKey.DriverProvider).AsString(),
-            Read(handle, PropertyKey.DriverDate).AsDate());
+            Read(handle, PropertyKey.DriverDate).AsDate())
+        {
+            PackageVersion = string.Equals(className, "Display", StringComparison.OrdinalIgnoreCase)
+                ? PackageVersionFrom(ReadClassValue(driverKey, "RadeonSoftwareVersion"))
+                : null,
+        };
     }
 
     // Network drivers must record these standard values, which tell Wi-Fi from wired adapters.
-    private static NetworkMedium ReadMedium(string? driverKey)
+    private static NetworkMedium ReadMedium(string? driverKey) =>
+        MediumFrom(ReadClassValue(driverKey, "*IfType"), ReadClassValue(driverKey, "*PhysicalMediaType"));
+
+    /// <summary>AMD records its own version, such as "26.12.1", next to the graphics driver.</summary>
+    internal static DriverVersion? PackageVersionFrom(string? text) =>
+        DriverVersion.TryParse(text?.Trim().Split(' ', '-')[0], out var version) ? version : null;
+
+    // Drivers keep their settings in this part of the registry. Every user can read it.
+    private static string? ReadClassValue(string? driverKey, string name)
     {
         if (driverKey is null)
         {
-            return NetworkMedium.Unknown;
+            return null;
         }
 
         try
         {
             using var key = Registry.LocalMachine.OpenSubKey($@"SYSTEM\CurrentControlSet\Control\Class\{driverKey}");
-            return MediumFrom(Text(key?.GetValue("*IfType")), Text(key?.GetValue("*PhysicalMediaType")));
+            return Convert.ToString(key?.GetValue(name), CultureInfo.InvariantCulture);
         }
         catch (Exception e) when (e is SecurityException or UnauthorizedAccessException or IOException)
         {
-            return NetworkMedium.Unknown;
+            return null;
         }
-
-        static string? Text(object? value) => Convert.ToString(value, CultureInfo.InvariantCulture);
     }
 
     private static PropertyValue Read(uint handle, PropertyKey key)

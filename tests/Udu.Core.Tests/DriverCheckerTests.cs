@@ -203,6 +203,45 @@ public class DriverCheckerTests
         Assert.Equal(@"Unknown device (ACPI\VEN_INTC&DEV_1056)", parts[2].Name);
     }
 
+    [Theory]
+    [InlineData("26.12.1", "26.12.1", ResultKind.UpToDate)]
+    [InlineData("26.12.1", "26.6.4", ResultKind.UpdateAvailable)]
+    [InlineData("26.12.1", null, ResultKind.UpdateAvailable)]
+    public void Manufacturers_own_numbering_is_compared_when_known(string offered, string? installed, ResultKind expected)
+    {
+        var device = new Device("X", "Part", [], new(Version("1.0"), "Maker", null));
+        var answer = new SourceAnswer.ExactDriver(
+            "AMD", Version(offered), Link("https://www.amd.com/x"), null, Installed: Version(installed ?? ""));
+
+        var result = DriverResult.From(device, answer);
+
+        Assert.Equal(expected, result.Kind);
+        Assert.Equal(installed ?? "1.0", result.InstalledVersion!.ToString());
+        Assert.Null(result.Download);
+    }
+
+    [Fact]
+    public async Task Sound_output_of_a_graphics_card_gets_the_cards_result()
+    {
+        var asked = new List<string>();
+        var source = new FakeSource(m => new SourceAnswer.ProductPage(m.Name, m.PageFor(PartType.Graphics)))
+        {
+            OnAsk = question => asked.Add(question.Part.Name),
+        };
+        var scan = new HardwareScan(CustomPc,
+        [
+            Device(@"HDAUDIO\FUNC_01&VEN_1002&DEV_AA01", "MEDIA", "AMD") with { Name = "AMD High Definition Audio Device" },
+            Device(@"PCI\VEN_10DE&DEV_2684", "Display", "NVIDIA") with { Name = "NVIDIA GeForce RTX 4090" },
+            Device(@"PCI\VEN_1002&DEV_744C", "Display", "AMD") with { Name = "AMD Radeon RX 7900 XTX" },
+        ]);
+
+        var results = await new DriverChecker(ManufacturerList.Default, source).CheckAsync(scan);
+
+        Assert.Equal(["AMD Radeon RX 7900 XTX", "NVIDIA GeForce RTX 4090", "AMD Radeon RX 7900 XTX"], asked);
+        Assert.Equal("AMD High Definition Audio Device", results[0].Part.Name);
+        Assert.Same(results[0].Part.Device, results[0].Result.Device);
+    }
+
     [Fact]
     public async Task Stopping_the_check_stops_it()
     {
@@ -278,9 +317,12 @@ public class DriverCheckerTests
     {
         public List<string> Asked { get; } = [];
 
+        public Action<DriverQuestion>? OnAsk { get; init; }
+
         public Task<SourceAnswer> AskAsync(DriverQuestion question, CancellationToken cancellation)
         {
             Asked.Add(question.Manufacturer.Id);
+            OnAsk?.Invoke(question);
             return Task.FromResult(answer(question.Manufacturer));
         }
     }
