@@ -165,6 +165,22 @@ public class DriverCheckerTests
     }
 
     [Fact]
+    public async Task Virtual_machines_are_not_sent_to_a_pc_maker()
+    {
+        var computer = CustomPc with { Maker = "Microsoft Corporation", Model = "Virtual Machine", BoardMaker = "Microsoft Corporation" };
+
+        var screen = await CheckAsync(new SupportPageSource(), computer, Device(@"VMBUS\{1}", "Display", "Microsoft"));
+        var unused = await CheckAsync(
+            new SupportPageSource(), computer, Device(@"VMBUS\{2}", null, null) with { ProblemCode = 28 });
+        var chipset = await CheckAsync(new SupportPageSource(), computer, Device(@"PCI\VEN_8086&DEV_1", "System", "Intel"));
+
+        Assert.Equal(ResultKind.ProvidedByWindows, screen.Result.Kind);
+        Assert.Equal(ResultKind.ProvidedByWindows, unused.Result.Kind);
+        Assert.Equal("Intel", chipset.Result.Manufacturer);
+        Assert.Empty(chipset.OtherPages);
+    }
+
+    [Fact]
     public void Chipset_entries_become_one_part_and_missing_ones_stay_separate()
     {
         var scan = new HardwareScan(CustomPc,

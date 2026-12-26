@@ -20,6 +20,12 @@ public sealed partial class MakerFinder(ManufacturerList manufacturers)
     {
         ArgumentNullException.ThrowIfNull(computer);
 
+        // A virtual machine has no maker that offers drivers. Microsoft's, for one, reports Microsoft as its maker.
+        if (computer.Model?.Contains("Virtual Machine", StringComparison.OrdinalIgnoreCase) == true)
+        {
+            return Maker.Unknown;
+        }
+
         var known = new[] { computer.Maker, computer.BoardMaker }
             .Select(manufacturers.ByName)
             .FirstOrDefault(maker => maker?.MakesComputers == true);

@@ -166,6 +166,12 @@ public sealed class DriverChecker(ManufacturerList manufacturers, IDriverSource 
     // Windows' own driver is all that these parts need, unless a maker's driver is already in use or none is.
     private static bool UsesWindowsDriver(PartToCheck part, IReadOnlyList<(Maker Maker, SourceRole Role)> makers)
     {
+        // Parts that Hyper-V simulates. Windows holds every driver that exists for them.
+        if (part.Device.HardwareIds.Any(id => id.StartsWith(@"VMBUS\", StringComparison.OrdinalIgnoreCase)))
+        {
+            return true;
+        }
+
         if (part.IsMissingDriver || part.Devices.Any(device => device.HasMakerDriver))
         {
             return false;

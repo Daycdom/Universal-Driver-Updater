@@ -1,3 +1,4 @@
+using System.Collections.Concurrent;
 using System.Net;
 using Udu.Core;
 using Xunit.Abstractions;
@@ -5,56 +6,85 @@ using Xunit.Abstractions;
 namespace Udu.Online.Tests;
 
 /// <summary>Opens every page we send users to. Needs the internet, so it runs on its own and once a day.</summary>
-public sealed class ManufacturerLinkTests(ITestOutputHelper output) : IDisposable
+public sealed class ManufacturerLinkTests(OpenedPages opened, ITestOutputHelper output) : IClassFixture<OpenedPages>
 {
-    private readonly OfficialSiteClient _client = new();
-
     public static TheoryData<string, string> Pages
     {
         get
         {
             var pages = new TheoryData<string, string>();
-            foreach (var maker in ManufacturerList.Default.All)
+            foreach (var (maker, page) in OpenedPages.All)
             {
-                foreach (var page in maker.Pages.Values.Prepend(maker.Page))
-                {
-                    pages.Add(maker.Id, page);
-                }
+                pages.Add(maker.Id, page);
             }
 
             return pages;
         }
     }
 
-    public void Dispose() => _client.Dispose();
-
     [Theory]
     [MemberData(nameof(Pages))]
-    public async Task Page_opens_and_stays_on_the_manufacturers_own_site(string id, string page)
+    public void Page_opens_and_stays_on_the_manufacturers_own_site(string id, string page)
     {
-        var maker = ManufacturerList.Default.All.Single(m => m.Id == id);
-        Assert.True(HttpsLink.TryCreate(page, out var link));
+        var (status, detail) = opened[page];
 
-        using var response = await OpenAsync(maker, link);
+        // Some sites turn away or ignore automated visitors. That proves nothing about the page, either way.
+        var isBlocked = status is HttpStatusCode.Forbidden or HttpStatusCode.TooManyRequests
+            or HttpStatusCode.ServiceUnavailable or HttpStatusCode.RequestTimeout;
+        var isOpen = (int?)status is >= 200 and < 300;
+        output.WriteLine($"{(isOpen ? "OPENED" : isBlocked ? "NOT PROVEN" : "BROKEN")} {(int?)status} {id} {page} {detail}");
+        Assert.True(isOpen || isBlocked, $"{page} answered {(int?)status} {detail}");
+    }
+}
 
-        // Some sites turn away automated visitors. That proves that the site is there, but not the page.
-        var isBlocked = response.StatusCode is HttpStatusCode.Forbidden or HttpStatusCode.TooManyRequests
-            or HttpStatusCode.ServiceUnavailable;
-        output.WriteLine($"{(isBlocked ? "NOT PROVEN" : "OK")} {(int)response.StatusCode} {id} {response.RequestMessage?.RequestUri}");
-        Assert.True(isBlocked || response.IsSuccessStatusCode, $"{page} answered {(int)response.StatusCode}.");
+/// <summary>Opens the pages of several manufacturers at the same time, because some answer very slowly.</summary>
+public sealed class OpenedPages : IAsyncLifetime
+{
+    private readonly ConcurrentDictionary<string, (HttpStatusCode? Status, string Detail)> _answers = new();
+
+    public static IEnumerable<(Manufacturer Maker, string Page)> All => ManufacturerList.Default.All
+        .SelectMany(maker => maker.Pages.Values.Prepend(maker.Page).Distinct().Select(page => (maker, page)));
+
+    public (HttpStatusCode? Status, string Detail) this[string page] => _answers[page];
+
+    public async Task InitializeAsync()
+    {
+        using var client = new OfficialSiteClient();
+        await Parallel.ForEachAsync(All, new ParallelOptions { MaxDegreeOfParallelism = 16 }, async (entry, _) =>
+        {
+            _answers[entry.Page] = await OpenAsync(client, entry.Maker, entry.Page);
+        });
     }
 
-    private async Task<HttpResponseMessage> OpenAsync(Manufacturer maker, HttpsLink link)
+    public Task DisposeAsync() => Task.CompletedTask;
+
+    private static async Task<(HttpStatusCode? Status, string Detail)> OpenAsync(
+        OfficialSiteClient client, Manufacturer maker, string page)
     {
+        if (!HttpsLink.TryCreate(page, out var link))
+        {
+            return (null, "is not a safe link");
+        }
+
         for (var attempt = 1; ; attempt++)
         {
             try
             {
-                return await _client.OpenAsync(maker, link);
+                using var response = await client.OpenAsync(maker, link);
+                return (response.StatusCode, response.RequestMessage?.RequestUri?.AbsoluteUri ?? "");
             }
-            catch (Exception e) when (attempt < 3 && (e is HttpRequestException or TaskCanceledException))
+            catch (UnofficialLinkException e)
             {
-                await Task.Delay(TimeSpan.FromSeconds(2 * attempt));
+                return (null, e.Message);
+            }
+            catch (Exception e) when (e is HttpRequestException or TaskCanceledException)
+            {
+                if (attempt == 2)
+                {
+                    return (e is TaskCanceledException ? HttpStatusCode.RequestTimeout : null, e.Message);
+                }
+
+                await Task.Delay(TimeSpan.FromSeconds(3));
             }
         }
     }
