@@ -108,4 +108,6 @@ check downloads only what has changed. You can delete that folder at any time.
 
 ## Licence
 
-[MIT](LICENSE)
+The code is public, and you may use, change and share it for any noncommercial purpose, under the
+[PolyForm Noncommercial License 1.0.0](LICENSE). Selling it, or any other commercial use, needs permission from
+Dominic Caulfield-Duverger.
