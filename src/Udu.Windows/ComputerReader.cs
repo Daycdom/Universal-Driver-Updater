@@ -11,7 +11,7 @@ internal static class ComputerReader
 
     public static ComputerInfo Read()
     {
-        var system = Query("Win32_ComputerSystem", "Manufacturer", "Model", "SystemSKUNumber");
+        var system = Query("Win32_ComputerSystem", "Manufacturer", "Model", "SystemSKUNumber", "PCSystemType");
         var board = Query("Win32_BaseBoard", "Manufacturer", "Product");
         var processor = Query("Win32_Processor", "Name");
 
@@ -23,6 +23,12 @@ internal static class ComputerReader
             BoardMaker = board.GetValueOrDefault("Manufacturer"),
             BoardModel = board.GetValueOrDefault("Product"),
             Processor = processor.GetValueOrDefault("Name"),
+            IsPortable = system.GetValueOrDefault("PCSystemType") switch
+            {
+                "2" => true, // Windows calls this "Mobile".
+                null or "" or "0" => null,
+                _ => false,
+            },
             WindowsVersion = Environment.OSVersion.Version.ToString(),
             Architecture = RuntimeInformation.OSArchitecture.ToString(),
         };

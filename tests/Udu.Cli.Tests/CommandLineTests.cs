@@ -57,6 +57,33 @@ public sealed class CommandLineTests : IDisposable
     }
 
     [Fact]
+    public void Check_shows_what_needs_attention_first_with_official_links()
+    {
+        Assert.Equal(0, Run("check"));
+
+        var text = _output.ToString().ReplaceLineEndings("\n");
+        Assert.Contains("No driver installed\n\n  Intel Corporation Wi-Fi 6 AX200 (Wi-Fi)\n", text, StringComparison.Ordinal);
+        Assert.Contains("Look for \"PRIME B550\" on ASUS's driver page. No driver is installed now.\n", text, StringComparison.Ordinal);
+        Assert.Contains("Also from Intel: https://www.intel.com/", text, StringComparison.Ordinal);
+        Assert.Contains("NVIDIA GeForce (Graphics)\n", text, StringComparison.Ordinal);
+        Assert.Contains("G502 Gaming Mouse (Mouse)\n    Look for \"G502 Gaming Mouse\" on Logitech's", text, StringComparison.Ordinal);
+        Assert.True(
+            text.IndexOf("No driver installed", StringComparison.Ordinal) < text.IndexOf("Built-in parts", StringComparison.Ordinal));
+        Assert.Contains("4 parts checked.", text, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void Check_all_also_shows_parts_that_need_nothing()
+    {
+        var scan = new HardwareScan(new ComputerInfo(), [Entry(@"SCSI\DISK\1", "Drive", "DiskDrive", "Microsoft")]);
+
+        Assert.Equal(0, new CommandLine(_output, _error, () => scan).Run(["check"]));
+        Assert.DoesNotContain("Drive (", _output.ToString(), StringComparison.Ordinal);
+        Assert.Equal(0, new CommandLine(_output, _error, () => scan).Run(["check", "--all"]));
+        Assert.Contains("Drive (Storage)", _output.ToString(), StringComparison.Ordinal);
+    }
+
+    [Fact]
     public void Every_part_type_has_a_place_in_the_report()
     {
         foreach (var type in Enum.GetValues<PartType>())
@@ -114,6 +141,8 @@ public sealed class CommandLineTests : IDisposable
     [InlineData("scan", "--nonsense")]
     [InlineData("scan", "--save")]
     [InlineData("scan", "--from")]
+    [InlineData("check", "--save", "x")]
+    [InlineData("check", "--from")]
     public void Wrong_usage_is_explained(params string[] args)
     {
         Assert.Equal(2, Run(args));

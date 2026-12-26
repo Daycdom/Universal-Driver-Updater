@@ -1,0 +1,271 @@
+using System.Text.Json;
+
+namespace Udu.Core.Tests;
+
+public class DriverCheckerTests
+{
+    private static readonly ComputerInfo CustomPc = new()
+    {
+        Maker = "To be filled by O.E.M.",
+        BoardMaker = "Gigabyte Technology Co., Ltd.",
+        BoardModel = "Z690 AORUS ELITE AX",
+        Processor = "13th Gen Intel(R) Core(TM) i5",
+        IsPortable = false,
+    };
+
+    private static readonly ComputerInfo Laptop = new()
+    {
+        Maker = "Dell Inc.",
+        Model = "XPS 15 9520",
+        BoardMaker = "Dell Inc.",
+        IsPortable = true,
+        Processor = "12th Gen Intel(R) Core(TM) i7",
+    };
+
+    [Theory]
+    [InlineData("Net", @"PCI\VEN_10EC&DEV_8125&REV_05", "gigabyte,realtek", "dell,realtek")]
+    [InlineData("Net", @"PCI\VEN_8086&DEV_7AF0&SUBSYS_00748086", "gigabyte,intel", "dell,intel")]
+    [InlineData("MEDIA", @"HDAUDIO\FUNC_01&VEN_10EC&DEV_0897&SUBSYS_1458A194", "gigabyte,realtek", "dell,realtek")]
+    [InlineData("Bluetooth", @"USB\VID_8087&PID_0026&REV_0002", "gigabyte,intel", "dell,intel")]
+    [InlineData("Display", @"PCI\VEN_10DE&DEV_2684&SUBSYS_16F110DE", "nvidia", "nvidia,dell")]
+    [InlineData("MEDIA", @"HDAUDIO\FUNC_01&VEN_10DE&DEV_00A6", "nvidia", "nvidia,dell")]
+    [InlineData("MEDIA", @"PCI\VEN_1102&DEV_0012&SUBSYS_00231102", "creative", "creative")]
+    [InlineData("Net", @"PCI\VEN_10EC&DEV_8125&SUBSYS_01231186", "dlink,realtek", "dlink,realtek")]
+    [InlineData(null, @"ACPI\VEN_INTC&DEV_1056", "gigabyte,intel", "dell,intel")]
+    [InlineData(null, @"ACPI\INTC1056", "gigabyte,intel", "dell,intel")]
+    public void Asks_the_right_makers_in_the_right_order(string? className, string id, string customPc, string laptop)
+    {
+        var part = Part(Device(id, className, "Someone"));
+
+        Assert.Equal(customPc, Ids(part, CustomPc));
+        Assert.Equal(laptop, Ids(part, Laptop));
+    }
+
+    [Theory]
+    [InlineData("G502 X PLUS", @"USB\VID_046D&PID_C547", "logitech")]
+    [InlineData("HyperX Cloud II", @"USB\VID_03F0&PID_0001", "hyperx")]
+    [InlineData("OfficeJet", @"USB\VID_03F0&PID_0002", "hp")]
+    [InlineData("Generic Monitor (LG TV SSCR2)", @"MONITOR\GSM82D7", "lg")]
+    [InlineData("Generic Monitor", @"MONITOR\BNQ8036", "benq")]
+    public void Plug_in_products_go_to_their_brand(string name, string id, string expected)
+    {
+        var device = Device(id, "Mouse", "Microsoft") with { ProductId = Guid.NewGuid(), ProductName = name };
+
+        Assert.Equal(expected, Ids(Part(device), CustomPc));
+        Assert.Equal(expected, Ids(Part(device), Laptop));
+    }
+
+    [Fact]
+    public async Task Working_parts_get_the_board_maker_first_and_the_chip_maker_too()
+    {
+        var checkedPart = await CheckAsync(
+            new SupportPageSource(), CustomPc, Device(@"PCI\VEN_10EC&DEV_8125&SUBSYS_E0001458", "Net", "Realtek"));
+
+        Assert.Equal(ResultKind.ManufacturerPage, checkedPart.Result.Kind);
+        Assert.Equal("Gigabyte", checkedPart.Result.Manufacturer);
+        Assert.Equal("Z690 AORUS ELITE AX", checkedPart.Result.LookFor);
+        Assert.Equal("Realtek", Assert.Single(checkedPart.OtherPages).Manufacturer);
+    }
+
+    [Fact]
+    public async Task None_available_needs_an_answer_from_every_maker()
+    {
+        var device = Device(@"PCI\VEN_10EC&DEV_8125&SUBSYS_E0001458", "Net", "Realtek");
+        var nothing = (Manufacturer m) => (SourceAnswer)new SourceAnswer.NothingOffered(m.Name);
+
+        var both = new FakeSource(nothing);
+        Assert.Equal(ResultKind.NoneAvailable, (await CheckAsync(both, CustomPc, device)).Result.Kind);
+        Assert.Equal(["gigabyte", "realtek"], both.Asked);
+
+        foreach (var failing in both.Asked)
+        {
+            var source = new FakeSource(m => m.Id == failing ? throw new HttpRequestException() : nothing(m));
+            var result = (await CheckAsync(source, CustomPc, device)).Result;
+
+            Assert.Equal(ResultKind.CouldNotCheck, result.Kind);
+            Assert.Equal(CheckFailure.SourceUnreachable, result.Failure);
+        }
+    }
+
+    [Fact]
+    public async Task Chip_makers_driver_is_used_when_the_board_maker_has_nothing()
+    {
+        var source = new FakeSource(m => m.Id == "gigabyte"
+            ? new SourceAnswer.NothingOffered(m.Name)
+            : new SourceAnswer.ProductPage(m.Name, m.PageFor(PartType.Audio)));
+
+        var result = (await CheckAsync(source, CustomPc, Device(@"PCI\VEN_10EC&DEV_8125", "Net", "Realtek"))).Result;
+
+        Assert.Equal(ResultKind.ManufacturerPage, result.Kind);
+        Assert.Equal("Realtek", result.Manufacturer);
+    }
+
+    [Fact]
+    public async Task A_failed_check_is_never_none_available_whatever_goes_wrong()
+    {
+        Exception[] problems =
+        [
+            new HttpRequestException(), new IOException(), new TaskCanceledException(), new JsonException(),
+            new InvalidDataException(), new FormatException(), new System.Xml.XmlException(), new UnofficialLinkException(),
+        ];
+        foreach (var problem in problems)
+        {
+            var result = (await CheckAsync(
+                new FakeSource(_ => throw problem), CustomPc, Device(@"PCI\VEN_10EC&DEV_8125", "Net", "Realtek"))).Result;
+
+            Assert.Equal(ResultKind.CouldNotCheck, result.Kind);
+            Assert.NotEqual(CheckFailure.Unknown, result.Failure);
+            Assert.NotNull(result.Page);
+        }
+    }
+
+    [Theory]
+    [InlineData("https://example.net/driver.exe", "https://www.nvidia.com/x")]
+    [InlineData("https://www.nvidia.com/x", "https://example.net/driver.exe")]
+    [InlineData("https://www.amd.com/x", "https://www.nvidia.com/x")]
+    public async Task Links_to_other_sites_are_never_shown(string page, string download)
+    {
+        var source = new FakeSource(m => new SourceAnswer.ExactDriver(m.Name, null, Link(page), Link(download)));
+
+        var result = (await CheckAsync(source, CustomPc, Device(@"PCI\VEN_10DE&DEV_2684", "Display", "NVIDIA"))).Result;
+
+        Assert.Equal(CheckFailure.UnofficialLink, result.Failure);
+        Assert.Null(result.Download);
+        Assert.Equal("www.nvidia.com", result.Page!.Uri.Host);
+    }
+
+    [Fact]
+    public async Task Unknown_and_unlisted_makers_say_so()
+    {
+        var product = Device(@"USB\VID_05E3&PID_0610", "Mouse", "Microsoft") with { ProductId = Guid.NewGuid() };
+        var unlisted = await CheckAsync(new SupportPageSource(), CustomPc, product);
+        Assert.Equal(CheckFailure.UnsupportedManufacturer, unlisted.Result.Failure);
+        Assert.Equal("Genesys Logic, Inc.", unlisted.Result.Manufacturer);
+
+        var unknown = await CheckAsync(
+            new SupportPageSource(), new ComputerInfo(), new Device("X\\1", "?", [], null) { ProblemCode = 28 });
+        Assert.Equal(CheckFailure.UnknownManufacturer, unknown.Result.Failure);
+    }
+
+    [Theory]
+    [InlineData("DiskDrive", "Microsoft", 0, true)]
+    [InlineData("HIDClass", "Microsoft", 0, true)]
+    [InlineData("DiskDrive", "Samsung", 0, false)]
+    [InlineData("DiskDrive", "Microsoft", 28, false)]
+    [InlineData("Display", "Microsoft", 0, false)]
+    [InlineData("Net", "Microsoft", 0, false)]
+    [InlineData("MEDIA", "Microsoft", 0, false)]
+    public async Task Knows_when_windows_own_driver_is_enough(string className, string provider, int problem, bool expected)
+    {
+        var device = Device(@"PCI\VEN_8086&DEV_1", className, provider) with { ProblemCode = problem };
+
+        var result = (await CheckAsync(new SupportPageSource(), CustomPc, device)).Result;
+
+        Assert.Equal(expected, result.Kind == ResultKind.ProvidedByWindows);
+    }
+
+    [Fact]
+    public void Chipset_entries_become_one_part_and_missing_ones_stay_separate()
+    {
+        var scan = new HardwareScan(CustomPc,
+        [
+            Device(@"PCI\VEN_1002&DEV_AB30", "System", "AMD"),
+            Device(@"PCI\VEN_8086&DEV_7AA3", "System", "INTEL"),
+            Device(@"PCI\VEN_8086&DEV_7AA4", "System", "INTEL"),
+            Device(@"PCI\VEN_8086&DEV_2723", null, null) with { Name = "Network Controller", ProblemCode = 28 },
+            Device(@"ACPI\VEN_INTC&DEV_1056", null, null) with { Name = "Unknown device", ProblemCode = 28 },
+            Device(@"SWD\X", "SoftwareDevice", "Microsoft"),
+        ]);
+
+        var parts = PartToCheck.From(scan);
+
+        Assert.Equal(3, parts.Count);
+        Assert.Equal("INTEL", parts[0].Device.Driver!.Provider);
+        Assert.Equal(3, parts[0].Devices.Count);
+        Assert.Equal("gigabyte,intel", Ids(parts[0], CustomPc));
+        Assert.StartsWith("Intel Corporation Wi-Fi 6 AX200", parts[1].Name, StringComparison.Ordinal);
+        Assert.Equal(@"Unknown device (ACPI\VEN_INTC&DEV_1056)", parts[2].Name);
+    }
+
+    [Fact]
+    public async Task Stopping_the_check_stops_it()
+    {
+        using var stop = new CancellationTokenSource();
+        var source = new FakeSource(_ =>
+        {
+            stop.Cancel();
+            throw new OperationCanceledException(stop.Token);
+        });
+        var checker = new DriverChecker(ManufacturerList.Default, source);
+        var scan = new HardwareScan(CustomPc, [Device(@"PCI\VEN_10DE&DEV_2684", "Display", "NVIDIA")]);
+
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(() => checker.CheckAsync(scan, stop.Token));
+    }
+
+    [Fact]
+    public void Each_of_the_seven_results_has_its_own_message()
+    {
+        var installed = new Device("X", "Part", [], new(Version("1.0"), "Maker", null));
+        var missing = new Device("X", "Part", [], null) { ProblemCode = 28 };
+        var page = Link("https://www.example.com/");
+        var messages = new Dictionary<string, string>
+        {
+            [Text(installed, new SourceAnswer.ExactDriver("Dell", Version("2.0"), page, page))] =
+                "Version 2.0 is available from Dell. You have version 1.0.",
+            [Text(missing, new SourceAnswer.ExactDriver("Dell", null, page, page))] =
+                "A driver is available from Dell. No driver is installed now.",
+            [Text(installed, new SourceAnswer.ExactDriver("Dell", Version("1.0"), page, page))] =
+                "You have the latest version that Dell lists.",
+            [Text(installed, new SourceAnswer.ProductPage("Dell", page))] =
+                "Dell lists the drivers for this product on its page. You have version 1.0.",
+            [Text(missing, new SourceAnswer.ProductPage("Dell", page, LookFor: "XPS"))] =
+                "Look for \"XPS\" on Dell's driver page. No driver is installed now.",
+            [Text(installed, new SourceAnswer.ProductPage("AMD", page, IsFinal: true))] =
+                "AMD no longer updates this product. This is its last driver. You have version 1.0.",
+            [Text(installed, new SourceAnswer.NothingOffered("Dell"))] =
+                "Dell does not offer a driver for this device on your version of Windows. Your current driver stays as it is.",
+            [Text(missing, new SourceAnswer.NothingOffered("Dell"))] =
+                "Dell does not offer a driver for this device on your version of Windows. No driver is installed now.",
+            [Text(installed, new SourceAnswer.BuiltIntoWindows())] =
+                "Uses a driver built into Windows. Nothing to download.",
+        };
+
+        Assert.All(messages, pair => Assert.Equal(pair.Value, pair.Key));
+        foreach (var reason in Enum.GetValues<CheckFailure>())
+        {
+            var text = Text(installed, new SourceAnswer.CheckFailed(reason, "Dell", page));
+            Assert.StartsWith("Could not check", text, StringComparison.Ordinal);
+            Assert.DoesNotContain("does not offer", text, StringComparison.Ordinal);
+        }
+
+        static string Text(Device device, SourceAnswer answer) => ResultText.For(DriverResult.From(device, answer));
+    }
+
+    private static string Ids(PartToCheck part, ComputerInfo computer) =>
+        string.Join(',', new DriverChecker(ManufacturerList.Default, new SupportPageSource())
+            .MakersFor(part, computer).Select(entry => entry.Maker.Known?.Id ?? "-"));
+
+    private static async Task<CheckedPart> CheckAsync(IDriverSource source, ComputerInfo computer, Device device) =>
+        Assert.Single(await new DriverChecker(ManufacturerList.Default, source).CheckAsync(new(computer, [device])));
+
+    private static PartToCheck Part(Device device) => Assert.Single(PartToCheck.From(new(new ComputerInfo(), [device])));
+
+    private static Device Device(string id, string? className, string? provider) =>
+        new($@"{id}\1", "Part", [id], provider is null ? null : new(Version("1.0"), provider, null)) { ClassName = className };
+
+    private static DriverVersion? Version(string text) => DriverVersion.TryParse(text, out var version) ? version : null;
+
+    private static HttpsLink Link(string text) =>
+        HttpsLink.TryCreate(text, out var link) ? link : throw new ArgumentException(text);
+
+    private sealed class FakeSource(Func<Manufacturer, SourceAnswer> answer) : IDriverSource
+    {
+        public List<string> Asked { get; } = [];
+
+        public Task<SourceAnswer> AskAsync(DriverQuestion question, CancellationToken cancellation)
+        {
+            Asked.Add(question.Manufacturer.Id);
+            return Task.FromResult(answer(question.Manufacturer));
+        }
+    }
+}

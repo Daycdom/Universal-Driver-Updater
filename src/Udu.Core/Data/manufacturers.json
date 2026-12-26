@@ -1,0 +1,584 @@
+[
+  {
+    "id": "acer",
+    "name": "Acer",
+    "domains": ["acer.com"],
+    "page": "https://www.acer.com/us-en/support/drivers-and-manuals",
+    "makesComputers": true,
+    "names": ["Acer", "Gateway", "Packard Bell"],
+    "codes": {
+      "pci": ["1025"],
+      "usb": ["0502"],
+      "monitor": ["ACR"]
+    }
+  },
+  {
+    "id": "asrock",
+    "name": "ASRock",
+    "domains": ["asrock.com"],
+    "page": "https://www.asrock.com/support/index.asp",
+    "makesComputers": true,
+    "names": ["ASRock"],
+    "codes": {
+      "pci": ["1849"],
+      "usb": ["26CE"]
+    }
+  },
+  {
+    "id": "asus",
+    "name": "ASUS",
+    "domains": ["asus.com"],
+    "page": "https://www.asus.com/support/download-center/",
+    "makesComputers": true,
+    "names": ["ASUS", "ASUSTeK"],
+    "codes": {
+      "pci": ["1043"],
+      "usb": ["0B05"],
+      "monitor": ["AUS", "ACI"]
+    }
+  },
+  {
+    "id": "biostar",
+    "name": "Biostar",
+    "domains": ["biostar.com.tw"],
+    "page": "https://www.biostar.com.tw/app/en/support/download.php",
+    "makesComputers": true,
+    "names": ["Biostar"],
+    "codes": {
+      "pci": ["1565"]
+    }
+  },
+  {
+    "id": "dell",
+    "name": "Dell",
+    "domains": ["dell.com"],
+    "page": "https://www.dell.com/support/home/en-us?app=drivers",
+    "makesComputers": true,
+    "names": ["Dell", "Alienware"],
+    "codes": {
+      "pci": ["1028"],
+      "usb": ["413C"],
+      "monitor": ["DEL"]
+    }
+  },
+  {
+    "id": "dynabook",
+    "name": "Dynabook (Toshiba)",
+    "domains": ["dynabook.com"],
+    "page": "https://support.dynabook.com/",
+    "makesComputers": true,
+    "names": ["Dynabook", "TOSHIBA"],
+    "codes": {
+      "pci": ["1179"]
+    }
+  },
+  {
+    "id": "framework",
+    "name": "Framework",
+    "domains": ["frame.work"],
+    "page": "https://knowledgebase.frame.work/bios-and-drivers-downloads-rJ3PaCexh",
+    "makesComputers": true,
+    "names": ["Framework"],
+    "codes": {
+      "pci": ["F111"],
+      "usb": ["32AC"]
+    }
+  },
+  {
+    "id": "gigabyte",
+    "name": "Gigabyte",
+    "domains": ["gigabyte.com"],
+    "page": "https://www.gigabyte.com/Support",
+    "makesComputers": true,
+    "names": ["Gigabyte", "GIGA-BYTE", "AORUS"],
+    "codes": {
+      "pci": ["1458"],
+      "usb": ["0414"],
+      "monitor": ["GBT"]
+    }
+  },
+  {
+    "id": "hp",
+    "name": "HP",
+    "domains": ["hp.com"],
+    "page": "https://support.hp.com/us-en/drivers",
+    "makesComputers": true,
+    "names": ["HP", "Hewlett-Packard"],
+    "codes": {
+      "pci": ["103C"],
+      "usb": ["03F0"],
+      "monitor": ["HWP", "HPN"]
+    }
+  },
+  {
+    "id": "huawei",
+    "name": "Huawei",
+    "domains": ["huawei.com"],
+    "page": "https://consumer.huawei.com/en/support/",
+    "makesComputers": true,
+    "names": ["Huawei"],
+    "codes": {
+      "usb": ["12D1"]
+    }
+  },
+  {
+    "id": "lenovo",
+    "name": "Lenovo",
+    "domains": ["lenovo.com"],
+    "page": "https://pcsupport.lenovo.com/us/en/",
+    "makesComputers": true,
+    "names": ["Lenovo"],
+    "codes": {
+      "pci": ["17AA"],
+      "usb": ["17EF"],
+      "monitor": ["LEN"]
+    }
+  },
+  {
+    "id": "lg",
+    "name": "LG",
+    "domains": ["lg.com"],
+    "page": "https://www.lg.com/us/support/software-firmware-drivers",
+    "makesComputers": true,
+    "names": ["LG", "LG Electronics"],
+    "codes": {
+      "pci": ["1854"],
+      "usb": ["043E"],
+      "monitor": ["GSM"]
+    }
+  },
+  {
+    "id": "msi",
+    "name": "MSI",
+    "domains": ["msi.com"],
+    "page": "https://www.msi.com/support/download",
+    "makesComputers": true,
+    "names": ["MSI", "Micro-Star"],
+    "codes": {
+      "pci": ["1462"],
+      "usb": ["0DB0", "1462"],
+      "monitor": ["MSI"]
+    }
+  },
+  {
+    "id": "microsoft",
+    "name": "Microsoft",
+    "domains": ["microsoft.com", "xbox.com"],
+    "page": "https://support.microsoft.com/en-us/surface/download-drivers-and-firmware-for-surface-09bb2e09-2a4b-cb69-0951-078a7739e120",
+    "makesComputers": true,
+    "names": ["Microsoft"],
+    "codes": {
+      "usb": ["045E"]
+    }
+  },
+  {
+    "id": "razer",
+    "name": "Razer",
+    "domains": ["razer.com"],
+    "page": "https://mysupport.razer.com/app/home",
+    "makesComputers": true,
+    "names": ["Razer"],
+    "codes": {
+      "pci": ["1A58"],
+      "usb": ["1532"]
+    }
+  },
+  {
+    "id": "samsung",
+    "name": "Samsung",
+    "domains": ["samsung.com"],
+    "page": "https://www.samsung.com/us/support/downloads/",
+    "makesComputers": true,
+    "names": ["Samsung"],
+    "codes": {
+      "pci": ["144D"],
+      "usb": ["04E8"],
+      "monitor": ["SAM"]
+    }
+  },
+  {
+    "id": "supermicro",
+    "name": "Supermicro",
+    "domains": ["supermicro.com"],
+    "page": "https://www.supermicro.com/support/resources/downloadcenter/",
+    "makesComputers": true,
+    "names": ["Supermicro"],
+    "codes": {
+      "pci": ["15D9"]
+    }
+  },
+  {
+    "id": "amd",
+    "makesChips": true,
+    "name": "AMD",
+    "domains": ["amd.com"],
+    "page": "https://www.amd.com/en/support/download/drivers.html",
+    "names": ["AMD", "Advanced Micro Devices", "ATI Technologies"],
+    "codes": {
+      "pci": ["1002", "1022"],
+      "acpi": ["AMDI", "AMD0"]
+    }
+  },
+  {
+    "id": "intel",
+    "makesChips": true,
+    "name": "Intel",
+    "domains": ["intel.com"],
+    "page": "https://www.intel.com/content/www/us/en/download-center/home.html",
+    "names": ["Intel"],
+    "codes": {
+      "pci": ["8086"],
+      "usb": ["8087"],
+      "acpi": ["INTC", "INT3", "INT0", "INTL"]
+    }
+  },
+  {
+    "id": "nvidia",
+    "makesChips": true,
+    "name": "NVIDIA",
+    "domains": ["nvidia.com"],
+    "page": "https://www.nvidia.com/en-us/drivers/",
+    "names": ["NVIDIA"],
+    "codes": {
+      "pci": ["10DE"],
+      "usb": ["0955"],
+      "acpi": ["NVDA"]
+    }
+  },
+  {
+    "id": "realtek",
+    "makesChips": true,
+    "name": "Realtek",
+    "domains": ["realtek.com"],
+    "page": "https://www.realtek.com/Download/Index?cate_id=194",
+    "pages": {
+      "Audio": "https://www.realtek.com/Download/List?cate_id=593",
+      "WiredInternet": "https://www.realtek.com/Download/List?cate_id=584"
+    },
+    "names": ["Realtek"],
+    "codes": {
+      "pci": ["10EC"],
+      "usb": ["0BDA"]
+    }
+  },
+  {
+    "id": "ftdi",
+    "makesChips": true,
+    "name": "FTDI",
+    "domains": ["ftdichip.com"],
+    "page": "https://ftdichip.com/drivers/",
+    "names": ["FTDI"],
+    "codes": {
+      "usb": ["0403"]
+    }
+  },
+  {
+    "id": "silabs",
+    "makesChips": true,
+    "name": "Silicon Labs",
+    "domains": ["silabs.com"],
+    "page": "https://www.silabs.com/developer-tools/usb-to-uart-bridge-vcp-drivers",
+    "names": ["Silicon Labs", "Silicon Laboratories"],
+    "codes": {
+      "usb": ["10C4"]
+    }
+  },
+  {
+    "id": "wch",
+    "makesChips": true,
+    "name": "WCH",
+    "domains": ["wch-ic.com", "wch.cn"],
+    "page": "https://www.wch-ic.com/downloads/category/30.html",
+    "names": ["WCH", "wch.cn"],
+    "codes": {
+      "usb": ["1A86"]
+    }
+  },
+  {
+    "id": "8bitdo",
+    "name": "8BitDo",
+    "domains": ["8bitdo.com"],
+    "page": "https://support.8bitdo.com/",
+    "names": ["8BitDo"],
+    "codes": {
+      "usb": ["2DC8"]
+    }
+  },
+  {
+    "id": "apple",
+    "name": "Apple",
+    "domains": ["apple.com"],
+    "page": "https://support.apple.com/downloads",
+    "names": ["Apple"],
+    "codes": {
+      "pci": ["106B"],
+      "usb": ["05AC"],
+      "monitor": ["APP"]
+    }
+  },
+  {
+    "id": "audeze",
+    "name": "Audeze",
+    "domains": ["audeze.com"],
+    "page": "https://www.audeze.com/pages/audeze-hq-software",
+    "names": ["Audeze"],
+    "codes": {
+      "usb": ["3329"]
+    }
+  },
+  {
+    "id": "behringer",
+    "name": "Behringer",
+    "domains": ["behringer.com"],
+    "page": "https://www.behringer.com/downloads.html",
+    "names": ["Behringer"],
+    "codes": {
+      "usb": ["1397"]
+    }
+  },
+  {
+    "id": "benq",
+    "name": "BenQ",
+    "domains": ["benq.com"],
+    "page": "https://www.benq.com/en-us/support/downloads-faq.html",
+    "names": ["BenQ", "ZOWIE"],
+    "codes": {
+      "usb": ["1AF3"],
+      "monitor": ["BNQ"]
+    }
+  },
+  {
+    "id": "brother",
+    "name": "Brother",
+    "domains": ["brother.com"],
+    "page": "https://support.brother.com/",
+    "names": ["Brother"],
+    "codes": {
+      "usb": ["04F9"]
+    }
+  },
+  {
+    "id": "canon",
+    "name": "Canon",
+    "domains": ["canon.com"],
+    "page": "https://www.usa.canon.com/support",
+    "names": ["Canon"],
+    "codes": {
+      "usb": ["04A9"]
+    }
+  },
+  {
+    "id": "coolermaster",
+    "name": "Cooler Master",
+    "domains": ["coolermaster.com"],
+    "page": "https://www.coolermaster.com/en-global/downloads/",
+    "names": ["Cooler Master"],
+    "codes": {
+      "usb": ["2516"]
+    }
+  },
+  {
+    "id": "corsair",
+    "name": "Corsair",
+    "domains": ["corsair.com"],
+    "page": "https://www.corsair.com/us/en/s/downloads",
+    "names": ["Corsair"],
+    "codes": {
+      "pci": ["1B1C"],
+      "usb": ["1B1C"]
+    }
+  },
+  {
+    "id": "creative",
+    "name": "Creative",
+    "domains": ["creative.com"],
+    "page": "https://support.creative.com/",
+    "names": ["Creative", "Creative Technology", "Creative Labs", "Sound Blaster"],
+    "codes": {
+      "pci": ["1102"],
+      "usb": ["041E"]
+    }
+  },
+  {
+    "id": "dlink",
+    "name": "D-Link",
+    "domains": ["dlink.com"],
+    "page": "https://support.dlink.com/",
+    "names": ["D-Link"],
+    "codes": {
+      "pci": ["1186"],
+      "usb": ["2001"]
+    }
+  },
+  {
+    "id": "elgato",
+    "name": "Elgato",
+    "domains": ["elgato.com"],
+    "page": "https://www.elgato.com/us/en/s/downloads",
+    "names": ["Elgato"],
+    "codes": {
+      "usb": ["0FD9"]
+    }
+  },
+  {
+    "id": "epson",
+    "name": "Epson",
+    "domains": ["epson.com"],
+    "page": "https://epson.com/Support/sl/s",
+    "names": ["Epson", "Seiko Epson"],
+    "codes": {
+      "usb": ["04B8"]
+    }
+  },
+  {
+    "id": "focusrite",
+    "name": "Focusrite",
+    "domains": ["focusrite.com"],
+    "page": "https://downloads.focusrite.com/focusrite",
+    "names": ["Focusrite"],
+    "codes": {
+      "usb": ["1235"]
+    }
+  },
+  {
+    "id": "huion",
+    "name": "Huion",
+    "domains": ["huion.com"],
+    "page": "https://www.huion.com/download/",
+    "names": ["Huion"],
+    "codes": {
+      "usb": ["256C"]
+    }
+  },
+  {
+    "id": "hyperx",
+    "name": "HyperX",
+    "domains": ["hyperx.com", "hp.com"],
+    "page": "https://hyperx.com/pages/ngenuity",
+    "names": ["HyperX"],
+    "codes": {
+      "usb": ["0951"]
+    }
+  },
+  {
+    "id": "jabra",
+    "name": "Jabra",
+    "domains": ["jabra.com"],
+    "page": "https://www.jabra.com/support",
+    "names": ["Jabra", "GN Netcom"],
+    "codes": {
+      "usb": ["0B0E"]
+    }
+  },
+  {
+    "id": "keychron",
+    "name": "Keychron",
+    "domains": ["keychron.com"],
+    "page": "https://www.keychron.com/pages/firmware-and-json-files-of-the-keychron-qmk-k-pro-and-q-series-keyboards",
+    "names": ["Keychron"],
+    "codes": {
+      "usb": ["3434"]
+    }
+  },
+  {
+    "id": "logitech",
+    "name": "Logitech",
+    "domains": ["logitech.com", "logi.com", "logitechg.com"],
+    "page": "https://support.logi.com/hc/en-us/categories/360001702893-Downloads",
+    "names": ["Logitech", "Logicool", "Blue Microphones"],
+    "codes": {
+      "usb": ["046D", "B58E"]
+    }
+  },
+  {
+    "id": "netgear",
+    "name": "NETGEAR",
+    "domains": ["netgear.com"],
+    "page": "https://www.netgear.com/support/download/",
+    "names": ["NETGEAR"],
+    "codes": {
+      "usb": ["0846"]
+    }
+  },
+  {
+    "id": "rode",
+    "name": "RODE",
+    "domains": ["rode.com"],
+    "page": "https://rode.com/en/software",
+    "names": ["RODE"],
+    "codes": {
+      "usb": ["19F7"]
+    }
+  },
+  {
+    "id": "sony",
+    "name": "Sony",
+    "domains": ["sony.com"],
+    "page": "https://www.sony.com/electronics/support",
+    "names": ["Sony"],
+    "codes": {
+      "usb": ["054C"],
+      "monitor": ["SNY"]
+    }
+  },
+  {
+    "id": "steelseries",
+    "name": "SteelSeries",
+    "domains": ["steelseries.com"],
+    "page": "https://steelseries.com/gg",
+    "names": ["SteelSeries"],
+    "codes": {
+      "usb": ["1038"]
+    }
+  },
+  {
+    "id": "thrustmaster",
+    "name": "Thrustmaster",
+    "domains": ["thrustmaster.com"],
+    "page": "https://support.thrustmaster.com/en/",
+    "names": ["Thrustmaster"],
+    "codes": {
+      "usb": ["044F"]
+    }
+  },
+  {
+    "id": "tplink",
+    "name": "TP-Link",
+    "domains": ["tp-link.com"],
+    "page": "https://www.tp-link.com/us/support/download/",
+    "names": ["TP-Link"],
+    "codes": {
+      "usb": ["2357"]
+    }
+  },
+  {
+    "id": "turtlebeach",
+    "name": "Turtle Beach",
+    "domains": ["turtlebeach.com"],
+    "page": "https://support.turtlebeach.com/",
+    "names": ["Turtle Beach", "ROCCAT"],
+    "codes": {
+      "usb": ["10F5", "1E7D"]
+    }
+  },
+  {
+    "id": "wacom",
+    "name": "Wacom",
+    "domains": ["wacom.com"],
+    "page": "https://www.wacom.com/en-us/support/product-support/drivers",
+    "names": ["Wacom"],
+    "codes": {
+      "usb": ["056A"]
+    }
+  },
+  {
+    "id": "wooting",
+    "name": "Wooting",
+    "domains": ["wooting.io"],
+    "page": "https://wooting.io/wootility",
+    "names": ["Wooting"],
+    "codes": {
+      "usb": ["31E3"]
+    }
+  }
+]

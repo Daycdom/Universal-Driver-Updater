@@ -36,6 +36,9 @@ public sealed record ComputerInfo
 
     public string? Processor { get => _processor; init => _processor = Real(value); }
 
+    /// <summary>True for a laptop or tablet. Null when the PC does not say.</summary>
+    public bool? IsPortable { get; init; }
+
     /// <summary>The full Windows version, such as 10.0.26100.0.</summary>
     public string? WindowsVersion { get; init; }
 

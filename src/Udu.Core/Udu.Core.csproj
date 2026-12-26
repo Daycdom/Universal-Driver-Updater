@@ -1,4 +1,9 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
 
+  <ItemGroup>
+    <EmbeddedResource Include="Data\*.gz" LogicalName="%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Data\manufacturers.json" LogicalName="manufacturers.json" />
+  </ItemGroup>
+
 </Project>

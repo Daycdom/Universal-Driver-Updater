@@ -20,8 +20,15 @@ public abstract record SourceAnswer
         string Manufacturer, DriverVersion? Version, HttpsLink Page, HttpsLink Download, bool IsFinal = false)
         : SourceAnswer;
 
-    /// <summary>The official source was reached and has a driver page for the product.</summary>
-    public sealed record ProductPage(string Manufacturer, HttpsLink Page, bool IsFinal = false) : SourceAnswer;
+    /// <summary>The manufacturer has a driver page for the user to look at.</summary>
+    /// <param name="Manufacturer">The manufacturer's name.</param>
+    /// <param name="Page">The page to open.</param>
+    /// <param name="IsFinal">True when the manufacturer has said that no more drivers are coming.</param>
+    /// <param name="LookFor">
+    /// What to look for on the page. Null when the page is already the one for this exact product.
+    /// </param>
+    public sealed record ProductPage(
+        string Manufacturer, HttpsLink Page, bool IsFinal = false, string? LookFor = null) : SourceAnswer;
 
     /// <summary>The official source was reached and offers no driver for this device.</summary>
     public sealed record NothingOffered(string Manufacturer) : SourceAnswer;
@@ -54,4 +61,7 @@ public enum CheckFailure
 
     /// <summary>The source replied with something that could not be read.</summary>
     UnreadableResponse,
+
+    /// <summary>The source gave a link that does not lead to one of the manufacturer's own sites.</summary>
+    UnofficialLink,
 }

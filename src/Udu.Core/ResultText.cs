@@ -1,0 +1,48 @@
+namespace Udu.Core;
+
+/// <summary>The sentence a user reads for each result.</summary>
+public static class ResultText
+{
+    public static string For(DriverResult result)
+    {
+        ArgumentNullException.ThrowIfNull(result);
+
+        var maker = DisplayText.Clean(result.Manufacturer) is { Length: > 0 } name ? name : "the manufacturer";
+        var installed = result.Device.Driver?.Version is { } version
+            ? $"You have version {version}."
+            : result.Device.IsMissingDriver ? "No driver is installed now." : "";
+        return (result.Kind switch
+        {
+            ResultKind.UpdateAvailable => result.OfferedVersion is { } offered
+                ? $"Version {offered} is available from {maker}. {installed}"
+                : $"A driver is available from {maker}. {installed}",
+            ResultKind.UpToDate => $"You have the latest version that {maker} lists.",
+            ResultKind.ManufacturerPage => result.LookFor is { } product
+                ? $"Look for \"{DisplayText.Clean(product)}\" on {maker}'s driver page. {installed}"
+                : $"{Capital(maker)} lists the drivers for this product on its page. {installed}",
+            ResultKind.FinalVersion =>
+                $"{Capital(maker)} no longer updates this product. This is its last driver. {installed}",
+            ResultKind.NoneAvailable =>
+                $"{Capital(maker)} does not offer a driver for this device on your version of Windows. "
+                + (result.Device.IsMissingDriver ? installed : "Your current driver stays as it is."),
+            ResultKind.ProvidedByWindows => "Uses a driver built into Windows. Nothing to download.",
+            _ => Failure(result, maker),
+        }).Trim();
+    }
+
+    private static string Failure(DriverResult result, string maker) => result.Failure switch
+    {
+        CheckFailure.UnknownManufacturer => "Could not check: this device does not say who made it.",
+        CheckFailure.UnsupportedManufacturer =>
+            $"Could not check: this was made by {maker}, whose official site is not in our list yet.",
+        CheckFailure.SourceUnreachable =>
+            $"Could not check: {maker}'s site did not respond. Check your connection and try again.",
+        CheckFailure.UnreadableResponse =>
+            $"Could not check: {maker}'s site replied in a way this program does not understand.",
+        CheckFailure.UnofficialLink =>
+            $"Could not check: {maker}'s site pointed to a different company's site, so the link was blocked.",
+        _ => "Could not check.",
+    } + (result.Page is null ? "" : " You can look on its support page.");
+
+    private static string Capital(string text) => char.ToUpperInvariant(text[0]) + text[1..];
+}

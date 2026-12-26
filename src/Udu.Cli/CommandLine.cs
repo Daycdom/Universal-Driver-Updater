@@ -15,6 +15,9 @@ internal sealed class CommandLine(TextWriter output, TextWriter error, Func<Hard
           udu scan --all           Also list software and standard Windows entries
           udu scan --save <file>   Also save the scan, without serial numbers or personal names
           udu scan --from <file>   Show a saved scan instead of this PC
+          udu check                Find the manufacturer's driver page for each part
+          udu check --all          Also list parts that use a driver built into Windows
+          udu check --from <file>  Check a saved scan instead of this PC
           udu --version            Show the version
           udu --help               Show this help
         """;
@@ -32,15 +35,15 @@ internal sealed class CommandLine(TextWriter output, TextWriter error, Func<Hard
                     .GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion);
                 return 0;
 
-            case ["scan", .. var options]:
-                return Scan(options);
+            case ["scan" or "check", .. var options]:
+                return Scan(options, check: args[0] == "check");
 
             default:
                 return WrongUsage($"Unknown command: {string.Join(' ', args)}");
         }
     }
 
-    private int Scan(string[] options)
+    private int Scan(string[] options, bool check)
     {
         var all = false;
         string? from = null;
@@ -55,10 +58,11 @@ internal sealed class CommandLine(TextWriter output, TextWriter error, Func<Hard
                 case "--from" when i + 1 < options.Length:
                     from = options[++i];
                     break;
-                case "--save" when i + 1 < options.Length:
+                case "--save" when !check && i + 1 < options.Length:
                     save = options[++i];
                     break;
-                case "--from" or "--save":
+                case "--from":
+                case "--save" when !check:
                     return WrongUsage($"{options[i]} needs a file name.");
                 default:
                     return WrongUsage($"Unknown option: {options[i]}");
@@ -68,6 +72,13 @@ internal sealed class CommandLine(TextWriter output, TextWriter error, Func<Hard
         try
         {
             var scan = from is null ? scanThisPc() : ScanFile.Read(File.ReadAllText(from));
+            if (check)
+            {
+                var checker = new DriverChecker(ManufacturerList.Default, new SupportPageSource());
+                CheckReport.Write(output, checker.CheckAsync(scan).GetAwaiter().GetResult(), all);
+                return 0;
+            }
+
             ScanReport.Write(output, scan, all);
             if (save is not null)
             {

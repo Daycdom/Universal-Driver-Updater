@@ -3,11 +3,25 @@ name: Build and test
 on:
   push:
   pull_request:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
+  links:
+    name: Test every manufacturer link
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet test tests/Udu.Online.Tests --configuration Release --logger "console;verbosity=normal"
+
   windows:
     runs-on: windows-latest
     timeout-minutes: 20
@@ -41,6 +55,11 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw "The scan failed" }
           & $udu scan --from scan.json | Out-Null
           if ($LASTEXITCODE -ne 0) { throw "The saved scan could not be read" }
+      - name: Check this machine's drivers
+        shell: pwsh
+        run: |
+          & "src/Udu.Cli/bin/Release/net10.0-windows/udu.exe" check --all --from scan.json
+          if ($LASTEXITCODE -ne 0) { throw "The check failed" }
       - name: Scan again as a user without administrator rights
         shell: pwsh
         run: |
