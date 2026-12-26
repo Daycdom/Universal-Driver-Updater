@@ -1,0 +1,21 @@
+# Sprint 9 test report: Release
+
+Date: 2026-12-26. Result: **ready for approval**. Version 1.0 has not been published.
+
+## Stories
+
+| Story | Result |
+| --- | --- |
+| One download | One file of about 66 MB. It started, checked the PC and closed on Windows Server 2022 and 2025 with .NET hidden, and on a Windows 11 desktop that does not have the version of .NET the app uses. There the window appeared in under a second |
+| Code signing | Open. The file is not signed, so Windows can warn people who download it |
+| User guide and privacy note | Written. The note lists each site that is contacted during a check and what it can learn |
+| Trials on real PCs | One of three: the custom-built desktop. A laptop and an older PC are still to do |
+| Publish version 1.0 | Waits for approval |
+
+## Not tested
+
+- Windows 10 itself. Windows Server 2022 is closely related to it, but not the same
+- A copy downloaded with a browser, where Windows shows its warning
+- Any laptop, and any real PC from the makers named in the release notes
+- A real driver installer opened from the app
+- A screen reader

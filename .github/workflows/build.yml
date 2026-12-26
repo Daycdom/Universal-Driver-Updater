@@ -159,6 +159,8 @@ jobs:
         with:
           name: package
           path: package
+      - name: Check that the tag matches the version
+        run: grep -F "<Version>${GITHUB_REF_NAME#v}</Version>" Directory.Build.props
       - name: Publish the release
         run: gh release create "$GITHUB_REF_NAME" package/* --verify-tag --title "Universal Driver Updater ${GITHUB_REF_NAME#v}" --notes-file "docs/release-notes/$GITHUB_REF_NAME.md"
         env:

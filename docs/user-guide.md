@@ -8,6 +8,12 @@
 2. Open it. It runs on 64-bit Windows 10 and 11 and needs no administrator rights.
 3. Press **Check my PC**.
 
+The app has no digital signature yet, so Windows may say **Windows protected your PC** when you first open it. If you
+downloaded it from the page above, choose **More info**, then **Run anyway**. Do not do that for a copy from anywhere
+else. To be sure that the file is complete and unchanged, run `Get-FileHash UniversalDriverUpdater.exe` in PowerShell and
+compare the result with `SHA256.txt` on the release page. On PCs with Smart App Control, Windows 11 can block unsigned
+apps completely.
+
 To remove it, delete the file, and the folder `%LOCALAPPDATA%\UniversalDriverUpdater` if you like.
 
 ## Read the results
