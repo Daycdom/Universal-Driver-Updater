@@ -110,7 +110,8 @@ jobs:
       - name: Package
         shell: pwsh
         run: |
-          dotnet publish src/Udu.App -p:PublishProfile=Package --output published
+          # A missing profile is only a warning, and would give an app that needs .NET.
+          dotnet publish src/Udu.App -p:PublishProfile=Package --output published -warnaserror:NETSDK1198
           if ($LASTEXITCODE -ne 0) { throw "Packaging failed" }
           New-Item package -ItemType Directory | Out-Null
           Move-Item published/Udu.App.exe package/UniversalDriverUpdater.exe
