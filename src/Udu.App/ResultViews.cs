@@ -35,6 +35,11 @@ public sealed class PartView
             links.Add(new LinkView("Open", page, Name));
         }
 
+        if (part.Search is { } search)
+        {
+            links.Insert(part.IsGeneralPage ? 0 : links.Count, new LinkView("Find", search.Link, Name, search.Site));
+        }
+
         links.AddRange(part.OtherPages.Select(other => new LinkView("Also open", other.Page, Name)));
         Links = links;
     }
@@ -49,12 +54,17 @@ public sealed class PartView
 }
 
 /// <summary>A button that opens a manufacturer's site. It always shows which one.</summary>
-public sealed class LinkView(string action, HttpsLink link, string part)
+public sealed class LinkView(string action, HttpsLink link, string part, string? site = null)
 {
     public HttpsLink Link { get; } = link;
 
     /// <summary>What the button shows. IdnHost shows look-alike letters for what they are.</summary>
-    public string Text { get; } = action == "Download" ? $"Download from {link.Uri.IdnHost}" : $"{action} {link.Uri.IdnHost}";
+    public string Text { get; } = action switch
+    {
+        "Download" => $"Download now from {link.Uri.IdnHost}",
+        "Find" => $"Find its page on {site} (through {link.Uri.IdnHost})",
+        _ => $"{action} {link.Uri.IdnHost}",
+    };
 
     /// <summary>What a screen reader says, because the button alone does not tell which part it is for.</summary>
     public string FullText => $"{Text} for {part}";

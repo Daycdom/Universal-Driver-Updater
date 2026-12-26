@@ -32,7 +32,13 @@ public interface IDriverSource
 }
 
 /// <summary>The result for one part, with other official pages worth a look.</summary>
-public sealed record CheckedPart(PartToCheck Part, DriverResult Result, IReadOnlyList<OfficialPage> OtherPages);
+/// <param name="Part">What was checked.</param>
+/// <param name="Result">What was found.</param>
+/// <param name="OtherPages">Other official pages.</param>
+/// <param name="Search">Finds the product's own page, when its address is not known for certain.</param>
+/// <param name="IsGeneralPage">True when the result's page is not about this product, so the search is the better start.</param>
+public sealed record CheckedPart(
+    PartToCheck Part, DriverResult Result, IReadOnlyList<OfficialPage> OtherPages, ProductSearch? Search = null, bool IsGeneralPage = false);
 
 public sealed record OfficialPage(string Manufacturer, HttpsLink Page);
 
@@ -136,6 +142,12 @@ public sealed class DriverChecker(ManufacturerList manufacturers, IDriverSource 
                     otherPages.Insert(0, PageOf(best)!);
                     best = answer;
                     break;
+                case SourceAnswer.ProductPage { Name: not null } when best is SourceAnswer.ProductPage { Name: null }
+                    && computer.IsPortable == false:
+                    // The same goes for the page of one driver. Laptop makers customise theirs, so there the laptop's page stays first.
+                    otherPages.Insert(0, PageOf(best)!);
+                    best = answer;
+                    break;
                 default:
                     if (best is not null && PageOf(answer) is { } page)
                     {
@@ -149,7 +161,11 @@ public sealed class DriverChecker(ManufacturerList manufacturers, IDriverSource 
 
         // One failed check is enough to make "none available" unproven, so a failure outranks it.
         var final = best ?? failure ?? nothing ?? new SourceAnswer.CheckFailed(CheckFailure.UnknownManufacturer);
-        return new CheckedPart(part, DriverResult.From(part.Device, final), otherPages);
+        var result = DriverResult.From(part.Device, final);
+        var asked = makers.Select(entry => entry.Maker.Known).FirstOrDefault(maker => maker?.Name == result.Manufacturer);
+        return new CheckedPart(
+            part, result, otherPages, asked is null ? null : ProductSearch.For(asked, result.LookFor),
+            asked is not null && result.Page == asked.PageFor(subject.Type));
     }
 
     private async Task<SourceAnswer> AskAsync(

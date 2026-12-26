@@ -38,10 +38,10 @@ public class MainViewModelTests
         Assert.All(links, link =>
         {
             Assert.StartsWith("https://", link.Address, StringComparison.Ordinal);
-            Assert.EndsWith(" " + link.Link.Uri.IdnHost, link.Text, StringComparison.Ordinal);
+            Assert.EndsWith(" " + link.Link.Uri.IdnHost, link.Text.TrimEnd(')').Replace('(', ' '), StringComparison.Ordinal);
             Assert.StartsWith(link.Text + " for ", link.FullText, StringComparison.Ordinal);
         });
-        Assert.Contains(links, link => link.Text == "Download from downloads.dell.com");
+        Assert.Contains(links, link => link.Text == "Download now from downloads.dell.com");
     }
 
     [Fact]

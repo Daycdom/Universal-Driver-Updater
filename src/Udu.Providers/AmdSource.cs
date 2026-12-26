@@ -49,7 +49,7 @@ public sealed class AmdSource(OfficialSiteClient client) : IDriverSource
             || (part.Device.Driver is not null && installed is null))
         {
             return new SourceAnswer.ProductPage(
-                maker.Name, product.Page, offer.IsFinal, isGraphics ? null : ChipsetPackage, installed);
+                maker.Name, product.Page, offer.IsFinal, Installed: installed, Name: isGraphics ? null : ChipsetPackage);
         }
 
         // AMD refuses downloads that do not start from its page, so there is no direct link.

@@ -50,6 +50,10 @@ public class LiveScanTests
     }
 
     [Fact]
+    public void Only_usb_devices_have_a_usb_port() =>
+        Assert.All(Scan.Devices.Where(device => device.UsbPort is not null), device => Assert.StartsWith("USB", device.Bus, StringComparison.Ordinal));
+
+    [Fact]
     public void Reports_the_same_problems_as_device_manager()
     {
         var expected = Rows("SELECT PNPDeviceID, ConfigManagerErrorCode FROM Win32_PnPEntity WHERE Present = TRUE")

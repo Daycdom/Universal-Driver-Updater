@@ -24,18 +24,27 @@ public static class ResultText
                 ? product == SourceAnswer.ModelOnLabel
                     ? $"Find the model name on its label, then look for it on {maker}'s driver page. {installed}"
                     : $"Look for \"{DisplayText.Clean(product)}\" on {maker}'s driver page. {installed}"
-                : $"{Capital(maker)} lists the drivers for this product on its page. {installed}",
+                : driver.Length > 0
+                    ? $"Download \"{DisplayText.Clean(result.DriverName)}\" from {maker}'s page for it. {installed}"
+                    : $"{Capital(maker)} lists the drivers for this product on its page. {installed}",
             ResultKind.FinalVersion =>
                 $"{Capital(maker)} no longer updates this product. This is its last driver. {installed}",
             ResultKind.NoneAvailable =>
                 $"{Capital(maker)} does not offer a driver for this device on your version of Windows. "
                 + (result.Device.IsMissingDriver ? installed : "Your current driver stays as it is."),
+            ResultKind.ProvidedByWindows when result.Device.HasProblem => "Uses a driver built into Windows.",
             ResultKind.ProvidedByWindows => "Uses a driver built into Windows. Nothing to download.",
             _ => Failure(result, maker),
-        }).Trim() + (result.Device.HasProblem
-            ? $" Windows reports that it is not working (code {result.Device.ProblemCode}). Unplug it and plug it in again, or restart the PC."
-            : "");
+        }).Trim() + (result.Device.HasProblem ? Problem(result.Device) : "");
     }
+
+    private static string Problem(Device device) => device.ProblemCode == Device.WaitsForAnother
+        ? $" Windows reports that it is waiting for another device (code {device.ProblemCode}). Missing drivers for other parts can cause this."
+        : $" Windows reports that it is not working (code {device.ProblemCode}). "
+            + (device.ProductId is null ? "Restart the PC." : "Unplug it and plug it in again, or restart the PC.")
+            + (device.UsbPort is { } socket
+                ? $" It is in port {socket.Port} of USB hub {socket.Hub}. These are Windows' own numbers, and are not marked on the PC."
+                : "");
 
     private static string Failure(DriverResult result, string maker) => result.Failure switch
     {

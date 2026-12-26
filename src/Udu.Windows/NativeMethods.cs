@@ -45,6 +45,7 @@ internal readonly struct PropertyKey(string category, uint id)
     public static readonly PropertyKey ClassName = new(Basic, 9);
     public static readonly PropertyKey DriverKey = new(Basic, 11);
     public static readonly PropertyKey FriendlyName = new(Basic, 14);
+    public static readonly PropertyKey Location = new(Basic, 15);
     public static readonly PropertyKey DriverDate = new(Driver, 2);
     public static readonly PropertyKey DriverVersion = new(Driver, 3);
     public static readonly PropertyKey DriverProvider = new(Driver, 9);

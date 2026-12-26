@@ -38,8 +38,12 @@ public abstract record SourceAnswer
     /// <param name="Installed">
     /// The installed version in the manufacturer's own numbering, when that differs from Windows' numbering.
     /// </param>
+    /// <param name="Name">
+    /// The driver's name, when the page is the download page of the one driver that this part needs.
+    /// </param>
     public sealed record ProductPage(
-        string Manufacturer, HttpsLink Page, bool IsFinal = false, string? LookFor = null, DriverVersion? Installed = null)
+        string Manufacturer, HttpsLink Page, bool IsFinal = false, string? LookFor = null, DriverVersion? Installed = null,
+        string? Name = null)
         : SourceAnswer;
 
     /// <summary>The official source was reached and offers no driver for this device.</summary>

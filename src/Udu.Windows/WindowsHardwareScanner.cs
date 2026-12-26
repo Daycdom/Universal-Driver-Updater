@@ -65,6 +65,7 @@ public static class WindowsHardwareScanner
             Medium = string.Equals(className, "Net", StringComparison.OrdinalIgnoreCase)
                 ? ReadMedium(driverKey)
                 : NetworkMedium.Unknown,
+            UsbPort = UsbPort.Parse(Read(handle, PropertyKey.Location).AsString()),
             ProductId = productId == ThisPc || productId == Guid.Empty ? null : productId,
         };
         return (device, Read(handle, PropertyKey.Parent).AsString());

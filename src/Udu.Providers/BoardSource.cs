@@ -3,11 +3,12 @@ using Udu.Core;
 
 namespace Udu.Providers;
 
-/// <summary>Leads to a motherboard's own driver page at ASUS, MSI or ASRock. Uses no network.</summary>
+/// <summary>Leads to a motherboard's own driver page at ASUS, MSI, ASRock or Gigabyte. Uses no network.</summary>
 /// <remarks>
-/// These makers' terms do not allow programs to gather data from their sites, so the address is made from the
+/// The terms of ASUS, MSI and ASRock do not allow programs to gather data from their sites, so the address is made from the
 /// board's name and is not checked. The name is always shown too, for a board whose page has another address.
-/// Gigabyte is not here: its addresses contain the board's revision, which most boards do not report.
+/// Gigabyte's addresses contain the board's revision, which most boards do not report. Only for the chipsets below does
+/// one page cover all revisions. Other Gigabyte boards are found with a search.
 /// </remarks>
 public sealed partial class BoardSource : IDriverSource
 {
@@ -35,9 +36,12 @@ public sealed partial class BoardSource : IDriverSource
         ("asus", true) => $"https://www.asus.com/supportonly/{Uri.EscapeDataString(board)}/helpdesk_download/",
         ("asrock", true) => $"https://www.asrock.com/support/index.asp?Model={Uri.EscapeDataString(board)}",
 
+        ("gigabyte", true) when OnePageForAllRevisions().IsMatch(board) =>
+            $"https://www.gigabyte.com/Motherboard/{NotInAddress().Replace(board, "-").Trim('-')}-rev-1x/support",
+
         // MSI laptops report only an internal number, such as MS-1562.
         ("msi", true) when !board.StartsWith("MS-", StringComparison.OrdinalIgnoreCase) && !board.Contains('/', StringComparison.Ordinal) =>
-            $"https://www.msi.com/Motherboard/{NotInMsiAddress().Replace(board, "-").Trim('-')}/support",
+            $"https://www.msi.com/Motherboard/{NotInAddress().Replace(board, "-").Trim('-')}/support",
         _ => null,
     };
 
@@ -48,6 +52,9 @@ public sealed partial class BoardSource : IDriverSource
     [GeneratedRegex(@"^[A-Z0-9][A-Z0-9 +()/._-]{1,60}$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
     private static partial Regex BoardName();
 
+    [GeneratedRegex(@"^(?:Z690|B760|X870|B850)", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
+    private static partial Regex OnePageForAllRevisions();
+
     [GeneratedRegex(@"[^A-Z0-9+.]+", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
-    private static partial Regex NotInMsiAddress();
+    private static partial Regex NotInAddress();
 }

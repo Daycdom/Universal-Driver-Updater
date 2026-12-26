@@ -68,7 +68,7 @@ public sealed class CommandLineTests : IDisposable
         Assert.Contains("NVIDIA GeForce (Graphics)\n", text, StringComparison.Ordinal);
         Assert.Contains("G502 Gaming Mouse (Mouse)\n    Look for \"G502 Gaming Mouse\" on Logitech's", text, StringComparison.Ordinal);
         Assert.True(
-            text.IndexOf("No driver installed", StringComparison.Ordinal) < text.IndexOf("Built-in parts", StringComparison.Ordinal));
+            text.IndexOf("No driver installed", StringComparison.Ordinal) < text.IndexOf("Look on the manufacturer's page", StringComparison.Ordinal));
         Assert.Contains("4 parts checked.", text, StringComparison.Ordinal);
     }
 

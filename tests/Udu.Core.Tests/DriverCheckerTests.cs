@@ -310,12 +310,30 @@ public class DriverCheckerTests
     }
 
     [Fact]
+    public async Task One_waiting_chipset_entry_does_not_make_the_processor_look_broken()
+    {
+        var scan = new HardwareScan(CustomPc,
+        [
+            Device(@"PCI\VEN_8086&DEV_7AA3", "System", "INTEL"),
+            Device(@"ACPI\INTC1099", "System", "Microsoft") with { Name = "Resource Hub proxy device", ProblemCode = 51 },
+        ]);
+
+        var results = await new DriverChecker(ManufacturerList.Default, new SupportPageSource()).CheckAsync(scan);
+
+        Assert.Equal(["13th Gen Intel(R) Core(TM) i5 and chipset", "Resource Hub proxy device"], results.Select(part => part.Part.Name));
+        Assert.Equal([false, true], results.Select(part => part.Part.HasProblem));
+        Assert.Contains("waiting for another device (code 51)", ResultText.For(results[1].Result), StringComparison.Ordinal);
+    }
+
+    [Fact]
     public async Task Alienware_usb_devices_go_to_dell()
     {
         var device = Device(@"USB\VID_187C&PID_100E", "HIDClass", "Microsoft") with { Name = "HID Device", ProductId = Guid.NewGuid() };
 
-        var result = (await CheckAsync(new SupportPageSource(), CustomPc, device)).Result;
+        var part = await CheckAsync(new SupportPageSource(), CustomPc, device);
+        var result = part.Result;
 
+        Assert.StartsWith("HID Device from Alienware", part.Part.Name, StringComparison.Ordinal);
         Assert.Equal("Dell", result.Manufacturer);
         Assert.Equal(
             "Find the model name on its label, then look for it on Dell's driver page. It uses a driver built into Windows now.",
@@ -363,13 +381,16 @@ public class DriverCheckerTests
     [Fact]
     public async Task A_device_that_does_not_work_is_never_reported_as_fine()
     {
-        var broken = Device(@"USB\VID_0000&PID_0003", "USB", "Microsoft") with { ProductId = Guid.NewGuid(), ProblemCode = 43 };
+        var broken = Device(@"USB\VID_0000&PID_0003", "USB", "Microsoft") with { ProductId = Guid.NewGuid(), ProblemCode = 43, UsbPort = new(8, 1) };
 
         var part = await CheckAsync(new SupportPageSource(), CustomPc, broken);
 
         Assert.True(part.Part.HasProblem);
         Assert.False(part.Part.IsMissingDriver);
         Assert.Contains("not working (code 43)", ResultText.For(part.Result), StringComparison.Ordinal);
+        Assert.DoesNotContain("Nothing to download", ResultText.For(part.Result), StringComparison.Ordinal);
+
+        Assert.Contains("port 8 of USB hub 1", ResultText.For(part.Result), StringComparison.Ordinal);
 
         var disabled = await CheckAsync(new SupportPageSource(), CustomPc, broken with { ProblemCode = Udu.Core.Device.Disabled });
         Assert.False(disabled.Part.HasProblem);

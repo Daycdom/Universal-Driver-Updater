@@ -17,6 +17,9 @@ public sealed record Device(
     /// <summary>Windows' code for "this device is disabled".</summary>
     public const int Disabled = 22;
 
+    /// <summary>Windows' code for "this device is waiting for another device to start".</summary>
+    public const int WaitsForAnother = 51;
+
     /// <summary>Broader IDs that a generic driver can match.</summary>
     public IReadOnlyList<string> CompatibleIds { get; init; } = [];
 
@@ -39,6 +42,9 @@ public sealed record Device(
     /// Shared by all entries that belong to one physical plug-in product. Null for parts of the PC itself.
     /// </summary>
     public Guid? ProductId { get; init; }
+
+    /// <summary>The socket, for a USB device.</summary>
+    public UsbPort? UsbPort { get; init; }
 
     /// <summary>True when a program created this device, so there is no hardware behind it.</summary>
     public bool IsVirtual { get; init; }

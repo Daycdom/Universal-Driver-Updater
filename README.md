@@ -44,15 +44,19 @@ may have chosen, such as a phone's name, are left out.
 
 `udu check` shows, for each part and plug-in device, where the manufacturer offers its drivers. Parts built into
 the PC go to the PC or motherboard maker first, then to the maker of the chip. Every link leads to a manufacturer's
-own site. The full list is in [`manufacturers.json`](src/Udu.Core/Data/manufacturers.json).
+own site, except the search described below. The full list is in [`manufacturers.json`](src/Udu.Core/Data/manufacturers.json).
 
 What it can tell you about graphics drivers:
 
 | Maker | Result |
 | --- | --- |
 | AMD | The page for your exact product, whether a newer version exists, and whether AMD has stopped updating it |
-| Intel | The page for your generation of graphics, and whether Intel has stopped updating it |
+| Intel | The download page for your generation of graphics, and whether Intel has stopped updating it |
 | NVIDIA | The driver page and your version in NVIDIA's numbering. NVIDIA's terms do not allow programs to look up more |
+
+When the address of a product's own page cannot be worked out, there is also a link that searches for the product on
+the manufacturer's site only and opens the first result. The search runs in your browser through DuckDuckGo, and only
+when you open the link. It sends the product's name, never anything else about your PC.
 
 And for complete PCs:
 
@@ -67,9 +71,10 @@ For custom-built PCs:
 | Motherboard | Result |
 | --- | --- |
 | ASUS, MSI, ASRock | Your motherboard's own driver page. Their terms do not allow programs to look up more |
-| Gigabyte | The driver page and the board to look for. Its addresses need a revision number that boards do not report |
+| Gigabyte | Your motherboard's own driver page for most boards with a Z690, B760, X870 or B850 chipset. For others, a search, because their addresses need a revision number that boards do not report |
 
-Each part of the board also gets the chip maker's page. ASMedia, MediaTek and Qualcomm leave drivers to the board's
+Each part of the board also gets the chip maker's page. For current Intel Wi-Fi, Bluetooth, wired internet and
+chipsets in a desktop, the first link is the download page of that one driver. ASMedia, MediaTek and Qualcomm leave drivers to the board's
 maker, so they have none.
 
 Dell's and Lenovo's lists of drivers are kept in `%LOCALAPPDATA%\UniversalDriverUpdater\Catalogs`, so that a second

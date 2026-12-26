@@ -66,7 +66,7 @@
                               AutomationProperties.AutomationId="Status" AutomationProperties.LiveSetting="Polite" />
             <WrapPanel Margin="0,12,0,0">
                 <Button x:Name="CheckButton" Content="_Check my PC" Command="{Binding CheckCommand}" Padding="20,8" Margin="0,0,8,8"
-                        Style="{DynamicResource AccentButtonStyle}" AutomationProperties.AutomationId="Check" />
+                        FontWeight="SemiBold" AutomationProperties.AutomationId="Check" />
                 <Button Content="_Stop" Command="{Binding StopCommand}" Padding="20,8" Margin="0,0,16,8" IsCancel="True"
                         Visibility="{Binding IsBusy, Converter={StaticResource Visible}}"
                         AutomationProperties.AutomationId="Stop" />

@@ -35,7 +35,7 @@ public sealed partial record PlugInProduct(string Name, IReadOnlyList<Device> De
                 .GroupBy(device => device.ProductId is { } id ? (object)id : device)
                 .Select(group => group.ToList())
                 .Where(group => group.Exists(d => PartClassifier.Classify(d) != PartType.WindowsComponent))
-                .Select(group => new PlugInProduct(ScreenName().Replace(BestName(group), "$1"), group))
+                .Select(group => new PlugInProduct(NameOf(group), group))
                 .OrderBy(product => product.Name, StringComparer.OrdinalIgnoreCase),
         ];
     }
@@ -91,6 +91,17 @@ public sealed partial record PlugInProduct(string Name, IReadOnlyList<Device> De
             .Where(device => PartClassifier.Classify(device) == type)
             .Select(device => FunctionNumber().Match(device.InstanceId).Value.ToUpperInvariant())
             .Min(StringComparer.Ordinal);
+    }
+
+    private static string NameOf(List<Device> devices)
+    {
+        var name = ScreenName().Replace(BestName(devices), "$1");
+
+        // "HID Device" could be anything, so say at least who made it.
+        return name.StartsWith("HID", StringComparison.OrdinalIgnoreCase)
+            && IdNames.Usb.Vendor(UsbCode(devices, "vendor")) is { } vendor
+                ? $"{name} from {vendor}"
+                : name;
     }
 
     private static string BestName(List<Device> devices)

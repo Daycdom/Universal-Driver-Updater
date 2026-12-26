@@ -7,48 +7,24 @@ internal static class CheckReport
 {
     public static void Write(TextWriter output, IReadOnlyList<CheckedPart> parts, bool all)
     {
-        Section("No driver installed", parts.Where(part => part.Part.IsMissingDriver));
-
-        var problems = parts.Where(part => part.Part.HasProblem && !part.Part.IsMissingDriver).ToList();
-        Section("Not working", problems);
-
-        var working = parts.Where(part => !part.Part.IsMissingDriver).Except(problems).ToList();
-        Section("Built-in parts", working.Where(part => IsShown(part) && part.Part.Product is null));
-        Section("Plug-in devices", working.Where(part => IsShown(part) && part.Part.Product is not null));
-
-        var windows = working.Where(IsFromWindows).ToList();
-        if (all)
+        var groups = ResultGroup.From(parts);
+        foreach (var group in groups.Where(group => all || group.Attention != Attention.Fine))
         {
-            Section("Provided by Windows", windows);
-        }
-
-        output.WriteLine();
-        output.WriteLine($"{parts.Count} parts checked.");
-        if (!all && windows.Count > 0)
-        {
-            output.WriteLine($"{windows.Count} use a driver built into Windows and need nothing. Add --all to see them.");
-        }
-
-        void Section(string heading, IEnumerable<CheckedPart> section)
-        {
-            var list = section.OrderBy(part => part.Part.Type == PartType.Other).ThenBy(part => part.Part.Type).ToList();
-            if (list.Count == 0)
-            {
-                return;
-            }
-
             output.WriteLine();
-            output.WriteLine(heading);
-            foreach (var part in list)
+            output.WriteLine(group.Heading);
+            foreach (var part in group.Parts)
             {
                 WritePart(output, part);
             }
         }
 
-        bool IsShown(CheckedPart part) => !IsFromWindows(part);
+        output.WriteLine();
+        output.WriteLine($"{parts.Count} parts checked.");
+        if (!all && groups.FirstOrDefault(group => group.Attention == Attention.Fine) is { } fine)
+        {
+            output.WriteLine($"{fine.Parts.Count} need nothing. Add --all to see them.");
+        }
     }
-
-    private static bool IsFromWindows(CheckedPart part) => part.Result.Kind == ResultKind.ProvidedByWindows;
 
     private static void WritePart(TextWriter output, CheckedPart part)
     {
@@ -63,6 +39,11 @@ internal static class CheckReport
         if (part.Result.Page is { } page)
         {
             output.WriteLine($"    {page}");
+        }
+
+        if (part.Search is { } search)
+        {
+            output.WriteLine($"    Find its page on {search.Site} (through DuckDuckGo): {search.Link}");
         }
 
         foreach (var other in part.OtherPages)

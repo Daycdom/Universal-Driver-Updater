@@ -119,6 +119,51 @@ public class MainWindowTests(WindowThread thread)
         Assert.Empty(cut);
     });
 
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public Task Main_button_is_easy_to_read(bool dark) => thread.RunAsync(async () =>
+    {
+        var window = new MainWindow(Samples.Model());
+#pragma warning disable WPF0001 // Choosing a theme in code is still marked as experimental.
+        window.ThemeMode = dark ? ThemeMode.Dark : ThemeMode.Light;
+#pragma warning restore WPF0001
+        window.Show();
+        await WindowThread.IdleAsync();
+
+        var text = Descendants(window.CheckButton).OfType<TextBlock>().Single(block => block.Text.Length > 0);
+        var behind = Descendants(window.CheckButton).OfType<Border>().Select(border => border.Background).OfType<SolidColorBrush>()
+            .Aggregate(dark ? Color.FromRgb(32, 32, 32) : Color.FromRgb(243, 243, 243), (color, brush) => Over(brush, color));
+        var contrast = Contrast(Over((SolidColorBrush)text.Foreground, behind), behind);
+        window.Close();
+
+        Assert.Equal("Check my PC", text.Text);
+        Assert.True(contrast >= 4.5, $"The contrast is only {contrast:0.0}:1.");
+    });
+
+    private static Color Over(SolidColorBrush brush, Color below)
+    {
+        var share = brush.Color.A / 255.0 * brush.Opacity;
+        byte Mix(byte top, byte bottom) => (byte)Math.Round((top * share) + (bottom * (1 - share)));
+        return Color.FromRgb(Mix(brush.Color.R, below.R), Mix(brush.Color.G, below.G), Mix(brush.Color.B, below.B));
+    }
+
+    // The contrast ratio of the Web Content Accessibility Guidelines, which ask for at least 4.5.
+    private static double Contrast(Color one, Color two)
+    {
+        double[] light = [Light(one), Light(two)];
+        return (light.Max() + 0.05) / (light.Min() + 0.05);
+
+        static double Light(Color color) =>
+            (0.2126 * Linear(color.R)) + (0.7152 * Linear(color.G)) + (0.0722 * Linear(color.B));
+
+        static double Linear(byte value)
+        {
+            var share = value / 255.0;
+            return share <= 0.04045 ? share / 12.92 : Math.Pow((share + 0.055) / 1.055, 2.4);
+        }
+    }
+
     private static MainWindow Show(MainViewModel model)
     {
         var window = new MainWindow(model);

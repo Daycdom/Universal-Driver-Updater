@@ -69,6 +69,7 @@ public sealed record DriverResult
                 InstalledVersion = InstalledIn(page.Installed),
                 Manufacturer = page.Manufacturer,
                 Page = page.Page,
+                DriverName = page.Name,
                 LookFor = page.LookFor,
             },
             SourceAnswer.NothingOffered none => new(device, ResultKind.NoneAvailable)

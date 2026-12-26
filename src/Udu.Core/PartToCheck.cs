@@ -35,8 +35,9 @@ public sealed partial record PartToCheck(
             .ToList();
 
         // A chipset has dozens of entries, but one package from the manufacturer covers them all.
+        // One that does not work gets its own line, because the rest, such as the processor, is fine.
         var chipset = builtIn
-            .Where(d => PartClassifier.Classify(d) == PartType.ProcessorAndChipset && !d.IsMissingDriver)
+            .Where(d => PartClassifier.Classify(d) == PartType.ProcessorAndChipset && !d.IsMissingDriver && !d.HasProblem)
             .ToList();
         var parts = new List<PartToCheck>();
         if (chipset.Count > 0)

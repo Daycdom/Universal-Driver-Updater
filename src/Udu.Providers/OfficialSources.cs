@@ -14,6 +14,7 @@ public sealed class OfficialSources(OfficialSiteClient client, CatalogStore cata
         ["asrock"] = new BoardSource(),
         ["asus"] = new BoardSource(),
         ["dell"] = new DellSource(catalogs),
+        ["gigabyte"] = new BoardSource(),
         ["intel"] = new IntelSource(),
         ["lenovo"] = new LenovoSource(catalogs),
         ["mediatek"] = new ChipsOnlySource(),
