@@ -117,6 +117,8 @@ public sealed partial class LenovoSource(CatalogStore catalogs) : IDriverSource
 
         var name = TitleEnd().Replace(package.GetElementsByTagName("Title").OfType<XmlElement>().FirstOrDefault()?.InnerText.Trim() ?? "", "");
         var released = DriverOffers.Date(Text(package.DocumentElement!, "ReleaseDate"));
+        var installer = package.GetElementsByTagName("Installer").OfType<XmlElement>().First();
+        var (sha256, size) = (Text(installer, "CRC"), DriverOffers.Size(Text(installer, "Size"))); // The "CRC" is a SHA-256.
         var page = FileIn(package, "Readme", source);
 
         // Lenovo's test for "is it installed" names each hardware ID with the version that Windows shows for it.
@@ -124,7 +126,7 @@ public sealed partial class LenovoSource(CatalogStore catalogs) : IDriverSource
             .SelectMany(test => test.GetElementsByTagName("_Driver").OfType<XmlElement>())
             .SelectMany(driver => DriverVersion.TryParse(Text(driver, "Version")?.Split('^')[0], out var version)
                 ? driver.GetElementsByTagName("HardwareID").OfType<XmlElement>()
-                    .Select(id => (id.InnerText.Trim(), new DriverOffer(name, version, released, page, download)))
+                    .Select(id => (id.InnerText.Trim(), new DriverOffer(name, version, released, page, download, sha256, size)))
                 : [])];
     }
 

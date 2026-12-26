@@ -15,6 +15,27 @@
             </Button>
         </DataTemplate>
 
+        <DataTemplate DataType="{x:Type app:DownloadView}">
+            <StackPanel Margin="0,4,0,0">
+                <WrapPanel>
+                    <Button Content="Download and install" Command="{Binding InstallCommand}" Margin="0,4,8,4" Padding="12,6"
+                            FontWeight="SemiBold" AutomationProperties.Name="{Binding InstallName}" />
+                    <Button Content="Download now" Command="{Binding DownloadCommand}" Margin="0,4,8,4" Padding="12,6"
+                            AutomationProperties.Name="{Binding DownloadName}" />
+                    <Button Content="Stop" Command="{Binding StopCommand}" Margin="0,4,8,4" Padding="12,6"
+                            Visibility="{Binding IsDownloading, Converter={StaticResource Visible}}"
+                            AutomationProperties.Name="{Binding StopName}" />
+                    <app:ReadableText Text="{Binding Source}" FontSize="12" TextWrapping="Wrap" VerticalAlignment="Center"
+                                      Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                </WrapPanel>
+                <ProgressBar Height="4" Margin="0,4,0,4" Maximum="100" Value="{Binding Progress, Mode=OneWay}"
+                             Visibility="{Binding IsDownloading, Converter={StaticResource Visible}}"
+                             AutomationProperties.Name="Progress of the download" />
+                <app:ReadableText Text="{Binding Status, NotifyOnTargetUpdated=True}" TextWrapping="Wrap"
+                                  TargetUpdated="AnnounceStatus" AutomationProperties.LiveSetting="Polite" />
+            </StackPanel>
+        </DataTemplate>
+
         <DataTemplate DataType="{x:Type app:PartView}">
             <Border Margin="0,8,0,0" Padding="16,12" CornerRadius="6" BorderThickness="1"
                     BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
@@ -25,6 +46,7 @@
                     <app:ReadableText Text="{Binding Type}" FontSize="12" Margin="0,2,0,6"
                                       Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
                     <app:ReadableText Text="{Binding Text}" TextWrapping="Wrap" />
+                    <ContentControl Content="{Binding Download}" Focusable="False" />
                     <ItemsControl ItemsSource="{Binding Links}" Focusable="False">
                         <ItemsControl.ItemsPanel>
                             <ItemsPanelTemplate>

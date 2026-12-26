@@ -1,28 +1,32 @@
 using System.ComponentModel;
 using System.IO;
-using System.Runtime.CompilerServices;
 using System.Windows.Input;
 using Udu.Core;
 
 namespace Udu.App;
 
 /// <summary>What the window shows. Knows nothing about controls, so it can be tested on its own.</summary>
-public sealed class MainViewModel : INotifyPropertyChanged
+public sealed class MainViewModel : Observable
 {
     private readonly Func<HardwareScan> _scan;
     private readonly DriverChecker _checker;
     private IReadOnlyList<ResultGroup> _results = [];
+    private IReadOnlyList<(Attention Attention, GroupView View)> _groups = [];
     private Action? _stop;
 
-    public MainViewModel(Func<HardwareScan> scan, DriverChecker checker)
+    /// <param name="scan">Reads the hardware.</param>
+    /// <param name="checker">Finds the drivers.</param>
+    /// <param name="downloads">Downloads and opens installers, or null when the results are for another PC.</param>
+    public MainViewModel(Func<HardwareScan> scan, DriverChecker checker, Downloads? downloads = null)
     {
+        Downloads = downloads;
         _scan = scan;
         _checker = checker;
-        CheckCommand = new Command(() => _ = CheckAsync(), () => !IsBusy);
+        CheckCommand = new Command(() => _ = CheckAsync(), () => !IsBusy && Downloads is not { IsBusy: true });
         StopCommand = new Command(() => _stop?.Invoke(), () => IsBusy);
     }
 
-    public event PropertyChangedEventHandler? PropertyChanged;
+    public Downloads? Downloads { get; }
 
     public ICommand CheckCommand { get; }
 
@@ -33,7 +37,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
 
     /// <summary>One sentence on what is happening or what was found. Screen readers read each change aloud.</summary>
     public string Status { get; private set => Set(ref field, value); } =
-        "See which drivers your PC has, and where each manufacturer offers newer ones. Nothing is installed or changed.";
+        "See which drivers your PC has, and where each manufacturer offers newer ones. Nothing is installed unless you choose it.";
 
     public bool IsBusy
     {
@@ -70,7 +74,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
 
     public async Task CheckAsync()
     {
-        if (IsBusy)
+        if (IsBusy || Downloads is { IsBusy: true })
         {
             return;
         }
@@ -93,6 +97,7 @@ public sealed class MainViewModel : INotifyPropertyChanged
             var parts = await Task.Run(() => _checker.CheckAsync(scan, progress, stop.Token), stop.Token);
 
             _results = ResultGroup.From(parts);
+            _groups = [.. _results.Select(group => (group.Attention, new GroupView(group, Downloads)))];
             HasResults = true;
             ShowGroups();
             Status = Summary(parts.Count);
@@ -151,28 +156,6 @@ public sealed class MainViewModel : INotifyPropertyChanged
     {
         var fine = _results.FirstOrDefault(group => group.Attention == Attention.Fine)?.Parts.Count ?? 0;
         ShowAllText = fine == 1 ? "Also show the 1 part that needs nothing" : $"Also show the {fine} parts that need nothing";
-        Groups = [.. _results.Where(group => ShowAll || group.Attention != Attention.Fine).Select(group => new GroupView(group))];
-    }
-
-    private void Set<T>(ref T field, T value, [CallerMemberName] string? name = null)
-    {
-        if (!EqualityComparer<T>.Default.Equals(field, value))
-        {
-            field = value;
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
-        }
-    }
-
-    private sealed class Command(Action run, Func<bool> canRun) : ICommand
-    {
-        public event EventHandler? CanExecuteChanged
-        {
-            add => CommandManager.RequerySuggested += value;
-            remove => CommandManager.RequerySuggested -= value;
-        }
-
-        public bool CanExecute(object? parameter) => canRun();
-
-        public void Execute(object? parameter) => run();
+        Groups = [.. _groups.Where(group => ShowAll || group.Attention != Attention.Fine).Select(group => group.View)];
     }
 }

@@ -9,7 +9,10 @@ namespace Udu.Providers;
 /// <param name="Released">When the maker published it.</param>
 /// <param name="Page">The page that describes it, or null when there is only the general page.</param>
 /// <param name="Download">The installer.</param>
-internal sealed record DriverOffer(string Name, DriverVersion Version, DateOnly Released, HttpsLink? Page, HttpsLink Download);
+/// <param name="Sha256">What the installer must match, when the maker gives it.</param>
+/// <param name="Size">The installer's size in bytes, or 0 when the maker does not give it.</param>
+internal sealed record DriverOffer(
+    string Name, DriverVersion Version, DateOnly Released, HttpsLink? Page, HttpsLink Download, string? Sha256 = null, long Size = 0);
 
 /// <summary>All drivers for one model of PC and one version of Windows, by hardware ID.</summary>
 internal sealed class DriverOffers
@@ -49,8 +52,12 @@ internal sealed class DriverOffers
         var isComparable = found.Device.IsMissingDriver || found.Device.HasMakerDriver;
         return new SourceAnswer.ExactDriver(
             maker.Name, isComparable ? offer.Version : null, offer.Page ?? maker.PageFor(part.Type), offer.Download,
-            Installed: found.Device.Driver?.Version, Name: offer.Name);
+            Installed: found.Device.Driver?.Version, Name: offer.Name,
+            Installer: InstallerFile.TryCreate(maker, offer.Download, offer.Sha256, offer.Size, out var file) ? file : null);
     }
+
+    internal static long Size(string? text) =>
+        long.TryParse(text, NumberStyles.None, CultureInfo.InvariantCulture, out var size) ? size : 0;
 
     internal static DateOnly Date(string? text) =>
         DateTimeOffset.TryParse(text, CultureInfo.InvariantCulture, out var date) ? DateOnly.FromDateTime(date.Date) : DateOnly.MinValue;

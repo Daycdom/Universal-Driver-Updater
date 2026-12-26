@@ -56,7 +56,7 @@ public sealed record ResultGroup(Attention Attention, string Heading, string Exp
         Attention.NoDriver => ("No driver installed", "Windows has no driver for these parts, so they may not work."),
         Attention.NotWorking => ("Not working", "Windows reports a problem with these parts."),
         Attention.UpdateAvailable => ("Update available", "The manufacturer lists a newer driver than yours."),
-        Attention.LookOnPage => ("Look on the manufacturer's page", "This program cannot tell whether a newer driver exists. The manufacturer's page can."),
+        Attention.LookOnPage => ("Look on the manufacturer's page", "This program cannot tell whether a newer driver exists. The manufacturer's page can, and the download starts there."),
         Attention.NotChecked => ("Could not check", "This does not mean that there is no driver."),
         Attention.NothingNewer => ("No newer driver offered", "The manufacturer no longer updates these parts, or offers no driver for your version of Windows."),
         _ => ("Nothing to do", "These drivers are up to date or built into Windows."),

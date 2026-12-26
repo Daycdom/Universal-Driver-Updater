@@ -104,6 +104,10 @@ public sealed partial class DellSource(CatalogStore catalogs) : IDriverSource
         var name = component.GetElementsByTagName("Name").OfType<XmlElement>().FirstOrDefault()?.InnerText.Trim() ?? "";
         var released = DriverOffers.Date(component.GetAttribute("dateTime"));
 
+        var size = DriverOffers.Size(component.GetAttribute("size"));
+        var sha256 = component.GetElementsByTagName("Hash").OfType<XmlElement>()
+            .FirstOrDefault(hash => hash.GetAttribute("algorithm") == "SHA256")?.InnerText.Trim();
+
         // "extension" and "component" entries are add-ons. Windows shows the version of the "base" driver.
         foreach (var device in component.GetElementsByTagName("Device").OfType<XmlElement>()
             .Where(device => device.GetAttribute("infType") is "" or "base"))
@@ -113,7 +117,7 @@ public sealed partial class DellSource(CatalogStore catalogs) : IDriverSource
                 continue;
             }
 
-            var offer = new DriverOffer(name, version, released, release.Length > 0 ? page : null, download);
+            var offer = new DriverOffer(name, version, released, release.Length > 0 ? page : null, download, sha256, size);
             foreach (var id in IdsOf(device))
             {
                 yield return (id, offer);

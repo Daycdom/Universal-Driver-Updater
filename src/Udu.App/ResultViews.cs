@@ -3,19 +3,19 @@ using Udu.Core;
 namespace Udu.App;
 
 /// <summary>A heading with the parts below it.</summary>
-public sealed class GroupView(ResultGroup group)
+public sealed class GroupView(ResultGroup group, Downloads? downloads = null)
 {
     public string Heading { get; } = $"{group.Heading} ({group.Parts.Count})";
 
     public string Explanation { get; } = group.Explanation;
 
-    public IReadOnlyList<PartView> Parts { get; } = [.. group.Parts.Select(part => new PartView(part))];
+    public IReadOnlyList<PartView> Parts { get; } = [.. group.Parts.Select(part => new PartView(part, downloads))];
 }
 
 /// <summary>One part with its result and links.</summary>
 public sealed class PartView
 {
-    public PartView(CheckedPart part)
+    public PartView(CheckedPart part, Downloads? downloads = null)
     {
         ArgumentNullException.ThrowIfNull(part);
 
@@ -25,7 +25,12 @@ public sealed class PartView
 
         // A direct download is for someone who needs it. For a current driver, the page is enough.
         var links = new List<LinkView>();
-        if (part.Result.Download is { } download && part.Result.Kind != ResultKind.UpToDate)
+        var isNeeded = part.Result.Kind != ResultKind.UpToDate;
+        if (isNeeded && downloads is not null && part.Result.Installer is { } installer)
+        {
+            Download = new DownloadView(installer, downloads, Name);
+        }
+        else if (isNeeded && part.Result.Download is { } download)
         {
             links.Add(new LinkView("Download", download, Name));
         }
@@ -49,6 +54,9 @@ public sealed class PartView
     public string Type { get; }
 
     public string Text { get; }
+
+    /// <summary>Set when this program can download the driver itself.</summary>
+    public DownloadView? Download { get; }
 
     public IReadOnlyList<LinkView> Links { get; }
 }

@@ -26,6 +26,7 @@ public partial class MainWindow : Window
     protected override void OnClosed(EventArgs e)
     {
         SystemEvents.UserPreferenceChanged -= OnPreferenceChanged;
+        (DataContext as MainViewModel)?.Downloads?.Stop();
         base.OnClosed(e);
     }
 
@@ -40,7 +41,7 @@ public partial class MainWindow : Window
         Dispatcher.BeginInvoke(() => Scale(WindowsTextSize()));
 
     private void AnnounceStatus(object? sender, DataTransferEventArgs e) =>
-        UIElementAutomationPeer.FromElement(StatusText)?.RaiseAutomationEvent(AutomationEvents.LiveRegionChanged);
+        UIElementAutomationPeer.FromElement((UIElement)e.TargetObject)?.RaiseAutomationEvent(AutomationEvents.LiveRegionChanged);
 
     private void OpenLink(object sender, RoutedEventArgs e)
     {

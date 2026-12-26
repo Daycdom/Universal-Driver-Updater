@@ -43,12 +43,13 @@ public class MainWindowTests(WindowThread thread)
     [Fact]
     public Task Everything_can_be_reached_with_the_keyboard() => thread.RunAsync(async () =>
     {
-        var model = Samples.Model();
+        var model = Samples.Model(installers: new DownloadViewTests.FakeInstallers());
         var window = Show(model);
         await model.CheckAsync();
         await WindowThread.IdleAsync();
 
-        var links = model.Groups.SelectMany(group => group.Parts).Sum(part => part.Links.Count);
+        // A part with a download has two more buttons.
+        var links = model.Groups.SelectMany(group => group.Parts).Sum(part => part.Links.Count + (part.Download is null ? 0 : 2));
         var reached = new HashSet<object>(ReferenceEqualityComparer.Instance);
         var names = new List<string>();
         window.CheckButton.Focus();
@@ -66,7 +67,7 @@ public class MainWindowTests(WindowThread thread)
     [Fact]
     public Task Screen_readers_find_all_text_and_a_name_for_each_control() => thread.RunAsync(async () =>
     {
-        var model = Samples.Model();
+        var model = Samples.Model(installers: new DownloadViewTests.FakeInstallers());
         model.ShowAll = true;
         var window = Show(model);
         await model.CheckAsync();
@@ -98,7 +99,7 @@ public class MainWindowTests(WindowThread thread)
     [InlineData("narrow", 400, 1)]
     public Task Nothing_is_cut_off(string name, double width, double scale) => thread.RunAsync(async () =>
     {
-        var model = Samples.Model();
+        var model = Samples.Model(installers: new DownloadViewTests.FakeInstallers());
         model.ShowAll = true;
         var window = new MainWindow(model) { Width = width, Height = 1000 };
 #pragma warning disable WPF0001 // Choosing a theme in code is still marked as experimental.
@@ -107,6 +108,8 @@ public class MainWindowTests(WindowThread thread)
         window.Scale(scale);
         window.Show();
         await model.CheckAsync();
+        var download = model.Groups.SelectMany(group => group.Parts).Select(part => part.Download).OfType<DownloadView>().First();
+        await download.RunAsync(install: true);
         await WindowThread.IdleAsync();
 
         Save(window, name);
@@ -125,7 +128,7 @@ public class MainWindowTests(WindowThread thread)
     [InlineData(true)]
     public Task Main_button_is_easy_to_read(bool dark) => thread.RunAsync(async () =>
     {
-        var window = new MainWindow(Samples.Model());
+        var window = new MainWindow(Samples.Model(installers: new DownloadViewTests.FakeInstallers()));
 #pragma warning disable WPF0001 // Choosing a theme in code is still marked as experimental.
         window.ThemeMode = dark ? ThemeMode.Dark : ThemeMode.Light;
 #pragma warning restore WPF0001

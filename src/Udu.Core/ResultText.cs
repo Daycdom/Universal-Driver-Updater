@@ -17,7 +17,7 @@ public static class ResultText
         return (result.Kind switch
         {
             ResultKind.UpdateAvailable => result.OfferedVersion is { } offered
-                ? $"Version {offered}{driver} is available from {maker}. {installed}"
+                ? $"Version {offered}{driver} is available from {maker}{(result.Download is null ? "'s page, where the download has to start" : "")}. {installed}"
                 : $"A driver is available from {maker}. {installed}",
             ResultKind.UpToDate => $"You have the latest version that {maker} lists.",
             ResultKind.ManufacturerPage => result.LookFor is { } product

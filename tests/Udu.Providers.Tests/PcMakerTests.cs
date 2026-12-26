@@ -45,6 +45,8 @@ public sealed class PcMakerTests : IDisposable
         Assert.Equal("Dell", result.Manufacturer);
         Assert.Equal(installed, result.InstalledVersion!.ToString());
         Assert.Equal("downloads.dell.com", result.Download!.Uri.Host);
+        Assert.Equal(result.Download, result.Installer!.Link);
+        Assert.True(result.Installer.Size > 1_000_000);
         Assert.StartsWith("https://www.dell.com/support/home/en-us/drivers/driversdetails?driverid=", result.Page!.ToString(), StringComparison.Ordinal);
         Assert.NotEmpty(result.DriverName!);
         if (offered is not null)

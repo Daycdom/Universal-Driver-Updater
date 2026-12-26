@@ -23,9 +23,10 @@ public abstract record SourceAnswer
     /// The installed version in the manufacturer's own numbering, when that differs from Windows' numbering.
     /// </param>
     /// <param name="Name">The manufacturer's name for the driver, such as "Intel Serial IO Driver".</param>
+    /// <param name="Installer">The installer again, when this program can download and check it itself.</param>
     public sealed record ExactDriver(
         string Manufacturer, DriverVersion? Version, HttpsLink Page, HttpsLink? Download, bool IsFinal = false,
-        DriverVersion? Installed = null, string? Name = null)
+        DriverVersion? Installed = null, string? Name = null, InstallerFile? Installer = null)
         : SourceAnswer;
 
     /// <summary>The manufacturer has a driver page for the user to look at.</summary>

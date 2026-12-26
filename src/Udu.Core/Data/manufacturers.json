@@ -55,6 +55,7 @@
     "page": "https://www.dell.com/support/home/en-us?app=drivers",
     "makesComputers": true,
     "listsDrivers": true,
+    "signatures": ["Dell Inc", "Dell Inc.", "Dell Technologies Inc."],
     "names": ["Dell", "Alienware"],
     "codes": {
       "pci": ["1028"],
@@ -129,6 +130,7 @@
     "page": "https://pcsupport.lenovo.com/us/en/",
     "makesComputers": true,
     "listsDrivers": true,
+    "signatures": ["Lenovo"],
     "names": ["Lenovo"],
     "codes": {
       "pci": ["17AA"],

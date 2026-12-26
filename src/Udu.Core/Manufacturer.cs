@@ -31,6 +31,11 @@ public sealed record Manufacturer
     /// <summary>True when other companies build this maker's chips into their products.</summary>
     public bool MakesChips { get; init; }
 
+    /// <summary>
+    /// The company names in the digital signatures on this maker's downloads. Without one, this program opens none of them.
+    /// </summary>
+    public IReadOnlyList<string> Signatures { get; init; } = [];
+
     public MakerCodes Codes { get; init; } = new();
 
     /// <summary>True when the link leads to one of this manufacturer's own sites.</summary>

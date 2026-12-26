@@ -44,6 +44,9 @@ public sealed record DriverResult
     /// <summary>The installer to download, when the manufacturer links one directly.</summary>
     public HttpsLink? Download { get; private init; }
 
+    /// <summary>The installer, when this program can download and check it itself.</summary>
+    public InstallerFile? Installer { get; private init; }
+
     /// <summary>Set only when <see cref="Kind"/> is <see cref="ResultKind.CouldNotCheck"/>.</summary>
     public CheckFailure? Failure { get; private init; }
 
@@ -62,6 +65,7 @@ public sealed record DriverResult
                 DriverName = exact.Name,
                 Page = exact.Page,
                 Download = exact.Download,
+                Installer = exact.Installer,
             },
             SourceAnswer.ProductPage page => new(
                 device, page.IsFinal ? ResultKind.FinalVersion : ResultKind.ManufacturerPage)

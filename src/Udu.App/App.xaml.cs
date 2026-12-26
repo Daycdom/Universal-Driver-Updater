@@ -20,6 +20,12 @@ public partial class App : Application
         Func<HardwareScan> scan = e.Args is ["--from", var file]
             ? () => ScanFile.Read(File.ReadAllText(file))
             : WindowsHardwareScanner.Scan;
-        new MainWindow(new MainViewModel(scan, new DriverChecker(ManufacturerList.Default, drivers))).Show();
+
+        // Drivers for another PC must not be installed on this one.
+        var downloads = e.Args.Length > 0
+            ? null
+            : new Downloads(new Installers(new DriverDownload(
+                client, new SignatureReader(), Path.Combine(DownloadFolder.Find(), "Universal Driver Updater"))));
+        new MainWindow(new MainViewModel(scan, new DriverChecker(ManufacturerList.Default, drivers), downloads)).Show();
     }
 }

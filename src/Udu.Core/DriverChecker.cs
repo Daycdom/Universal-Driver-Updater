@@ -126,6 +126,7 @@ public sealed class DriverChecker(ManufacturerList manufacturers, IDriverSource 
         SourceAnswer? failure = null;
         SourceAnswer? nothing = null;
         var otherPages = new List<OfficialPage>();
+        var failedPages = new List<OfficialPage>();
         foreach (var (maker, role) in makers)
         {
             var answer = await AskAsync(maker, role, subject, computer, cancellation).ConfigureAwait(false);
@@ -133,6 +134,11 @@ public sealed class DriverChecker(ManufacturerList manufacturers, IDriverSource 
             {
                 case SourceAnswer.CheckFailed:
                     failure ??= answer;
+                    if (PageOf(answer) is { } support)
+                    {
+                        failedPages.Add(support);
+                    }
+
                     break;
                 case SourceAnswer.NothingOffered:
                     nothing ??= answer;
@@ -157,6 +163,12 @@ public sealed class DriverChecker(ManufacturerList manufacturers, IDriverSource 
                     best ??= answer;
                     break;
             }
+        }
+
+        if (best is not null)
+        {
+            // This program could not read these, but the user still can.
+            otherPages.AddRange(failedPages);
         }
 
         // One failed check is enough to make "none available" unproven, so a failure outranks it.
@@ -228,7 +240,8 @@ public sealed class DriverChecker(ManufacturerList manufacturers, IDriverSource 
 
     private static IEnumerable<HttpsLink> LinksIn(SourceAnswer answer) => answer switch
     {
-        SourceAnswer.ExactDriver exact => exact.Download is { } download ? [exact.Page, download] : [exact.Page],
+        SourceAnswer.ExactDriver exact =>
+            new[] { exact.Page, exact.Download, exact.Installer?.Link }.OfType<HttpsLink>(),
         SourceAnswer.ProductPage page => [page.Page],
         SourceAnswer.CheckFailed { SupportPage: { } page } => [page],
         _ => [],
@@ -238,6 +251,7 @@ public sealed class DriverChecker(ManufacturerList manufacturers, IDriverSource 
     {
         SourceAnswer.ExactDriver exact => new(exact.Manufacturer, exact.Page),
         SourceAnswer.ProductPage page => new(page.Manufacturer, page.Page),
+        SourceAnswer.CheckFailed { Manufacturer: { } maker, SupportPage: { } page } => new(maker, page),
         _ => null,
     };
 }
