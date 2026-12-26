@@ -1,0 +1,35 @@
+name: Build and test
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+      - name: Check formatting
+        run: dotnet format --verify-no-changes
+      - name: Build
+        run: dotnet build --configuration Release
+      - name: Test
+        run: >
+          dotnet test --no-build --configuration Release
+          /p:CollectCoverage=true "/p:Include=[Udu.Core]*" /p:Threshold=90 /p:ThresholdType=line
+      - name: Run the command-line tool
+        shell: pwsh
+        run: |
+          $udu = "src/Udu.Cli/bin/Release/net10.0-windows/udu.exe"
+          & $udu --version
+          if ($LASTEXITCODE -ne 0) { throw "udu --version failed" }
+          & $udu not-a-command
+          if ($LASTEXITCODE -ne 2) { throw "An unknown command must exit with code 2" }
+          exit 0

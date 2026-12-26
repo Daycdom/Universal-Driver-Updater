@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\Udu.Core\Udu.Core.csproj" />
+  </ItemGroup>
+
+</Project>

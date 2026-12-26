@@ -1,0 +1,7 @@
+<Window x:Class="Udu.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Universal Driver Updater" Height="450" Width="800">
+    <TextBlock Margin="24" TextWrapping="Wrap"
+               Text="The desktop app is not built yet. Use the udu command for now." />
+</Window>

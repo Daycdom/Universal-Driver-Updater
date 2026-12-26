@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Udu.App/Udu.App.csproj" />
+    <Project Path="src/Udu.Cli/Udu.Cli.csproj" />
+    <Project Path="src/Udu.Core/Udu.Core.csproj" />
+    <Project Path="src/Udu.Providers/Udu.Providers.csproj" />
+    <Project Path="src/Udu.Windows/Udu.Windows.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Udu.Core.Tests/Udu.Core.Tests.csproj" />
+  </Folder>
+</Solution>
