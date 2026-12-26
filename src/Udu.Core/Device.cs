@@ -1,7 +1,7 @@
 namespace Udu.Core;
 
-/// <summary>One piece of hardware that Windows reports as present.</summary>
-/// <param name="InstanceId">Windows' unique ID for this device on this PC.</param>
+/// <summary>One entry in Windows' list of present devices.</summary>
+/// <param name="InstanceId">Windows' unique ID for this device on this PC. It can contain a serial number.</param>
 /// <param name="Name">The name shown to the user.</param>
 /// <param name="HardwareIds">Hardware IDs, most specific first. Empty when Windows reports none.</param>
 /// <param name="Driver">The installed driver, or null when the device has none.</param>
@@ -9,10 +9,52 @@ public sealed record Device(
     string InstanceId,
     string Name,
     IReadOnlyList<string> HardwareIds,
-    InstalledDriver? Driver);
+    InstalledDriver? Driver)
+{
+    /// <summary>Windows' code for "the drivers for this device are not installed".</summary>
+    public const int DriverNotInstalled = 28;
+
+    /// <summary>Broader IDs that a generic driver can match.</summary>
+    public IReadOnlyList<string> CompatibleIds { get; init; } = [];
+
+    /// <summary>The name in the driver package. Unlike <see cref="Name"/>, the user cannot have changed it.</summary>
+    public string? Description { get; init; }
+
+    /// <summary>The product name stored in the device itself, such as "USB Gaming Mouse".</summary>
+    public string? ProductName { get; init; }
+
+    /// <summary>The Windows setup class, such as Display or Net. Null when no driver is installed.</summary>
+    public string? ClassName { get; init; }
+
+    /// <summary>The Device Manager error code. Zero means that the device works.</summary>
+    public int ProblemCode { get; init; }
+
+    /// <summary>For network adapters, how they connect.</summary>
+    public NetworkMedium Medium { get; init; }
+
+    /// <summary>
+    /// Shared by all entries that belong to one physical plug-in product. Null for parts of the PC itself.
+    /// </summary>
+    public Guid? ProductId { get; init; }
+
+    /// <summary>True when the device needs a driver and has none.</summary>
+    public bool IsMissingDriver =>
+        ProblemCode == DriverNotInstalled || (Driver is null && ProblemCode != 0);
+
+    /// <summary>The first part of the instance ID, such as PCI or USB.</summary>
+    public string Bus => InstanceId.Split('\\', 2)[0].ToUpperInvariant();
+}
 
 /// <summary>The driver Windows is using for a device now.</summary>
 /// <param name="Version">The version, or null when Windows reports none or it cannot be read.</param>
 /// <param name="Provider">The company named in the driver package.</param>
 /// <param name="Date">The date in the driver package.</param>
 public sealed record InstalledDriver(DriverVersion? Version, string? Provider, DateOnly? Date);
+
+public enum NetworkMedium
+{
+    Unknown = 0,
+    Wired,
+    WiFi,
+    Bluetooth,
+}

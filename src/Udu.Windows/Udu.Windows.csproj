@@ -2,9 +2,12 @@
 
   <PropertyGroup>
     <TargetFramework>net10.0-windows</TargetFramework>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
   </PropertyGroup>
 
   <ItemGroup>
+    <InternalsVisibleTo Include="Udu.Windows.Tests" />
+    <PackageReference Include="System.Management" Version="10.0.0" />
     <ProjectReference Include="..\Udu.Core\Udu.Core.csproj" />
   </ItemGroup>
 

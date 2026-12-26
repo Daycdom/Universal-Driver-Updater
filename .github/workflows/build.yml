@@ -20,16 +20,38 @@ jobs:
         run: dotnet format --verify-no-changes
       - name: Build
         run: dotnet build --configuration Release
-      - name: Test
+      - name: Test the core, with coverage
         run: >
-          dotnet test --no-build --configuration Release
+          dotnet test tests/Udu.Core.Tests --no-build --configuration Release
           /p:CollectCoverage=true "/p:Include=[Udu.Core]*" /p:Threshold=90 /p:ThresholdType=line
-      - name: Run the command-line tool
+      - name: Test the command-line tool
+        run: dotnet test tests/Udu.Cli.Tests --no-build --configuration Release
+      - name: Compare a real scan with Windows' own records
+        run: dotnet test tests/Udu.Windows.Tests --no-build --configuration Release
+      - name: Scan this machine
         shell: pwsh
         run: |
           $udu = "src/Udu.Cli/bin/Release/net10.0-windows/udu.exe"
-          & $udu --version
-          if ($LASTEXITCODE -ne 0) { throw "udu --version failed" }
-          & $udu not-a-command
-          if ($LASTEXITCODE -ne 2) { throw "An unknown command must exit with code 2" }
-          exit 0
+          & $udu scan --all --save scan.json
+          if ($LASTEXITCODE -ne 0) { throw "The scan failed" }
+          & $udu scan --from scan.json | Out-Null
+          if ($LASTEXITCODE -ne 0) { throw "The saved scan could not be read" }
+      - name: Scan again as a user without administrator rights
+        shell: pwsh
+        run: |
+          $folder = "C:\Users\Public\udu"
+          Copy-Item "src/Udu.Cli/bin/Release/net10.0-windows" $folder -Recurse
+          $password = ConvertTo-SecureString ([guid]::NewGuid().ToString() + "aA1!") -AsPlainText -Force
+          New-LocalUser -Name "standard" -Password $password | Out-Null
+          Add-LocalGroupMember -Group "Users" -Member "standard" -ErrorAction SilentlyContinue
+          $account = [pscredential]::new("$env:COMPUTERNAME\standard", $password)
+          $run = Start-Process "$folder\udu.exe" -ArgumentList "scan", "--all" -Credential $account `
+            -WorkingDirectory $folder -LoadUserProfile -Wait -PassThru `
+            -RedirectStandardOutput standard.txt -RedirectStandardError errors.txt
+          Get-Content errors.txt
+          if ($run.ExitCode -ne 0) { throw "The scan failed without administrator rights" }
+          $admin = & "$folder\udu.exe" scan --all
+          $difference = Compare-Object $admin (Get-Content standard.txt -Encoding utf8)
+          $difference | Format-Table -AutoSize
+          if ($difference) { throw "The two scans differ" }
+          "Both scans are identical ($($admin.Count) lines)."

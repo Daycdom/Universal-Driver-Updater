@@ -1,26 +1,6 @@
-using System.Reflection;
+using System.Text;
+using Udu.Cli;
+using Udu.Windows;
 
-const string Usage = """
-    Universal Driver Updater
-
-    Usage:
-      udu --version    Show the version
-      udu --help       Show this help
-    """;
-
-switch (args)
-{
-    case [] or ["--help"] or ["-h"]:
-        Console.WriteLine(Usage);
-        return 0;
-
-    case ["--version"]:
-        Console.WriteLine(Assembly.GetExecutingAssembly()
-            .GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion);
-        return 0;
-
-    default:
-        Console.Error.WriteLine($"Unknown command: {string.Join(' ', args)}");
-        Console.Error.WriteLine("Run \"udu --help\" to see what is available.");
-        return 2;
-}
+Console.OutputEncoding = Encoding.UTF8;
+return new CommandLine(Console.Out, Console.Error, WindowsHardwareScanner.Scan).Run(args);
