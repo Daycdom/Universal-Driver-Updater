@@ -97,3 +97,68 @@ jobs:
           $difference | Format-Table -AutoSize
           if ($difference) { throw "The two scans differ" }
           "Both scans are identical ($($admin.Count) lines)."
+
+  package:
+    name: Package the app as one file
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+      - name: Package
+        shell: pwsh
+        run: |
+          dotnet publish src/Udu.App -p:PublishProfile=Package --output published
+          if ($LASTEXITCODE -ne 0) { throw "Packaging failed" }
+          New-Item package -ItemType Directory | Out-Null
+          Move-Item published/Udu.App.exe package/UniversalDriverUpdater.exe
+          $hash = (Get-FileHash package/UniversalDriverUpdater.exe -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$hash  UniversalDriverUpdater.exe" | Set-Content package/SHA256.txt
+          Get-ChildItem package
+      - uses: actions/upload-artifact@v7
+        with:
+          name: package
+          path: package
+          if-no-files-found: error
+
+  trial:
+    name: Try the package without .NET
+    needs: package
+    strategy:
+      fail-fast: false
+      matrix:
+        # The server editions that share their base with Windows 10 and Windows 11
+        os: [windows-2022, windows-2025]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: package
+          path: package
+      - name: Hide .NET, check the PC in the app's window and close it
+        shell: pwsh
+        run: |
+          Rename-Item "C:\Program Files\dotnet" "dotnet-hidden"
+          ./tests/try-package.ps1 package/UniversalDriverUpdater.exe
+
+  release:
+    # Runs only for a version tag, which is added after the release was approved.
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [links, windows, trial]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: package
+          path: package
+      - name: Publish the release
+        run: gh release create "$GITHUB_REF_NAME" package/* --verify-tag --title "Universal Driver Updater ${GITHUB_REF_NAME#v}" --notes-file "docs/release-notes/$GITHUB_REF_NAME.md"
+        env:
+          GH_TOKEN: ${{ github.token }}

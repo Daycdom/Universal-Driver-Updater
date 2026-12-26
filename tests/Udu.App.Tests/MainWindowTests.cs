@@ -224,11 +224,11 @@ public class MainWindowTests(WindowThread thread)
         using (var drawing = picture.RenderOpen())
         {
             drawing.DrawRectangle(name == "dark" ? new SolidColorBrush(Color.FromRgb(32, 32, 32)) : Brushes.WhiteSmoke, null, new Rect(size));
-            drawing.DrawRectangle(new VisualBrush(window.Body) { Stretch = Stretch.Fill }, null, new Rect(size));
         }
 
         var bitmap = new RenderTargetBitmap((int)(size.Width * 2), (int)(size.Height * 2), 192, 192, PixelFormats.Pbgra32);
         bitmap.Render(picture);
+        bitmap.Render(window.Body);
         var encoder = new PngBitmapEncoder();
         encoder.Frames.Add(BitmapFrame.Create(bitmap));
         Directory.CreateDirectory(folder);

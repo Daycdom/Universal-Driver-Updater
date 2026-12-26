@@ -5,12 +5,19 @@
     <TargetFramework>net10.0-windows</TargetFramework>
     <UseWPF>true</UseWPF>
     <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <!-- The name that Windows shows, for example in Task Manager. -->
+    <AssemblyTitle>Universal Driver Updater</AssemblyTitle>
   </PropertyGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\Udu.Core\Udu.Core.csproj" />
     <ProjectReference Include="..\Udu.Providers\Udu.Providers.csproj" />
     <ProjectReference Include="..\Udu.Windows\Udu.Windows.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="app.ico" />
   </ItemGroup>
 
   <ItemGroup>

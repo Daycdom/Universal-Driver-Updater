@@ -4,9 +4,10 @@ A Windows tool that finds the hardware in your PC and points you to the manufact
 download or support page. When the manufacturer offers no driver, which is common for older hardware,
 it tells you so.
 
-**Status:** early development. It finds the right manufacturer's official page for each part,
-and exact drivers for Dell and Lenovo PCs and AMD graphics, on the command line or in a
-desktop app. There is no download yet, so you need to build it.
+- [User guide](docs/user-guide.md)
+- [Privacy note](docs/privacy.md): what is sent to manufacturers, and what is not
+
+**Status:** version 1.0 is being prepared, and there is no download yet.
 
 ## Build it
 
@@ -18,6 +19,12 @@ cd Universal-Driver-Updater
 dotnet build
 dotnet test
 dotnet run --project src/Udu.Cli -- scan
+```
+
+To package the desktop app as one file that needs no .NET, as the releases are:
+
+```
+dotnet publish src/Udu.App -p:PublishProfile=Package
 ```
 
 ## The desktop app
