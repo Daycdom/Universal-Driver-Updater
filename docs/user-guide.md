@@ -56,4 +56,5 @@ files, so there the download starts on their page.
 
 - Windows on Arm can start the app, but the app has not been tried there.
 - The app does not check for new versions of itself.
+- The app is free for noncommercial use. Its [licence](../LICENSE) does not allow selling it.
 - What it sends, and to whom, is in the [privacy note](privacy.md).

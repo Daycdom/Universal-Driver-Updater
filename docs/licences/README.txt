@@ -1,10 +1,10 @@
 UNIVERSAL DRIVER UPDATER: LICENCES OF THE PARTS IN THE DOWNLOAD
 
-Universal Driver Updater itself has the MIT licence:
+Universal Driver Updater itself is free for noncommercial use, under the PolyForm Noncommercial License 1.0.0:
 https://github.com/Daycdom/Universal-Driver-Updater/blob/main/LICENSE
 
 UniversalDriverUpdater.exe also contains the parts below, so that it runs on a PC without them. They keep their own
-licences. The MIT licence of Universal Driver Updater does not change those.
+licences. The licence of Universal Driver Updater does not change or limit those.
 
 1. .NET, Windows Presentation Foundation and System.Management
    Copyright (c) .NET Foundation and Contributors. MIT licence, except for the files in 2 and 3.

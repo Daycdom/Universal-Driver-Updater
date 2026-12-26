@@ -115,6 +115,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw "Packaging failed" }
           New-Item package -ItemType Directory | Out-Null
           Move-Item published/Udu.App.exe package/UniversalDriverUpdater.exe
+          Copy-Item LICENSE package/LICENSE.txt
           ./docs/licences/collect.ps1 package/THIRD-PARTY-NOTICES.txt
           $hash = (Get-FileHash package/UniversalDriverUpdater.exe -Algorithm SHA256).Hash.ToLowerInvariant()
           "$hash  UniversalDriverUpdater.exe" | Set-Content package/SHA256.txt

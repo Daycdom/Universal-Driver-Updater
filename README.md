@@ -115,5 +115,8 @@ check downloads only what has changed. You can delete that folder at any time.
 
 ## Licence
 
-[MIT](LICENSE). The download also contains .NET and lists of hardware names, which keep
-[their own licences](docs/licences/README.txt).
+The code is public, and you may use, change and share it for any noncommercial purpose, under the
+[PolyForm Noncommercial License 1.0.0](LICENSE). Selling it, or any other commercial use, needs permission from
+Dominic Caulfield-Duverger.
+
+The download also contains .NET and lists of hardware names, which keep [their own licences](docs/licences/README.txt).
